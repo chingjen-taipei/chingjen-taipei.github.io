@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>敲醒 WakeMotto — 亮屏抬手，一句敲醒自己</title>
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+  <style>
+    :root {
+      --bg: #EEE6D9;
+      --sheet: #F6F2E9;
+      --umber: #221713;
+      --ink: #2A1F1B;
+      --muted: #7E6256;
+      --coral: #ED7157;
+      --cobalt: #3B6FB6;
+      --chip: #E0E7ED;
+      --oxblood: #652C21;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--umber);
+      color: #F6F2E9;
+      padding: 40px 20px 36px;
+      text-align: center;
+    }
+    header img.icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    header h1 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      letter-spacing: 0.5px;
+    }
+    .slab {
+      display: inline-block;
+      background: var(--coral);
+      color: #F6F2E9;
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 560px;
+      color: #C9BCB0;
+      font-size: 15px;
+    }
+    main {
+      max-width: 720px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 16px;
+    }
+    .sheet {
+      background: var(--sheet);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      background: var(--chip);
+      color: var(--cobalt);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .quote {
+      background: var(--umber);
+      color: #F6F2E9;
+      padding: 16px 18px;
+      border-radius: 16px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    a.btn {
+      display: inline-block;
+      background: var(--coral);
+      color: #F6F2E9;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding-bottom: 32px;
+    }
+    footer a { color: var(--cobalt); }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="icon" src="./app-icon.png" alt="敲醒 WakeMotto App Icon" />
+    <h1>亮屏抬手，讓一句話 <span class="slab">敲醒</span> 自己</h1>
+    <p>敲醒 WakeMotto 不發煩人通知，改用 iPhone 鎖定畫面小工具、即時動態（Live Activity / 動態島）與 Apple Watch 錶面複雜功能及智慧型堆疊，陪你溫柔找回專注。</p>
+  </header>
+  <main>
+    <section class="sheet">
+      <h2>兩種輪詢方式・零通知打擾</h2>
+      <ul>
+        <li><strong>全自動輪詢（WidgetKit 時間軸）</strong>：預設每 30 分鐘自動切換下一句（可於主頁滑桿自由設定 1～600 分鐘），完全不用動手指，每次喚醒螢幕或抬手就看到新句子。支援 iPhone 鎖定畫面單行 / 矩形小工具，以及 Apple Watch 錶面單行 / 矩形複雜功能。</li>
+        <li><strong>半自動輪詢（免解鎖、點一下秒換句）</strong>：點亮螢幕或抬手後，手指點一下卡片上的「下一句 ↻」按鈕，不用解鎖、不用開 App，畫面立刻跳下一句。支援鎖定畫面矩形小工具、即時動態（Live Activity / 動態島）與 Apple Watch 智慧型堆疊卡片。</li>
+        <li><strong>九大分類語錄架</strong>：精選八大生活主題（人生啟示、摯愛陪伴、健康運動、情緒界線、職場生存、吃貨減肥、迷因廢文、電玩人生）外加專屬「我的自訂」分類。</li>
+        <li><strong>NT$50 一次買斷解鎖自訂語錄並去廣告</strong>：寫下專屬於你的提醒（上限 35 字，例如：專注於你能改變的部分），一次性買斷無月費。</li>
+      </ul>
+      <div class="chips">
+        <span class="chip">Lock Screen Widgets</span>
+        <span class="chip">Live Activity</span>
+        <span class="chip">Dynamic Island</span>
+        <span class="chip">Apple Watch Complications</span>
+        <span class="chip">Smart Stack</span>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <h2>預設四句精選語錄</h2>
+      <div class="quote">生命有期限 珍惜每一天</div>
+      <div class="quote">拉長時間尺度 這只是焦慮</div>
+      <div class="quote">童年很短放下手機陪他玩</div>
+      <div class="quote">你的時間很貴 別隨便浪費</div>
+    </section>
+
+    <section class="sheet">
+      <h2>創作與內容說明</h2>
+      <p>本 App 內建語錄 經人工改寫，並非直接複製任何既有作品 僅供正念提醒使用。</p>
+    </section>
+
+    <section class="sheet">
+      <h2>技術支援與聯絡</h2>
+      <p>若你在使用鎖定畫面小工具、即時動態卡片、Apple Watch 同步或恢復購買時遇到任何問題，歡迎來信聯繫 MeWeal Studio。</p>
+      <a class="btn" href="mailto:meweal.studio@gmail.com">聯絡 MeWeal Studio</a>
+    </section>
+  </main>
+  <footer>
+    <p>© 2026 MeWeal Studio · <a href="./privacy.html">隱私權政策</a></p>
+  </footer>
+</body>
+</html>
