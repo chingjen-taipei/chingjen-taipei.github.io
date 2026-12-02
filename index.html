@@ -1,11 +1,728 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MeWeal Studio Apps</title></head>
-<body style="font-family:-apple-system,sans-serif;max-width:640px;margin:48px auto;padding:0 20px;background:#EEE6D9;color:#221713;">
-<h1>MeWeal Studio</h1>
-<p>原生 Apple 生態系 App 開發工作室。</p>
-<ul>
-  <li><a href="https://chingjen-taipei.github.io/OneThought-iOS/">敲醒 WakeMotto（OneThought）產品頁與支援</a> · <a href="https://chingjen-taipei.github.io/OneThought-iOS/privacy.html">隱私權政策</a></li>
-  <li><a href="https://chingjen-taipei.github.io/lightsout-docs/">SleepProof 守護睡眠（LightsOut）產品頁與支援</a> · <a href="https://chingjen-taipei.github.io/lightsout-docs/privacy.html">隱私權政策</a></li>
-</ul>
-</body></html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MeWeAl Studio</title>
+  <meta name="description" content="MeWeAl Studio — 產品支援與隱私權政策目錄。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-canvas);
+      color: var(--color-ink);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .notebook {
+      width: 100%;
+      max-width: var(--layout-max-width);
+      padding: calc(16px + env(safe-area-inset-top, 0px)) var(--space-margin) calc(var(--space-bottom-inset) + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Chrome — No Nav Bar; Centred Caption + 40px White Icon Discs */
+    .top-chrome {
+      display: grid;
+      grid-template-columns: var(--size-icon-button) 1fr var(--size-icon-button);
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-disc {
+      width: var(--size-icon-button);
+      height: var(--size-icon-button);
+      border-radius: var(--radius-icon-disc);
+      background: var(--color-surface);
+      color: var(--color-ink);
+      border: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--press-duration) ease, opacity var(--press-duration) ease;
+    }
+
+    .icon-disc:active {
+      transform: scale(var(--press-scale));
+      opacity: var(--press-opacity);
+    }
+
+    .icon-disc svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      fill: currentColor;
+    }
+
+    .caption {
+      font-size: var(--text-caption-size);
+      font-weight: var(--text-caption-weight);
+      line-height: var(--text-caption-lh);
+      letter-spacing: var(--text-caption-ls);
+      text-transform: uppercase;
+      color: var(--color-tertiary);
+    }
+
+    .top-caption {
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Centred Title */
+    .screen-title {
+      margin: var(--space-header-gap) 0 0;
+      text-align: center;
+      font-size: var(--text-title-size);
+      font-weight: var(--text-title-weight);
+      line-height: var(--text-title-lh);
+      letter-spacing: var(--text-title-ls);
+      color: var(--color-ink);
+    }
+
+    /* Filter Row — Centred Captions 20px Apart, Selected = Ink + 4px Dot, No Chips */
+    .filter-row {
+      margin: 14px 0 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .filter-btn {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: var(--text-caption-size);
+      font-weight: var(--text-caption-weight);
+      line-height: var(--text-caption-lh);
+      letter-spacing: var(--text-caption-ls);
+      text-transform: uppercase;
+      color: var(--color-tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: opacity var(--press-duration) ease, color var(--press-duration) ease;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      color: var(--color-ink);
+    }
+
+    .filter-btn .filter-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: var(--radius-marker);
+      background: currentColor;
+      display: none;
+    }
+
+    .filter-btn[aria-pressed="true"] .filter-dot {
+      display: inline-block;
+    }
+
+    /* THE SINGLE INVERTED BLOCK — Hero Index Card (20px Radius, Zero Borders/Shadows) */
+    .hero-card {
+      margin-top: var(--space-header-gap);
+      background: var(--color-inverted);
+      color: var(--color-on-inverted);
+      border-radius: var(--radius-hero);
+      padding: var(--space-card-padding);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .hero-figure-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-figure {
+      font-size: var(--text-hero-figure-size);
+      font-weight: var(--text-hero-figure-weight);
+      line-height: var(--text-hero-figure-lh);
+      letter-spacing: var(--text-hero-figure-ls);
+      color: var(--color-on-inverted);
+    }
+
+    .hero-caption {
+      color: var(--color-on-inverted-secondary);
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .hero-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .hero-metric-value {
+      font-size: var(--text-stat-value-size);
+      font-weight: var(--text-stat-value-weight);
+      line-height: var(--text-stat-value-lh);
+      letter-spacing: var(--text-stat-value-ls);
+      color: var(--color-on-inverted);
+    }
+
+    .hero-note {
+      margin: 0;
+      font-size: var(--text-row-size);
+      font-weight: var(--text-row-weight);
+      line-height: 1.45;
+      color: var(--color-on-inverted-secondary);
+    }
+
+    .hero-note a {
+      color: var(--color-on-inverted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--color-on-inverted-secondary);
+      padding-bottom: 1px;
+    }
+
+    /* Stat Strip — On Canvas, 0.5px #E3E4E6 Vertical Rules 28px Tall */
+    .stat-strip {
+      margin-top: var(--space-section-gap);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .stat-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+
+    .stat-cell + .stat-cell::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0.5px;
+      height: 28px;
+      background: var(--color-divider);
+    }
+
+    .stat-value {
+      font-size: var(--text-stat-value-size);
+      font-weight: var(--text-stat-value-weight);
+      line-height: var(--text-stat-value-lh);
+      letter-spacing: var(--text-stat-value-ls);
+      color: var(--color-ink);
+    }
+
+    /* 2-Column App Atlas Grid — Borderless White Plates, 20px Radius, 12px Gap */
+    .atlas-grid {
+      margin-top: var(--space-section-gap);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-grid-gap);
+    }
+
+    .atlas-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .app-tile {
+      background: var(--color-surface);
+      border-radius: var(--radius-tile);
+      padding: var(--space-plate-inset);
+      text-decoration: none;
+      color: var(--color-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform var(--press-duration) ease, opacity var(--press-duration) ease;
+    }
+
+    .app-tile[hidden] {
+      display: none;
+    }
+
+    .app-tile:active {
+      transform: scale(var(--press-scale));
+      opacity: var(--press-opacity);
+    }
+
+    .plate-art {
+      width: 100%;
+      aspect-ratio: 168 / 124;
+      border-radius: var(--radius-plate-inset);
+      background: var(--color-plate-ground);
+      overflow: hidden;
+      display: block;
+    }
+
+    .plate-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tile-meta {
+      padding: 0 6px 6px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tile-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tile-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .tile-index {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-tertiary);
+      flex-shrink: 0;
+    }
+
+    .tile-title {
+      font-family: var(--font-cjk-title);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.1px;
+      color: var(--color-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tile-sub {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--color-tertiary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 24px Solid Black Disc with White Solid Glyph */
+    .status-disc {
+      width: var(--size-status-disc);
+      height: var(--size-status-disc);
+      border-radius: var(--radius-icon-disc);
+      background: var(--color-ink);
+      color: var(--color-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .status-disc svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+      display: block;
+    }
+
+    /* Fact / Document List Plate — White 22px Radius, 16px Row Padding, Inset Hairline Separators */
+    .doc-plate {
+      margin-top: var(--space-section-gap);
+      background: var(--color-surface);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .doc-plate-head {
+      padding: 16px 16px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .doc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .doc-item {
+      position: relative;
+    }
+
+    .doc-item[hidden] {
+      display: none;
+    }
+
+    .doc-item:not([hidden]) ~ .doc-item:not([hidden])::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 44px;
+      right: 16px;
+      height: 0.5px;
+      background: var(--color-divider);
+    }
+
+    .doc-link {
+      display: grid;
+      grid-template-columns: 20px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--color-ink);
+      transition: transform var(--press-duration) ease, opacity var(--press-duration) ease;
+    }
+
+    .doc-link:active {
+      transform: scale(var(--press-scale));
+      opacity: var(--press-opacity);
+    }
+
+    .doc-num {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-tertiary);
+    }
+
+    .doc-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .doc-name {
+      font-family: var(--font-cjk-body);
+      font-size: var(--text-row-size);
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--color-ink);
+    }
+
+    .doc-meta {
+      font-size: var(--text-caption-size);
+      font-weight: var(--text-caption-weight);
+      letter-spacing: 0.6px;
+      color: var(--color-secondary);
+    }
+
+    .doc-arrow {
+      width: 14px;
+      height: 14px;
+      fill: var(--color-tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .studio-footer {
+      margin-top: 28px;
+      padding-top: 4px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      color: var(--color-secondary);
+    }
+  </style>
+</head>
+<body>
+  <main class="notebook">
+    <!-- Top Chrome -->
+    <header class="top-chrome">
+      <a class="icon-disc" href="mailto:meweal.studio@gmail.com" aria-label="聯絡 MeWeAl Studio" title="聯絡 MeWeAl Studio">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6.75A2.75 2.75 0 0 1 5.75 4h12.5A2.75 2.75 0 0 1 21 6.75v10.5A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75Zm2.22-.75L12 11.1 18.78 6H5.22Zm13.78 2.25-6.4 4.8a1 1 0 0 1-1.2 0L5 8.25v9c0 .41.34.75.75.75h12.5c.41 0 .75-.34.75-.75v-9Z"/>
+        </svg>
+      </a>
+
+      <div class="caption top-caption">TAIPEI &middot; APP INDEX &middot; 2026</div>
+
+      <button class="icon-disc" id="themeToggle" type="button" aria-label="切換淺色或深色模式" title="切換淺色或深色模式">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2a7 7 0 0 1 0 14V5Z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Centred Title -->
+    <h1 class="screen-title">MeWeAl Studio.</h1>
+
+    <!-- Filter Row -->
+    <nav class="filter-row" aria-label="應用程式分類篩選">
+      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">
+        <span class="filter-dot" aria-hidden="true"></span>ALL 2
+      </button>
+      <button class="filter-btn" type="button" data-filter="onethought" aria-pressed="false">
+        <span class="filter-dot" aria-hidden="true"></span>WAKEMOTTO 1
+      </button>
+      <button class="filter-btn" type="button" data-filter="lightsout" aria-pressed="false">
+        <span class="filter-dot" aria-hidden="true"></span>SLEEPPROOF 1
+      </button>
+    </nav>
+
+    <!-- Signature Anchor: Single Inverted Block -->
+    <section class="hero-card" aria-label="工作室索引摘要">
+      <div class="hero-top">
+        <div class="hero-figure-group">
+          <div class="hero-figure">02</div>
+          <div class="caption hero-caption">PUBLISHED APPS</div>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <span class="hero-metric-value">iOS &middot; watchOS</span>
+            <span class="caption hero-caption">PLATFORMS</span>
+          </div>
+          <a class="hero-metric" href="https://chingjen-taipei.github.io/app-ads.txt">
+            <span class="hero-metric-value">app-ads.txt</span>
+            <span class="caption hero-caption">AUTHORIZED</span>
+          </a>
+        </div>
+      </div>
+      <p class="hero-note">
+        official support pages, privacy policies, and <a href="https://chingjen-taipei.github.io/app-ads.txt">app-ads.txt</a> directory.
+      </p>
+    </section>
+
+    <!-- Stat Strip -->
+    <section class="stat-strip" aria-label="文件統計">
+      <div class="stat-cell">
+        <span class="stat-value">02</span>
+        <span class="caption">APPS</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-value">04</span>
+        <span class="caption">PAGES</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-value">01</span>
+        <span class="caption">ADS.TXT</span>
+      </div>
+    </section>
+
+    <!-- 2-Column App Atlas Grid (Monochrome Architectural Plates) -->
+    <section class="atlas-grid" id="atlasGrid" aria-label="應用程式列表">
+      <!-- 01 WakeMotto -->
+      <a class="app-tile" data-app="onethought" href="https://chingjen-taipei.github.io/OneThought-iOS/">
+        <span class="plate-art" aria-hidden="true">
+          <svg viewBox="0 0 168 124" xmlns="http://www.w3.org/2000/svg">
+            <!-- Monochrome Figure-Ground Blocks -->
+            <rect x="10" y="10" width="38" height="26" rx="4" fill="var(--color-plate-block)"/>
+            <rect x="120" y="10" width="38" height="22" rx="4" fill="var(--color-plate-block)"/>
+            <rect x="10" y="88" width="44" height="26" rx="4" fill="var(--color-plate-block)"/>
+            <rect x="116" y="84" width="42" height="30" rx="4" fill="var(--color-plate-block)"/>
+            <!-- Concentric Hairline Rings -->
+            <circle cx="84" cy="62" r="44" fill="none" stroke="var(--color-plate-block)" stroke-width="1"/>
+            <circle cx="84" cy="62" r="30" fill="none" stroke="var(--color-plate-block)" stroke-width="1"/>
+            <circle cx="84" cy="62" r="20" fill="none" stroke="var(--color-tertiary)" stroke-width="1"/>
+            <!-- Solid Ink Landmark Mass -->
+            <circle cx="84" cy="62" r="11" fill="var(--color-ink)"/>
+            <circle cx="84" cy="62" r="3.5" fill="var(--color-surface)"/>
+            <!-- Dimension Ticks -->
+            <line x1="22" y1="62" x2="36" y2="62" stroke="var(--color-tertiary)" stroke-width="0.75"/>
+            <line x1="132" y1="62" x2="146" y2="62" stroke="var(--color-tertiary)" stroke-width="0.75"/>
+          </svg>
+        </span>
+        <div class="tile-meta">
+          <div class="tile-text">
+            <div class="tile-heading">
+              <span class="tile-index">01</span>
+              <span class="tile-title">敲醒 WakeMotto</span>
+            </div>
+            <span class="tile-sub">ONETHOUGHT &middot; SUPPORT</span>
+          </div>
+          <span class="status-disc" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><path d="M5.5 3.5h7v7h-1.8V6.57L4.77 12.5 3.5 11.23 9.43 5.3H5.5V3.5Z"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 02 SleepProof -->
+      <a class="app-tile" data-app="lightsout" href="https://chingjen-taipei.github.io/lightsout-docs/">
+        <span class="plate-art" aria-hidden="true">
+          <svg viewBox="0 0 168 124" xmlns="http://www.w3.org/2000/svg">
+            <!-- Horizontal Survey Gridlines -->
+            <line x1="12" y1="30" x2="156" y2="30" stroke="var(--color-plate-block)" stroke-width="0.75"/>
+            <line x1="12" y1="62" x2="156" y2="62" stroke="var(--color-plate-block)" stroke-width="0.75"/>
+            <line x1="12" y1="94" x2="156" y2="94" stroke="var(--color-plate-block)" stroke-width="0.75"/>
+            <!-- Monochrome Mass Blocks -->
+            <rect x="16" y="72" width="18" height="22" rx="3" fill="var(--color-plate-block)"/>
+            <rect x="42" y="58" width="18" height="36" rx="3" fill="var(--color-plate-block)"/>
+            <rect x="68" y="48" width="18" height="46" rx="3" fill="var(--color-plate-block)"/>
+            <!-- Solid Ink Crescent Silhouette -->
+            <path d="M132 22a15 15 0 1 0 14 20 12 12 0 1 1-14-20Z" fill="var(--color-ink)"/>
+            <!-- Single 1.5px Slate-Blue Step Chart Line -->
+            <polyline points="16,84 42,84 42,68 68,68 68,54 102,54 102,38 124,38" fill="none" stroke="var(--color-chart-line)" stroke-width="1.5" stroke-linejoin="miter"/>
+            <!-- Latest Point Solid Ink Dot -->
+            <circle cx="124" cy="38" r="4.5" fill="var(--color-ink)"/>
+          </svg>
+        </span>
+        <div class="tile-meta">
+          <div class="tile-text">
+            <div class="tile-heading">
+              <span class="tile-index">02</span>
+              <span class="tile-title">SleepProof 守護睡眠</span>
+            </div>
+            <span class="tile-sub">LIGHTSOUT &middot; SUPPORT</span>
+          </div>
+          <span class="status-disc" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><path d="M5.5 3.5h7v7h-1.8V6.57L4.77 12.5 3.5 11.23 9.43 5.3H5.5V3.5Z"/></svg>
+          </span>
+        </div>
+      </a>
+    </section>
+
+    <!-- Fact / Directory List Plate (All Original Links Preserved) -->
+    <section class="doc-plate" aria-label="支援與隱私權政策目錄">
+      <div class="doc-plate-head">
+        <span class="caption">DIRECTORY &middot; SUPPORT &amp; PRIVACY</span>
+        <span class="caption">04 LINKS</span>
+      </div>
+      <ul class="doc-list">
+        <li class="doc-item" data-app="onethought">
+          <a class="doc-link" href="https://chingjen-taipei.github.io/OneThought-iOS/">
+            <span class="doc-num">01</span>
+            <span class="doc-body">
+              <span class="doc-name">敲醒 WakeMotto（OneThought）產品頁與支援</span>
+              <span class="doc-meta">Support &middot; /OneThought-iOS/</span>
+            </span>
+            <svg class="doc-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.5 10.7 8l-4.5 4.5-1.2-1.2L8.3 8 5 4.7l1.2-1.2Z"/></svg>
+          </a>
+        </li>
+        <li class="doc-item" data-app="onethought">
+          <a class="doc-link" href="https://chingjen-taipei.github.io/OneThought-iOS/privacy.html">
+            <span class="doc-num">02</span>
+            <span class="doc-body">
+              <span class="doc-name">敲醒 WakeMotto（OneThought）隱私權政策</span>
+              <span class="doc-meta">Privacy Policy &middot; /OneThought-iOS/privacy.html</span>
+            </span>
+            <svg class="doc-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.5 10.7 8l-4.5 4.5-1.2-1.2L8.3 8 5 4.7l1.2-1.2Z"/></svg>
+          </a>
+        </li>
+        <li class="doc-item" data-app="lightsout">
+          <a class="doc-link" href="https://chingjen-taipei.github.io/lightsout-docs/">
+            <span class="doc-num">03</span>
+            <span class="doc-body">
+              <span class="doc-name">SleepProof 守護睡眠（LightsOut）產品頁與支援</span>
+              <span class="doc-meta">Support &middot; /lightsout-docs/</span>
+            </span>
+            <svg class="doc-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.5 10.7 8l-4.5 4.5-1.2-1.2L8.3 8 5 4.7l1.2-1.2Z"/></svg>
+          </a>
+        </li>
+        <li class="doc-item" data-app="lightsout">
+          <a class="doc-link" href="https://chingjen-taipei.github.io/lightsout-docs/privacy.html">
+            <span class="doc-num">04</span>
+            <span class="doc-body">
+              <span class="doc-name">SleepProof 守護睡眠（LightsOut）隱私權政策</span>
+              <span class="doc-meta">Privacy Policy &middot; /lightsout-docs/privacy.html</span>
+            </span>
+            <svg class="doc-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.5 10.7 8l-4.5 4.5-1.2-1.2L8.3 8 5 4.7l1.2-1.2Z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Studio Footer -->
+    <footer class="studio-footer">@2026 MeWeAl Studio (千本)</footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('meweal-theme');
+      if (saved === 'dark' || saved === 'light') {
+        root.setAttribute('data-theme', saved);
+      }
+
+      toggle.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('meweal-theme', next);
+      });
+
+      const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+      const tiles = Array.from(document.querySelectorAll('.app-tile'));
+      const docs = Array.from(document.querySelectorAll('.doc-item'));
+      const grid = document.getElementById('atlasGrid');
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+
+          let visibleTiles = 0;
+          tiles.forEach(function (tile) {
+            const match = filter === 'all' || tile.getAttribute('data-app') === filter;
+            tile.hidden = !match;
+            if (match) visibleTiles += 1;
+          });
+
+          grid.classList.toggle('single-col', visibleTiles === 1);
+
+          docs.forEach(function (item) {
+            const match = filter === 'all' || item.getAttribute('data-app') === filter;
+            item.hidden = !match;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

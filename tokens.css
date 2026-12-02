@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Ink & Stone — Unified Design Tokens
+   Source: DESIGN.md (https://stringers.io/styles/cards/ink-stone.md)
+   Primary mode: light | Dark mode: strict monochrome inversion
+   ========================================================================== */
+
+:root {
+  /* Colors — Brand & Accent */
+  --color-primary: #111111;
+  --color-accent: #8FA9C4; /* 1.5px chart line or selection ring ONLY */
+
+  /* Colors — Light Mode (Primary) */
+  --color-canvas: #F1F2F4;
+  --color-surface: #FFFFFF;
+  --color-inverted: #111111;
+  --color-on-inverted: #FFFFFF;
+  --color-on-inverted-secondary: #A7ABB0;
+  --color-well: #E3E4E6;
+  --color-plate-block: #E3E4E6;
+  --color-plate-ground: #F1F2F4;
+  --color-divider: #E3E4E6;
+  --color-ink: #111111;
+  --color-secondary: #5F6368;
+  --color-tertiary: #A7ABB0;
+  --color-chart-line: #8FA9C4;
+
+  /* Typography — Font Families */
+  --font-display: "SF Pro Rounded", ui-rounded, "Lexend", "PingFang TC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-cjk-title: "PingFang TC", "PingFang SC", "SF Pro Rounded", ui-rounded, -apple-system, sans-serif;
+  --font-cjk-body: "PingFang TC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Typography — Scale (1px = 1pt) */
+  --text-hero-figure-size: 56px;
+  --text-hero-figure-weight: 600;
+  --text-hero-figure-lh: 1.0;
+  --text-hero-figure-ls: -1.5px;
+
+  --text-index-figure-size: 34px;
+  --text-index-figure-weight: 500;
+  --text-index-figure-lh: 1.0;
+  --text-index-figure-ls: -0.5px;
+
+  --text-title-size: 28px;
+  --text-title-weight: 600;
+  --text-title-lh: 1.18;
+  --text-title-ls: -0.4px;
+
+  --text-stat-value-size: 19px;
+  --text-stat-value-weight: 600;
+  --text-stat-value-lh: 1.1;
+  --text-stat-value-ls: -0.2px;
+
+  --text-card-title-size: 17px;
+  --text-card-title-weight: 600;
+  --text-card-title-lh: 1.2;
+  --text-card-title-ls: -0.1px;
+
+  --text-body-size: 15px;
+  --text-body-weight: 400;
+  --text-body-lh: 1.4;
+  --text-body-ls: 0px;
+
+  --text-row-size: 14px;
+  --text-row-weight: 400;
+  --text-row-lh: 1.3;
+  --text-row-ls: 0px;
+
+  --text-button-size: 15px;
+  --text-button-weight: 500;
+  --text-button-lh: 1.0;
+  --text-button-ls: 0px;
+
+  --text-caption-size: 10px;
+  --text-caption-weight: 500;
+  --text-caption-lh: 1.2;
+  --text-caption-ls: 1.2px;
+
+  --text-axis-size: 9px;
+  --text-axis-weight: 500;
+  --text-axis-lh: 1.0;
+  --text-axis-ls: 0.8px;
+
+  --text-tab-size: 10px;
+  --text-tab-weight: 500;
+  --text-tab-lh: 1.0;
+  --text-tab-ls: 0px;
+
+  /* Border Radii (Continuous) */
+  --radius-marker: 9999px;
+  --radius-tab-item: 9999px;
+  --radius-pill: 9999px;
+  --radius-icon-disc: 9999px;
+  --radius-hero: 20px;
+  --radius-card: 22px;
+  --radius-tile: 20px;
+  --radius-plate: 24px;
+  --radius-plate-inset: 14px;
+
+  /* Spacing & Layout (4px rhythm) */
+  --space-margin: 16px;
+  --space-card-padding: 16px;
+  --space-plate-inset: 8px;
+  --space-grid-gap: 12px;
+  --space-section-gap: 16px;
+  --space-header-gap: 20px;
+  --size-icon-button: 40px;
+  --size-status-disc: 24px;
+  --size-pill-height: 44px;
+  --size-tab-height: 56px;
+  --space-bottom-inset: 48px;
+  --layout-max-width: 402px;
+
+  /* Motion */
+  --press-scale: 0.97;
+  --press-opacity: 0.85;
+  --press-duration: 120ms;
+}
+
+/* Dark Mode — Strict Monochrome Inversion */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-canvas: #000000;
+    --color-surface: #1C1C1E;
+    --color-inverted: #FFFFFF;
+    --color-on-inverted: #111111;
+    --color-on-inverted-secondary: #5F6368;
+    --color-well: #2C2C2E;
+    --color-plate-block: #2C2C2E;
+    --color-plate-ground: #1C1C1E;
+    --color-divider: #2C2C2E;
+    --color-ink: #FFFFFF;
+    --color-secondary: #B4B6BA;
+    --color-tertiary: #6E7074;
+    --color-chart-line: #8FA9C4;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-canvas: #000000;
+  --color-surface: #1C1C1E;
+  --color-inverted: #FFFFFF;
+  --color-on-inverted: #111111;
+  --color-on-inverted-secondary: #5F6368;
+  --color-well: #2C2C2E;
+  --color-plate-block: #2C2C2E;
+  --color-plate-ground: #1C1C1E;
+  --color-divider: #2C2C2E;
+  --color-ink: #FFFFFF;
+  --color-secondary: #B4B6BA;
+  --color-tertiary: #6E7074;
+  --color-chart-line: #8FA9C4;
+}
