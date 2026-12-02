@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SleepProof 守護睡眠 — 官方支援與說明 (Support)</title>
+  <style>
+    :root {
+      --bg-top: #175E91;
+      --bg-mid: #1B5290;
+      --bg-foot: #234685;
+      --veil: rgba(255, 255, 255, 0.10);
+      --veil-lifted: rgba(255, 255, 255, 0.15);
+      --border-top: rgba(255, 255, 255, 0.30);
+      --hairline: rgba(255, 255, 255, 0.14);
+      --text: #FFFFFF;
+      --text-sec: rgba(255, 255, 255, 0.82);
+      --text-label: rgba(255, 255, 255, 0.64);
+      --navy: #12305F;
+      --gold: #FFE48F;
+      --mint: #47F5A6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "PingFang TC", "Noto Sans TC", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(60, 143, 196, 0.44), transparent 460px),
+        radial-gradient(circle at 92% 100%, rgba(28, 51, 121, 0.56), transparent 500px),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-foot) 100%);
+      padding: 44px 20px 68px;
+      line-height: 1.75;
+    }
+    .container { max-width: 740px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 34px; font-weight: 500; letter-spacing: -0.3px; margin: 0 0 8px; }
+    .lead { color: var(--text-sec); font-size: 15.5px; margin: 0 0 6px; }
+    .slogan { color: var(--gold); font-size: 14px; font-weight: 500; margin: 0 0 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .btn-primary {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-weight: 500;
+      font-size: 14.5px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .btn-glass {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-weight: 500;
+      font-size: 14.5px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .card {
+      background: var(--veil);
+      border: 1px solid var(--border-top);
+      border-radius: 24px;
+      padding: 22px 24px;
+      margin-top: 16px;
+    }
+    .card.highlight { background: var(--veil-lifted); }
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--text-label);
+      margin-bottom: 4px;
+    }
+    h2 { font-size: 19px; font-weight: 500; margin: 0 0 12px; }
+    h3 { font-size: 15.5px; font-weight: 500; margin: 14px 0 4px; color: #FFFFFF; }
+    p, li { font-size: 14.5px; color: var(--text-sec); margin: 0 0 8px; }
+    ul { padding-left: 20px; margin: 6px 0 4px; }
+    li { margin-bottom: 10px; }
+    strong { color: #FFFFFF; font-weight: 500; }
+    hr { border: none; border-top: 1px solid var(--hairline); margin: 14px 0; }
+    a.link { color: #D7F0FF; text-decoration: none; border-bottom: 1px solid rgba(215, 240, 255, 0.45); }
+    .tag-mint { color: var(--mint); font-weight: 500; }
+    .tag-gold { color: var(--gold); font-weight: 500; }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-label);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge">iPhone · Home &amp; Lock Screen Widget · Apple Watch</div>
+    <h1>SleepProof 守護睡眠</h1>
+    <p class="lead">免睡前操作、白天起床看報告——用你自己身體累積多天的真實數據，證明「睡前幾分鐘不用手機睡最好」。</p>
+    <p class="slogan">Your score is proof — unplug before bed.</p>
+
+    <div class="actions">
+      <a class="btn-primary" href="./privacy.html">查看隱私權政策 (Privacy Policy) →</a>
+      <a class="btn-glass" href="mailto:meweal.studio@gmail.com?subject=SleepProof%20%E5%AE%88%E8%AD%B7%E7%9D%A1%E7%9C%A0%20Support">聯絡開發團隊 Support</a>
+    </div>
+
+    <section class="card highlight">
+      <div class="kicker">WHY SLEEPPROOF · 產品主軸</div>
+      <h2>為什麼研究都說睡前別滑手機，卻很難做到？</h2>
+      <p>市面上的鎖機工具或睡前提醒多半要求每晚手動打卡、設定限制，久了反而造成心理壓力。<strong>SleepProof 守護睡眠</strong>完全不需要你在睡前打開 App——只要授權一次讀取本機健康紀錄，平常忘記它也沒關係，某個白天起床打開，就能看到自己身體跑出來的專屬答案：「<span class="tag-mint">最佳睡眠分數 XX 分</span>，是睡前 <span class="tag-gold">XX 分鐘</span>開始不使用手機。」</p>
+    </section>
+
+    <section class="card">
+      <div class="kicker">CORE FEATURES · 核心功能</div>
+      <h2>一目了然的單屏實證報告</h2>
+      <ul>
+        <li><strong>零負擔被動累積分析</strong>：免註冊、免登入、免睡前手動打卡；自動整合 Apple 健康（HealthKit）過去 30 天睡眠分析（入睡時間、睡眠效率、深睡與 REM 修復階段）與睡前最後使用螢幕時間。</li>
+        <li><strong>專屬黃金臨界演算法（本機離線）</strong>：透過樣本平衡分段階躍演算，自動找出屬於你的個人臨界分鐘數（15m ～ 60m），累積達 20 天以上數據更精準。</li>
+        <li><strong>互動式 2D 關聯散點圖（Sleep Score vs. Screen-Off Mins）</strong>：支援「最近 30 天／最近 7 天／全部紀錄」切換，每顆光點依當晚睡眠分數呈現暗紅至翡翠綠的漸變光暈，輕點任意光點即可檢視該晚的日期、睡前不用手機分鐘數與睡眠分數。</li>
+        <li><strong>每日療癒月海畫作</strong>：採用 Fathom Veil 靜謐海玻璃設計，主頁、桌面小工具與 Apple Watch 每天自動切換一幅不同月相與海色的程式碼手繪療癒月海。</li>
+        <li><strong>完整蘋果生態系同步</strong>：支援 iOS 捷徑自動化（AppIntents）、主畫面 2×2 / 4×2 小工具、鎖定畫面小工具與 Apple Watch 伴侶 App，全數透過本機 App Group 與 WatchConnectivity 同步。</li>
+        <li><strong>100% 本機離線、零追蹤</strong>：不設任何雲端伺服器，絕不上傳健康與睡眠資料，無廣告、無第三方追蹤 SDK。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="kicker">FAQ · 常見問題</div>
+      <h2>使用說明與常見疑問</h2>
+      <h3>1. 需要每天晚上睡前打開 SleepProof 嗎？</h3>
+      <p>完全不需要。首次開啟授權讀取 Apple 健康（HealthKit）睡眠分析與睡前最後使用螢幕時間（可搭配 iOS 捷徑在「睡眠專注模式」開啟時自動記錄）後，即可無痛在背景累積，某個白天起床隨時打開看分析結論。</p>
+      <hr />
+      <h3>2. 支援哪些裝置與系統版本？</h3>
+      <p>支援 <strong>iOS 17.0 或更新版本之 iPhone</strong>（含主畫面與鎖定畫面 Widget），以及 <strong>watchOS 10.0 或更新版本之 Apple Watch</strong>。</p>
+      <hr />
+      <h3>3. 我的睡眠數據會被上傳到雲端嗎？</h3>
+      <p>絕不會。所有健康數據讀取、睡眠分數計算與快取儲存皆 100% 在您的裝置本地端完成；刪除 App 即會永久清除所有本機快取。</p>
+      <hr />
+      <h3>4. 這些數據能當作醫療診斷依據嗎？</h3>
+      <p>不能。SleepProof 守護睡眠僅提供個人睡前手機使用習慣與睡眠品質之關聯參考，並非醫療器材，不構成醫療診斷、治療或專業醫療建議。</p>
+    </section>
+
+    <section class="card">
+      <div class="kicker">SUPPORT &amp; CONTACT · 聯絡支援</div>
+      <h2>需要協助或有任何建議？</h2>
+      <p>若您在使用 SleepProof 守護睡眠（iPhone / Widget / Apple Watch）過程中遇到任何問題、HealthKit 權限同步疑問或功能許願，歡迎隨時來信：</p>
+      <p><a class="link" href="mailto:meweal.studio@gmail.com"><strong>meweal.studio@gmail.com</strong></a></p>
+      <p style="margin-top: 12px;"><a class="link" href="./privacy.html">閱讀完整隱私權政策 (Read Full Privacy Policy) →</a></p>
+    </section>
+
+    <footer>© 2026 MeWeal Studio · SleepProof 守護睡眠 (iOS &amp; watchOS). All rights reserved.</footer>
+  </main>
+</body>
+</html>
