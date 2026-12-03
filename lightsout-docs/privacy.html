@@ -13,8 +13,10 @@
       --border-top: rgba(255, 255, 255, 0.30);
       --hairline: rgba(255, 255, 255, 0.14);
       --text: #FFFFFF;
-      --text-sec: rgba(255, 255, 255, 0.82);
-      --text-label: rgba(255, 255, 255, 0.64);
+      --text-sec: rgba(255, 255, 255, 0.84);
+      --text-label: rgba(255, 255, 255, 0.66);
+      --yellow-core: #FFE99F;
+      --yellow: #FFC85C;
     }
     * { box-sizing: border-box; }
     body {
@@ -32,9 +34,9 @@
     .container { max-width: 740px; margin: 0 auto; }
     .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #FFFFFF;
+      background: rgba(255, 200, 92, 0.16);
+      border: 1px solid rgba(255, 233, 159, 0.48);
+      color: var(--yellow-core);
       font-weight: 500;
       font-size: 12px;
       letter-spacing: 0.8px;
@@ -56,16 +58,14 @@
       font-weight: 500;
       letter-spacing: 1.1px;
       text-transform: uppercase;
-      color: var(--text-label);
+      color: var(--yellow-core);
       margin-bottom: 4px;
     }
     h2 { font-size: 18px; font-weight: 500; margin: 0 0 10px; }
-    h3 { font-size: 15.5px; font-weight: 500; margin: 14px 0 4px; color: #FFFFFF; }
     p, li { font-size: 14.5px; color: var(--text-sec); margin: 0 0 8px; }
     ul { padding-left: 20px; margin: 6px 0 8px; }
     strong { color: #FFFFFF; font-weight: 500; }
-    hr { border: none; border-top: 1px solid var(--hairline); margin: 14px 0; }
-    a { color: #D7F0FF; text-decoration: none; border-bottom: 1px solid rgba(215, 240, 255, 0.45); }
+    a { color: var(--yellow-core); text-decoration: none; border-bottom: 1px solid rgba(255, 233, 159, 0.45); }
     .nav { margin-top: 24px; font-size: 14px; }
     footer {
       margin-top: 32px;
@@ -79,62 +79,65 @@
   <main class="container">
     <div class="badge">App Store 官方隱私權政策 · Official Privacy Policy</div>
     <h1>SleepProof 守護睡眠 隱私權政策</h1>
-    <p class="subtitle">100% 本機離線運算、零雲端收集與 Apple HealthKit 合規聲明 · 最後更新日期：2026 年 11 月 30 日</p>
+    <p class="subtitle">本機離線健康運算、HealthKit 嚴格隔離、Google AdMob 廣告與 StoreKit 2 買斷聲明 · 最後更新日期：2026 年 12 月 3 日</p>
 
     <section class="card">
       <div class="kicker">SECTION 01 · DATA ACCESSED</div>
       <h2>1. 資料讀取範圍與唯一用途</h2>
       <p>「SleepProof 守護睡眠」（Bundle ID：<code>com.mewealstudio.lightsout</code>）無需註冊或登入帳號，僅在您於裝置上主動授權後讀取以下兩項本機資料：</p>
       <ul>
-        <li><strong>Apple 健康（HealthKit）睡眠分析紀錄</strong>：包含入睡時間、起床時間、睡眠效率、深睡（Deep）、核心（Core）與快速動眼期（REM）階段等睡眠數據。本 App 僅作唯讀分析，絕不主動修改或寫入您的外部健康紀錄。</li>
-        <li><strong>睡前最後使用螢幕時間</strong>：透過使用者授權或 iOS 捷徑自動化（AppIntents）記錄之睡前最後螢幕活動時間戳，用於計算睡前不使用手機的緩衝分鐘數。</li>
+        <li><strong>Apple 健康（HealthKit）睡眠分析紀錄</strong>：包含入睡時間、起床時間、睡眠持續時間、深睡（Deep）、核心（Core）、快速動眼期（REM）與夜間清醒中斷等睡眠數據。本 App 僅作唯讀分析，絕不主動修改或寫入您的外部健康紀錄。</li>
+        <li><strong>睡前最後使用螢幕時間</strong>：透過本機鎖屏／切背景事件或 iOS 捷徑自動化（AppIntents）記錄之時間戳，用於計算睡前不使用手機的緩衝分鐘數。</li>
       </ul>
-      <p>上述資料之<strong>唯一用途</strong>，是在您的裝置本機計算個人最佳睡眠分數與「睡前幾分鐘開始不使用手機」之關聯分析。</p>
+      <p>上述資料之<strong>唯一用途</strong>，是在您的裝置本機計算個人睡眠分數與「睡前幾分鐘開始不使用手機」之關聯分析。</p>
     </section>
 
     <section class="card">
       <div class="kicker">SECTION 02 · ON-DEVICE PROCESSING</div>
       <h2>2. 100% 本機離線儲存與運算（零雲端伺服器）</h2>
-      <p>本應用程式之所有演算分析與睡眠快取資料皆完全於您的 iPhone 與 Apple Watch 裝置本地端執行：</p>
       <ul>
-        <li>本 App <strong>不設任何後端伺服器、雲端資料庫或使用者帳號系統</strong>，絕不將任何個人身分資訊或健康資料傳送離開您的裝置。</li>
+        <li>本 App <strong>不設任何後端伺服器、雲端資料庫或使用者帳號系統</strong>，所有睡眠分數分析與快取紀錄僅留存於您的 iPhone 與 Apple Watch 本地端，絕不將任何健康資料上傳至雲端。</li>
         <li>本機 <strong>App Group</strong>（<code>group.com.mewealstudio.lightsout</code>）與 <strong>WatchConnectivity</strong> 僅用於將分析結果安全同步至您本人的主畫面／鎖定畫面 Widget 與已配對之 Apple Watch。</li>
       </ul>
     </section>
 
     <section class="card">
-      <div class="kicker">SECTION 03 · HEALTHKIT COMPLIANCE</div>
-      <h2>3. 零廣告、零追蹤與 Apple HealthKit 嚴格合規</h2>
-      <p>本應用程式不含任何廣告 SDK、裝置廣告識別碼（IDFA）追蹤、行為分析工具或第三方資料收集套件。我們嚴格遵守 Apple App Store 審查指南（第 5.1.3 條 Health and Health Research）與 HealthKit 規範：<strong>絕不將您的健康或睡眠資料用於廣告投放、行銷推廣、資料探勘、數據經紀，或以任何形式出售、出租、共享予任何第三方。</strong></p>
-    </section>
-
-    <section class="card">
-      <div class="kicker">SECTION 04 · USER CONTROL &amp; DELETION</div>
-      <h2>4. 您的資料控制權與永久刪除</h2>
-      <p>您對自己的健康與作息資料擁有 100% 掌控權：</p>
+      <div class="kicker">SECTION 03 · ADS, ATT &amp; HEALTHKIT ISOLATION</div>
+      <h2>3. 免費版橫幅廣告（Google AdMob）與 HealthKit 嚴格隔離</h2>
       <ul>
-        <li>您可隨時於 App 內「設定 → 讀取授權狀態」，或前往 iOS「設定 → 健康 → 資料存取權與裝置 → SleepProof 守護睡眠」關閉或撤銷讀取權限。</li>
-        <li>由於本 App 不在雲端留存任何副本，<strong>直接解除安裝（移除）本 App 即會永久刪除所有儲存於裝置本機的快取與分析紀錄</strong>。</li>
+        <li><strong>免費版橫幅廣告</strong>：在您尚未購買 NT$50 一次性買斷（SleepProof Pro）前，主頁底部僅透過 Google Mobile Ads（AdMob）SDK 顯示通用橫幅廣告。</li>
+        <li><strong>Apple ATT 追蹤權限</strong>：免費版首次使用將先透過 Apple App Tracking Transparency（ATT）詢問您的追蹤意願；若選擇拒絕追蹤，Google AdMob 僅顯示非個人化廣告。</li>
+        <li><strong>嚴格遵守 Apple HealthKit 規範（Guideline 5.1.3）</strong>：<strong>您的 Apple 健康與睡眠資料 100% 隔離於本機裝置，絕不傳遞給 Google AdMob 或任何第三方，亦絕不用於廣告定向、行銷推廣、資料探勘或販售。</strong></li>
+        <li>Google 隱私權政策請參考：<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
       </ul>
     </section>
 
     <section class="card">
-      <div class="kicker">SECTION 05 · NON-MEDICAL DISCLAIMER</div>
-      <h2>5. 非醫療器材與免責聲明</h2>
-      <p>「SleepProof 守護睡眠」所呈現之睡眠分數與睡前使用手機關聯分析僅供個人日常作息觀察與參考，<strong>並非醫療器材或醫療軟體</strong>，亦不構成任何醫療診斷、預防、治療或專業醫療建議。若您有長期失眠或睡眠障礙，請諮詢合格專業醫師。</p>
+      <div class="kicker">SECTION 04 · IN-APP PURCHASE</div>
+      <h2>4. 一次性買斷內購（StoreKit 2）與恢復購買</h2>
+      <p>購買 NT$50 一次性買斷項目（<code>com.mewealstudio.lightsout.pro_unlock</code>，非消耗型／非訂閱）後，所有廣告將立即停止並隱藏，並永久解鎖累積超過 5 天（30 天以上）的長期睡眠數據分析。所有付款與「恢復購買」皆由 Apple StoreKit 2 與 App Store 安全處理，我們無法取得您的付款資訊。</p>
+    </section>
+
+    <section class="card">
+      <div class="kicker">SECTION 05 · USER CONTROL &amp; NON-MEDICAL DISCLAIMER</div>
+      <h2>5. 您的資料控制權、刪除方式與非醫療聲明</h2>
+      <ul>
+        <li>您可隨時於 App「設定」頁重置所有本機紀錄、關閉授權，或前往 iOS「設定 → 健康 → 資料存取權與裝置 → SleepProof 守護睡眠」撤銷讀取權限；移除本 App 即會永久刪除所有本機儲存之快取紀錄。</li>
+        <li>本 App 所呈現之分析僅供個人日常作息觀察與參考，<strong>並非醫療器材</strong>，不構成醫療診斷、治療或專業醫療建議。</li>
+      </ul>
     </section>
 
     <section class="card">
       <div class="kicker">ENGLISH SUMMARY · PRIVACY POLICY</div>
       <h2>6. English Privacy Policy Summary</h2>
-      <p><strong>SleepProof (守護睡眠)</strong> requires no account or login and operates <strong>100% on-device and offline</strong>. Only with your explicit consent, the app reads Apple Health (HealthKit) Sleep Analysis records and pre-sleep screen-off timestamps solely to calculate your personal best sleep score and optimal screen-free cutoff minutes before sleep.</p>
-      <p>We operate <strong>no backend servers</strong> and never upload, sell, share, or disclose personal or health data to any third party. Local App Group storage and WatchConnectivity are used strictly to sync read-only insights to your own Home/Lock Screen Widgets and paired Apple Watch. SleepProof contains zero ads, zero third-party analytics, and zero cross-app tracking, in strict compliance with Apple HealthKit guidelines. You may revoke permissions anytime in iOS <em>Settings → Health → Data Access &amp; Devices</em>, and uninstalling the app permanently deletes all locally cached data. SleepProof is for general wellness awareness only and is not a medical device.</p>
+      <p><strong>SleepProof (守護睡眠)</strong> requires no account and processes all Apple Health (HealthKit) sleep analysis and pre-sleep screen-off timestamps <strong>100% on-device</strong>. We operate no backend servers and never upload, sell, or share health or sleep data with any third party.</p>
+      <p>The free tier supports up to 5 days of recorded nights and displays a generic bottom banner ad via Google Mobile Ads (AdMob) after requesting Apple App Tracking Transparency (ATT) consent; declining ATT serves non-personalized ads only. In strict compliance with Apple HealthKit Guidelines (5.1.3), <strong>HealthKit data is strictly isolated on-device and is never shared with AdMob or used for advertising or targeting</strong>. A one-time non-consumable purchase (<code>com.mewealstudio.lightsout.pro_unlock</code>, handled securely via Apple StoreKit 2) permanently removes all ads and unlocks unlimited tracking beyond 5 days. Uninstalling the app permanently deletes all local records. SleepProof is for personal wellness awareness only and is not a medical device.</p>
     </section>
 
     <section class="card">
       <div class="kicker">SECTION 07 · CONTACT</div>
       <h2>7. 聯絡我們（Contact &amp; Support）</h2>
-      <p>如對本隱私權政策、資料權限或應用程式使用有任何疑問，歡迎隨時來信聯繫開發團隊：</p>
+      <p>如對本隱私權政策、資料權限或買斷內購有任何疑問，歡迎隨時來信聯繫開發團隊：</p>
       <p><a href="mailto:meweal.studio@gmail.com"><strong>meweal.studio@gmail.com</strong></a></p>
     </section>
 
