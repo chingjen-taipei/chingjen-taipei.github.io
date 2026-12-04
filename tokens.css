@@ -1,152 +1,136 @@
 /* ==========================================================================
-   Ink & Stone — Unified Design Tokens
-   Source: DESIGN.md (https://stringers.io/styles/cards/ink-stone.md)
-   Primary mode: light | Dark mode: strict monochrome inversion
+   Butter Hatch — Unified Design Tokens
+   Source: DESIGN.md (https://stringers.io/styles/cards/butter-hatch.md)
+   Primary mode: Butter-cream paper light (#F0EAD8)
+   Optional dark mode: Warm ink-paper dark (#1E1C19)
    ========================================================================== */
 
 :root {
-  /* Colors — Brand & Accent */
-  --color-primary: #111111;
-  --color-accent: #8FA9C4; /* 1.5px chart line or selection ring ONLY */
+  /* Paper & Surfaces (Never pure #FFFFFF or #000000) */
+  --bh-paper: #F0EAD8;
+  --bh-sheet: #F7F5EC;
+  --bh-sticker: #FDFCF7;
+  --bh-hairline: #D9D2BD;
 
-  /* Colors — Light Mode (Primary) */
-  --color-canvas: #F1F2F4;
-  --color-surface: #FFFFFF;
-  --color-inverted: #111111;
-  --color-on-inverted: #FFFFFF;
-  --color-on-inverted-secondary: #A7ABB0;
-  --color-well: #E3E4E6;
-  --color-plate-block: #E3E4E6;
-  --color-plate-ground: #F1F2F4;
-  --color-divider: #E3E4E6;
-  --color-ink: #111111;
-  --color-secondary: #5F6368;
-  --color-tertiary: #A7ABB0;
-  --color-chart-line: #8FA9C4;
+  /* Ink & Text */
+  --bh-ink: #222322;
+  --bh-warm-ink: #38332C;
+  --bh-secondary: #696457;
+  --bh-faint: #ABA38C;
 
-  /* Typography — Font Families */
-  --font-display: "SF Pro Rounded", ui-rounded, "Lexend", "PingFang TC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-cjk-title: "PingFang TC", "PingFang SC", "SF Pro Rounded", ui-rounded, -apple-system, sans-serif;
-  --font-cjk-body: "PingFang TC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Spot Colours (Strictly rationed) */
+  --bh-butter: #F8E098;
+  --bh-green: #218871;
+  --bh-brick: #B4533C;
 
-  /* Typography — Scale (1px = 1pt) */
-  --text-hero-figure-size: 56px;
-  --text-hero-figure-weight: 600;
-  --text-hero-figure-lh: 1.0;
-  --text-hero-figure-ls: -1.5px;
+  /* Plate Grounds (Content colour, never UI card/button backgrounds) */
+  --bh-plate-sage: #97A59A;
+  --bh-plate-clay: #D3A48C;
+  --bh-plate-dusk: #9DAAB4;
+  --bh-plate-plum: #B7A0AB;
+  --bh-plate-straw: #E9D08A;
+  --bh-plate-olive: #AEAA82;
+  --bh-plate-dark: #38332C;
+  --bh-plate-subject-light: #F7F5EC;
+  --bh-plate-subject-dark: #554E43;
 
-  --text-index-figure-size: 34px;
-  --text-index-figure-weight: 500;
-  --text-index-figure-lh: 1.0;
-  --text-index-figure-ls: -0.5px;
+  /* Borders & Translucent Ink Hairlines */
+  --bh-sticker-border: rgba(34, 35, 34, 0.07);
+  --bh-plate-border: rgba(34, 35, 34, 0.14);
+  --bh-plate-keyline: rgba(34, 35, 34, 0.55);
+  --bh-plate-dark-keyline: rgba(248, 224, 152, 0.45);
 
-  --text-title-size: 28px;
-  --text-title-weight: 600;
-  --text-title-lh: 1.18;
-  --text-title-ls: -0.4px;
+  /* Depth & Warm Shadows (Tinted Warm Ink #38332C, never pure black) */
+  --bh-shadow-plate: 0 3px 5px rgba(56, 51, 44, 0.16);
+  --bh-shadow-plate-sm: 0 1.5px 2.5px rgba(56, 51, 44, 0.16);
+  --bh-shadow-plate-hero: 0 6px 9px rgba(56, 51, 44, 0.20);
+  --bh-shadow-sticker: 0 7px 12px rgba(56, 51, 44, 0.16), 0 1px 1.5px rgba(56, 51, 44, 0.06);
 
-  --text-stat-value-size: 19px;
-  --text-stat-value-weight: 600;
-  --text-stat-value-lh: 1.1;
-  --text-stat-value-ls: -0.2px;
+  /* Typography — Four Fixed Voices */
+  --bh-font-serif: "Georgia", "New York", "Times New Roman", "PingFang TC", "PingFang SC", "Noto Serif TC", serif;
+  --bh-font-cjk-title: "Georgia", "PingFang TC", "PingFang SC", -apple-system, serif;
+  --bh-font-cjk-body: "PingFang TC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --bh-font-caps: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang TC", sans-serif;
+  --bh-font-hand: "Bradley Hand", "Caveat", "Georgia", "PingFang TC", cursive, serif;
 
-  --text-card-title-size: 17px;
-  --text-card-title-weight: 600;
-  --text-card-title-lh: 1.2;
-  --text-card-title-ls: -0.1px;
+  /* Typography — Scale (1px = 1pt, measured at 430–440pt phone) */
+  --bh-text-cover-size: 52px;
+  --bh-text-sheet-title-size: 46px;
+  --bh-text-detail-title-size: 31px;
+  --bh-text-screen-title-size: 22px;
+  --bh-text-section-head-size: 20px;
+  --bh-text-figure-size: 22px;
+  --bh-text-button-size: 18px;
+  --bh-text-hand-size: 19px;
+  --bh-text-row-title-size: 16px;
+  --bh-text-tab-size: 15px;
+  --bh-text-item-title-size: 14.5px;
+  --bh-text-aside-size: 13.5px;
+  --bh-text-small-figure-size: 13px;
+  --bh-text-meta-size: 12px;
+  --bh-text-pill-size: 12.5px;
+  --bh-text-tabbar-size: 10.5px;
+  --bh-text-caps-size: 9.5px;
+  --bh-text-caps-sm-size: 8.5px;
+  --bh-caps-tracking: 0.13em;
 
-  --text-body-size: 15px;
-  --text-body-weight: 400;
-  --text-body-lh: 1.4;
-  --text-body-ls: 0px;
+  /* Border Radius Scale */
+  --bh-radius-plate-sm: 6px;
+  --bh-radius-plate: 8px;
+  --bh-radius-plate-hero: 10px;
+  --bh-radius-note: 14px;
+  --bh-radius-hero: 18px;
+  --bh-radius-sheet: 20px;
+  --bh-radius-pill: 9999px;
 
-  --text-row-size: 14px;
-  --text-row-weight: 400;
-  --text-row-lh: 1.3;
-  --text-row-ls: 0px;
-
-  --text-button-size: 15px;
-  --text-button-weight: 500;
-  --text-button-lh: 1.0;
-  --text-button-ls: 0px;
-
-  --text-caption-size: 10px;
-  --text-caption-weight: 500;
-  --text-caption-lh: 1.2;
-  --text-caption-ls: 1.2px;
-
-  --text-axis-size: 9px;
-  --text-axis-weight: 500;
-  --text-axis-lh: 1.0;
-  --text-axis-ls: 0.8px;
-
-  --text-tab-size: 10px;
-  --text-tab-weight: 500;
-  --text-tab-lh: 1.0;
-  --text-tab-ls: 0px;
-
-  /* Border Radii (Continuous) */
-  --radius-marker: 9999px;
-  --radius-tab-item: 9999px;
-  --radius-pill: 9999px;
-  --radius-icon-disc: 9999px;
-  --radius-hero: 20px;
-  --radius-card: 22px;
-  --radius-tile: 20px;
-  --radius-plate: 24px;
-  --radius-plate-inset: 14px;
-
-  /* Spacing & Layout (4px rhythm) */
-  --space-margin: 16px;
-  --space-card-padding: 16px;
-  --space-plate-inset: 8px;
-  --space-grid-gap: 12px;
-  --space-section-gap: 16px;
-  --space-header-gap: 20px;
-  --size-icon-button: 40px;
-  --size-status-disc: 24px;
-  --size-pill-height: 44px;
-  --size-tab-height: 56px;
-  --space-bottom-inset: 48px;
-  --layout-max-width: 402px;
+  /* Spacing & Layout (2pt base unit) */
+  --bh-margin: 20px;
+  --bh-margin-sheet: 16px;
+  --bh-section-gap: 26px;
+  --bh-head-gap: 14px;
+  --bh-grid-col-gap: 14px;
+  --bh-grid-row-gap: 20px;
+  --bh-key-size: 38px;
+  --bh-avatar-size: 40px;
+  --bh-tabbar-height: 66px;
+  --bh-max-width: 440px;
+  --bh-tablet-max-width: 560px;
 
   /* Motion */
-  --press-scale: 0.97;
-  --press-opacity: 0.85;
-  --press-duration: 120ms;
+  --bh-press-duration: 130ms;
+  --bh-press-scale: 0.975;
 }
 
-/* Dark Mode — Strict Monochrome Inversion */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-canvas: #000000;
-    --color-surface: #1C1C1E;
-    --color-inverted: #FFFFFF;
-    --color-on-inverted: #111111;
-    --color-on-inverted-secondary: #5F6368;
-    --color-well: #2C2C2E;
-    --color-plate-block: #2C2C2E;
-    --color-plate-ground: #1C1C1E;
-    --color-divider: #2C2C2E;
-    --color-ink: #FFFFFF;
-    --color-secondary: #B4B6BA;
-    --color-tertiary: #6E7074;
-    --color-chart-line: #8FA9C4;
+/* Optional Dark Appearance (Section 2 of Butter Hatch spec) */
+:root[data-theme="dark"] {
+  --bh-paper: #1E1C19;
+  --bh-sheet: #262320;
+  --bh-sticker: #2E2A26;
+  --bh-hairline: #3F3A33;
+  --bh-ink: #EFE8D6;
+  --bh-warm-ink: #D8CFC0;
+  --bh-secondary: #A69F8E;
+  --bh-faint: #756F62;
+  --bh-sticker-border: rgba(239, 232, 214, 0.10);
+  --bh-plate-border: rgba(239, 232, 214, 0.18);
+  --bh-plate-keyline: rgba(34, 35, 34, 0.50);
+  --bh-shadow-plate: 0 3px 6px rgba(0, 0, 0, 0.36);
+  --bh-shadow-plate-sm: 0 1.5px 3px rgba(0, 0, 0, 0.30);
+  --bh-shadow-plate-hero: 0 6px 12px rgba(0, 0, 0, 0.44);
+  --bh-shadow-sticker: 0 8px 16px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.25);
+  /* Butter #F8E098 and Bottle Green #218871 stay unchanged per spec */
+}
+
+@media (max-width: 402px) {
+  :root {
+    --bh-text-cover-size: 46px;
+    --bh-text-sheet-title-size: 40px;
+    --bh-text-detail-title-size: 28px;
   }
 }
 
-:root[data-theme="dark"] {
-  --color-canvas: #000000;
-  --color-surface: #1C1C1E;
-  --color-inverted: #FFFFFF;
-  --color-on-inverted: #111111;
-  --color-on-inverted-secondary: #5F6368;
-  --color-well: #2C2C2E;
-  --color-plate-block: #2C2C2E;
-  --color-plate-ground: #1C1C1E;
-  --color-divider: #2C2C2E;
-  --color-ink: #FFFFFF;
-  --color-secondary: #B4B6BA;
-  --color-tertiary: #6E7074;
-  --color-chart-line: #8FA9C4;
+@media (min-width: 768px) {
+  :root {
+    --bh-max-width: 520px;
+  }
 }

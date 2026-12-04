@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>MeWeAl Studio</title>
-  <meta name="description" content="MeWeAl Studio — 產品支援與隱私權政策目錄。" />
+  <title>MeWeAl Studio (千本)</title>
+  <meta name="description" content="MeWeAl Studio (千本) — 產品支援、隱私權政策與 app-ads.txt 官方目錄。" />
+  <meta name="theme-color" content="#F0EAD8" id="themeColorMeta" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./tokens.css" />
   <style>
     *, *::before, *::after {
@@ -15,12 +16,17 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bh-paper);
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--color-canvas);
-      color: var(--color-ink);
-      font-family: var(--font-display);
+      background-color: var(--bh-paper);
+      color: var(--bh-ink);
+      font-family: var(--bh-font-cjk-body);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -31,273 +37,234 @@
       justify-content: center;
     }
 
-    .notebook {
+    .journal-shell {
       width: 100%;
-      max-width: var(--layout-max-width);
-      padding: calc(16px + env(safe-area-inset-top, 0px)) var(--space-margin) calc(var(--space-bottom-inset) + env(safe-area-inset-bottom, 0px));
+      max-width: min(100%, var(--bh-max-width));
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-color: var(--bh-paper);
+      overflow-x: clip;
+    }
+
+    .journal-page {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) var(--bh-margin) calc(var(--bh-tabbar-height) + 36px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
     }
 
-    /* Top Chrome — No Nav Bar; Centred Caption + 40px White Icon Discs */
-    .top-chrome {
-      display: grid;
-      grid-template-columns: var(--size-icon-button) 1fr var(--size-icon-button);
-      align-items: center;
-      gap: 8px;
+    /* Typography Helpers — Three Fixed Voices + Handwriting */
+    .caps-label {
+      font-family: var(--bh-font-caps);
+      font-size: var(--bh-text-caps-size);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: var(--bh-caps-tracking);
+      text-transform: uppercase;
+      color: var(--bh-secondary);
     }
 
-    .icon-disc {
-      width: var(--size-icon-button);
-      height: var(--size-icon-button);
-      border-radius: var(--radius-icon-disc);
-      background: var(--color-surface);
-      color: var(--color-ink);
-      border: none;
+    .caps-label--sm {
+      font-size: var(--bh-text-caps-sm-size);
+    }
+
+    .caps-label--green {
+      color: var(--bh-green);
+    }
+
+    .serif-title {
+      font-family: var(--bh-font-cjk-title);
+      font-weight: 700;
+      color: var(--bh-ink);
+    }
+
+    .serif-aside {
+      font-family: var(--bh-font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--bh-secondary);
+    }
+
+    .cjk-aside {
+      font-family: var(--bh-font-cjk-body);
+      font-style: normal;
+      font-weight: 400;
+      color: var(--bh-secondary);
+    }
+
+    /* 1. Screen Header (20px margins, 40px line-drawn avatar + caps + bold serif 22px + round keys) */
+    .screen-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0 14px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .studio-avatar {
+      width: var(--bh-avatar-size);
+      height: var(--bh-avatar-size);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .header-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .header-title {
+      margin: 0;
+      font-family: var(--bh-font-cjk-title);
+      font-size: clamp(17px, 4.7vw, 21px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.4px;
+      color: var(--bh-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Round Key — 38px circle, #FDFCF7 fill, 1.5px ink outline, no shadow */
+    .round-key {
+      width: var(--bh-key-size);
+      height: var(--bh-key-size);
+      border-radius: var(--bh-radius-pill);
+      background: var(--bh-sticker);
+      border: 1.5px solid var(--bh-ink);
+      color: var(--bh-ink);
       padding: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       text-decoration: none;
-      transition: transform var(--press-duration) ease, opacity var(--press-duration) ease;
+      transition: transform var(--bh-press-duration) ease, background-color var(--bh-press-duration) ease;
     }
 
-    .icon-disc:active {
-      transform: scale(var(--press-scale));
-      opacity: var(--press-opacity);
+    .round-key:hover {
+      background: var(--bh-sheet);
     }
 
-    .icon-disc svg {
-      width: 18px;
-      height: 18px;
+    .round-key:active {
+      transform: scale(var(--bh-press-scale));
+    }
+
+    .round-key svg {
+      width: 16px;
+      height: 16px;
       display: block;
-      fill: currentColor;
     }
 
-    .caption {
-      font-size: var(--text-caption-size);
-      font-weight: var(--text-caption-weight);
-      line-height: var(--text-caption-lh);
-      letter-spacing: var(--text-caption-ls);
-      text-transform: uppercase;
-      color: var(--color-tertiary);
-    }
-
-    .top-caption {
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Centred Title */
-    .screen-title {
-      margin: var(--space-header-gap) 0 0;
-      text-align: center;
-      font-size: var(--text-title-size);
-      font-weight: var(--text-title-weight);
-      line-height: var(--text-title-lh);
-      letter-spacing: var(--text-title-ls);
-      color: var(--color-ink);
-    }
-
-    /* Filter Row — Centred Captions 20px Apart, Selected = Ink + 4px Dot, No Chips */
-    .filter-row {
-      margin: 14px 0 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .filter-btn {
-      background: none;
-      border: none;
-      padding: 4px 0;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: var(--text-caption-size);
-      font-weight: var(--text-caption-weight);
-      line-height: var(--text-caption-lh);
-      letter-spacing: var(--text-caption-ls);
-      text-transform: uppercase;
-      color: var(--color-tertiary);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: opacity var(--press-duration) ease, color var(--press-duration) ease;
-    }
-
-    .filter-btn[aria-pressed="true"] {
-      color: var(--color-ink);
-    }
-
-    .filter-btn .filter-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: var(--radius-marker);
-      background: currentColor;
-      display: none;
-    }
-
-    .filter-btn[aria-pressed="true"] .filter-dot {
-      display: inline-block;
-    }
-
-    /* THE SINGLE INVERTED BLOCK — Hero Index Card (20px Radius, Zero Borders/Shadows) */
-    .hero-card {
-      margin-top: var(--space-header-gap);
-      background: var(--color-inverted);
-      color: var(--color-on-inverted);
-      border-radius: var(--radius-hero);
-      padding: var(--space-card-padding);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .hero-figure-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .hero-figure {
-      font-size: var(--text-hero-figure-size);
-      font-weight: var(--text-hero-figure-weight);
-      line-height: var(--text-hero-figure-lh);
-      letter-spacing: var(--text-hero-figure-ls);
-      color: var(--color-on-inverted);
-    }
-
-    .hero-caption {
-      color: var(--color-on-inverted-secondary);
-    }
-
-    .hero-metrics {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-      padding-top: 2px;
-    }
-
-    .hero-metric {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 3px;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .hero-metric-value {
-      font-size: var(--text-stat-value-size);
-      font-weight: var(--text-stat-value-weight);
-      line-height: var(--text-stat-value-lh);
-      letter-spacing: var(--text-stat-value-ls);
-      color: var(--color-on-inverted);
-    }
-
-    .hero-note {
-      margin: 0;
-      font-size: var(--text-row-size);
-      font-weight: var(--text-row-weight);
-      line-height: 1.45;
-      color: var(--color-on-inverted-secondary);
-    }
-
-    .hero-note a {
-      color: var(--color-on-inverted);
-      text-decoration: none;
-      border-bottom: 1px solid var(--color-on-inverted-secondary);
-      padding-bottom: 1px;
-    }
-
-    /* Stat Strip — On Canvas, 0.5px #E3E4E6 Vertical Rules 28px Tall */
-    .stat-strip {
-      margin-top: var(--space-section-gap);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      align-items: center;
-      padding: 4px 0;
-    }
-
-    .stat-cell {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+    /* 2. Hero Sticker ("the now card") — #FDFCF7, 18px corners, sticker shadow, bookmark ribbon */
+    .hero-sticker {
       position: relative;
+      margin-top: 6px;
+      background: var(--bh-sticker);
+      border: 0.7px solid var(--bh-sticker-border);
+      border-radius: var(--bh-radius-hero);
+      box-shadow: var(--bh-shadow-sticker);
+      padding: 16px;
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
     }
 
-    .stat-cell + .stat-cell::before {
+    .bookmark-ribbon {
+      position: absolute;
+      top: -9px;
+      right: 22px;
+      width: 24px;
+      height: 42px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* 3:4 Picture Plate */
+    .plate {
+      position: relative;
+      border-radius: var(--bh-radius-plate);
+      border: 0.7px solid var(--bh-plate-border);
+      box-shadow: var(--bh-shadow-plate);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .plate--sage { background: var(--bh-plate-sage); }
+    .plate--clay { background: var(--bh-plate-clay); }
+    .plate--dusk { background: var(--bh-plate-dusk); }
+    .plate--plum { background: var(--bh-plate-plum); }
+    .plate--straw { background: var(--bh-plate-straw); }
+    .plate--olive { background: var(--bh-plate-olive); }
+    .plate--dark { background: var(--bh-plate-dark); }
+
+    .plate--framed::after {
       content: "";
       position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 0.5px;
-      height: 28px;
-      background: var(--color-divider);
+      inset: 6px;
+      border-radius: calc(var(--bh-radius-plate) - 3px);
+      border: 0.9px solid var(--bh-plate-keyline);
+      pointer-events: none;
     }
 
-    .stat-value {
-      font-size: var(--text-stat-value-size);
-      font-weight: var(--text-stat-value-weight);
-      line-height: var(--text-stat-value-lh);
-      letter-spacing: var(--text-stat-value-ls);
-      color: var(--color-ink);
+    .plate--dark.plate--framed::after {
+      border-color: var(--bh-plate-dark-keyline);
     }
 
-    /* 2-Column App Atlas Grid — Borderless White Plates, 20px Radius, 12px Gap */
-    .atlas-grid {
-      margin-top: var(--space-section-gap);
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-grid-gap);
+    .plate-serial {
+      position: relative;
+      z-index: 1;
+      padding-top: 10px;
+      font-family: var(--bh-font-serif);
+      font-style: italic;
+      font-size: 10.5px;
+      line-height: 1;
+      color: #222322;
+      opacity: 0.84;
     }
 
-    .atlas-grid.single-col {
-      grid-template-columns: 1fr;
-    }
-
-    .app-tile {
-      background: var(--color-surface);
-      border-radius: var(--radius-tile);
-      padding: var(--space-plate-inset);
-      text-decoration: none;
-      color: var(--color-ink);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: transform var(--press-duration) ease, opacity var(--press-duration) ease;
-    }
-
-    .app-tile[hidden] {
-      display: none;
-    }
-
-    .app-tile:active {
-      transform: scale(var(--press-scale));
-      opacity: var(--press-opacity);
+    .plate--dark .plate-serial {
+      color: var(--bh-butter);
+      opacity: 0.92;
     }
 
     .plate-art {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      aspect-ratio: 168 / 124;
-      border-radius: var(--radius-plate-inset);
-      background: var(--color-plate-ground);
-      overflow: hidden;
-      display: block;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px 10px;
     }
 
     .plate-art svg {
@@ -306,97 +273,307 @@
       display: block;
     }
 
-    .tile-meta {
-      padding: 0 6px 6px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 8px;
+    .hero-plate {
+      width: 90px;
+      height: 120px;
+      transform: rotate(-3deg);
+      box-shadow: var(--bh-shadow-plate-hero);
+      margin-top: 2px;
     }
 
-    .tile-text {
+    .hero-body {
+      flex: 1;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 12px;
+    }
+
+    .hero-top-group {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .tile-heading {
-      display: flex;
-      align-items: baseline;
-      gap: 5px;
-      min-width: 0;
-    }
-
-    .tile-index {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--color-tertiary);
-      flex-shrink: 0;
-    }
-
-    .tile-title {
-      font-family: var(--font-cjk-title);
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.1px;
-      color: var(--color-ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tile-sub {
-      font-size: 9px;
-      font-weight: 500;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: var(--color-tertiary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* 24px Solid Black Disc with White Solid Glyph */
-    .status-disc {
-      width: var(--size-status-disc);
-      height: var(--size-status-disc);
-      border-radius: var(--radius-icon-disc);
-      background: var(--color-ink);
-      color: var(--color-surface);
+    .live-signal {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--bh-radius-pill);
+      background: var(--bh-green);
       flex-shrink: 0;
     }
 
-    .status-disc svg {
-      width: 12px;
-      height: 12px;
-      fill: currentColor;
+    .hero-title {
+      margin: 2px 0 0;
+      font-family: var(--bh-font-cjk-title);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+      color: var(--bh-ink);
+    }
+
+    .hero-aside {
+      margin: 0;
+      font-family: var(--bh-font-serif);
+      font-style: italic;
+      font-size: 13.5px;
+      line-height: 1.32;
+      color: var(--bh-secondary);
+    }
+
+    .hero-progress-wrap {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .hero-progress-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-pct {
+      font-family: var(--bh-font-serif);
+      font-size: var(--bh-text-small-figure-size);
+      font-weight: 700;
+      color: var(--bh-ink);
+    }
+
+    /* Thin Bar — 4px capsule, hairline track, ink fill (never green) */
+    .thin-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: var(--bh-radius-pill);
+      background: var(--bh-hairline);
+      overflow: hidden;
+    }
+
+    .thin-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: var(--bh-radius-pill);
+      background: var(--bh-ink);
+    }
+
+    /* 3. Text Tabs — Plain words 18px apart, active = bold ink + sine squiggle, rest = italic #696457 */
+    .text-tabs {
+      margin-top: 22px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .text-tabs-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .text-tabs-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0 0 11px;
+      margin: 0;
+      cursor: pointer;
+      position: relative;
+      font-family: var(--bh-font-serif);
+      font-size: var(--bh-text-tab-size);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--bh-secondary);
+      white-space: nowrap;
+      transition: color var(--bh-press-duration) ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--bh-ink);
+    }
+
+    .tab-btn[aria-pressed="true"] {
+      font-style: normal;
+      font-weight: 700;
+      color: var(--bh-ink);
+    }
+
+    .tab-squiggle {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 7px;
+      width: 100%;
+      display: none;
+      overflow: visible;
+    }
+
+    .tab-btn[aria-pressed="true"] .tab-squiggle {
       display: block;
     }
 
-    /* Fact / Document List Plate — White 22px Radius, 16px Row Padding, Inset Hairline Separators */
-    .doc-plate {
-      margin-top: var(--space-section-gap);
-      background: var(--color-surface);
-      border-radius: var(--radius-card);
-      overflow: hidden;
+    .tab-count-badge {
+      font-family: var(--bh-font-caps);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--bh-faint);
+      margin-left: 3px;
+      vertical-align: 1px;
     }
 
-    .doc-plate-head {
-      padding: 16px 16px 8px;
+    .tab-btn[aria-pressed="true"] .tab-count-badge {
+      color: var(--bh-secondary);
+    }
+
+    /* Section Head — Georgia Bold 20px left + caps label right */
+    .section-head {
+      margin-top: var(--bh-section-gap);
+      margin-bottom: var(--bh-head-gap);
       display: flex;
+      align-items: baseline;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-head--tight {
+      margin-top: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--bh-font-cjk-title);
+      font-size: var(--bh-text-section-head-size);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.25px;
+      color: var(--bh-ink);
+    }
+
+    /* 4. Shelf Grid — 3 columns of 3:4 plates on bare paper */
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--bh-grid-col-gap);
+      row-gap: var(--bh-grid-row-gap);
+    }
+
+    .shelf-grid.is-single {
+      grid-template-columns: minmax(0, 152px);
+    }
+
+    .shelf-item {
+      text-decoration: none;
+      color: var(--bh-ink);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--bh-press-duration) ease;
+    }
+
+    .shelf-item[hidden] {
+      display: none;
+    }
+
+    .shelf-item:active {
+      transform: scale(var(--bh-press-scale));
+    }
+
+    .shelf-plate {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+    }
+
+    .shelf-item:hover .shelf-plate {
+      transform: translateY(-2px);
+      transition: transform 160ms ease;
+    }
+
+    .shelf-title {
+      margin: 10px 0 0;
+      font-family: var(--bh-font-cjk-title);
+      font-size: var(--bh-text-item-title-size);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--bh-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shelf-meta {
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 5. Figure Strip — Hairline, 3 equal centred columns split by 1x36px hairlines, hairline */
+    .figure-strip {
+      margin-top: var(--bh-section-gap);
+      border-top: 1px solid var(--bh-hairline);
+      border-bottom: 1px solid var(--bh-hairline);
+      padding: 14px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       align-items: center;
     }
 
+    .figure-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      position: relative;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .figure-cell + .figure-cell::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 36px;
+      background: var(--bh-hairline);
+    }
+
+    .figure-value {
+      font-family: var(--bh-font-serif);
+      font-size: var(--bh-text-figure-size);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--bh-ink);
+    }
+
+    /* 6. Plain List Rows on Bare Paper (No white card container per Butter Hatch Do's & Don'ts) */
     .doc-list {
       list-style: none;
       margin: 0;
       padding: 0;
+      display: flex;
+      flex-direction: column;
     }
 
     .doc-item {
@@ -411,343 +588,796 @@
       content: "";
       position: absolute;
       top: 0;
-      left: 44px;
-      right: 16px;
-      height: 0.5px;
-      background: var(--color-divider);
+      left: 54px;
+      right: 0;
+      height: 1px;
+      background: var(--bh-hairline);
     }
 
     .doc-link {
-      display: grid;
-      grid-template-columns: 20px 1fr auto;
+      display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 14px 16px;
+      gap: 14px;
+      min-height: 64px;
+      padding: 8px 0;
       text-decoration: none;
-      color: var(--color-ink);
-      transition: transform var(--press-duration) ease, opacity var(--press-duration) ease;
+      color: var(--bh-ink);
+      transition: opacity var(--bh-press-duration) ease;
     }
 
     .doc-link:active {
-      transform: scale(var(--press-scale));
-      opacity: var(--press-opacity);
+      opacity: 0.72;
     }
 
-    .doc-num {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--color-tertiary);
+    .row-plate {
+      width: 40px;
+      height: 52px;
+      border-radius: var(--bh-radius-plate-sm);
+      box-shadow: var(--bh-shadow-plate-sm);
+      padding: 6px;
+      justify-content: center;
+    }
+
+    .row-plate svg {
+      width: 24px;
+      height: 24px;
+      display: block;
     }
 
     .doc-body {
+      flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+      gap: 3px;
     }
 
-    .doc-name {
-      font-family: var(--font-cjk-body);
-      font-size: var(--text-row-size);
-      font-weight: 500;
-      line-height: 1.35;
-      color: var(--color-ink);
+    .doc-title {
+      font-family: var(--bh-font-cjk-title);
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--bh-ink);
     }
 
-    .doc-meta {
-      font-size: var(--text-caption-size);
-      font-weight: var(--text-caption-weight);
-      letter-spacing: 0.6px;
-      color: var(--color-secondary);
+    .doc-aside {
+      font-family: var(--bh-font-serif);
+      font-style: italic;
+      font-size: 12.5px;
+      line-height: 1.25;
+      color: var(--bh-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .doc-arrow {
-      width: 14px;
-      height: 14px;
-      fill: var(--color-tertiary);
+    /* Step / Action Marker Circle (22px, 1.5px ink outline, paper fill -> butter fill on hover) */
+    .row-marker {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--bh-radius-pill);
+      border: 1.5px solid var(--bh-ink);
+      background: var(--bh-paper);
+      color: var(--bh-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, transform 140ms ease;
+    }
+
+    .doc-link:hover .row-marker {
+      background: var(--bh-butter);
+      transform: translateX(2px);
+    }
+
+    .row-marker svg {
+      width: 11px;
+      height: 11px;
+      display: block;
+    }
+
+    /* 7. Hand-Kept Note Sticker (-1.4deg tilt, hanging pencil with off-register butter spot) + Small Badge Pill */
+    .sticker-cluster {
+      margin-top: 30px;
+      padding: 0 4px 10px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .note-card {
+      width: 100%;
+      position: relative;
+      background: var(--bh-sticker);
+      border: 0.7px solid var(--bh-sticker-border);
+      border-radius: var(--bh-radius-note);
+      box-shadow: var(--bh-shadow-sticker);
+      padding: 16px 56px 16px 18px;
+      transform: rotate(-1.4deg);
+    }
+
+    .note-pencil {
+      position: absolute;
+      top: -16px;
+      right: 4px;
+      width: 64px;
+      height: 74px;
+      pointer-events: none;
+    }
+
+    .note-hand {
+      margin: 7px 0 10px;
+      font-family: var(--bh-font-hand);
+      font-size: var(--bh-text-hand-size);
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--bh-ink);
+    }
+
+    .note-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .note-squiggle {
+      width: 76px;
+      height: 8px;
+      display: block;
+    }
+
+    .squiggle-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-decoration: none;
+      font-family: var(--bh-font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--bh-warm-ink);
+    }
+
+    .squiggle-link svg {
+      width: 100%;
+      height: 6px;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Small Tilted Badge Pill (Second & final bottle-green live signal on screen) */
+    .badge-pill {
+      position: relative;
+      z-index: 2;
+      margin-top: -10px;
+      margin-right: 10px;
+      transform: rotate(3deg);
+      background: var(--bh-sticker);
+      border: 0.7px solid var(--bh-sticker-border);
+      border-radius: var(--bh-radius-pill);
+      box-shadow: var(--bh-shadow-sticker);
+      padding: 7px 18px 7px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--bh-ink);
+      transition: transform 150ms ease;
+    }
+
+    .badge-pill:hover {
+      transform: rotate(1.5deg) translateY(-1px);
+    }
+
+    .badge-green-disc {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--bh-radius-pill);
+      background: var(--bh-green);
+      color: var(--bh-sticker);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    /* Footer */
-    .studio-footer {
-      margin-top: 28px;
-      padding-top: 4px;
-      text-align: center;
+    .badge-green-disc svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .badge-pill-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .badge-pill-title {
+      font-family: var(--bh-font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--bh-ink);
+    }
+
+    .badge-pill-sub {
+      font-family: var(--bh-font-serif);
+      font-style: italic;
       font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 0.2px;
-      color: var(--color-secondary);
+      color: var(--bh-secondary);
+    }
+
+    /* Studio Footer on Bare Paper */
+    .studio-footer {
+      margin-top: 22px;
+      text-align: center;
+      font-family: var(--bh-font-serif);
+      font-style: italic;
+      font-size: 12.5px;
+      color: var(--bh-secondary);
+    }
+
+    /* 8. Bottom Wavy-Edge Tab Bar (Paper ground, no blur, no shadow, slow wave ink line) */
+    .tab-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: min(100%, var(--bh-max-width));
+      background: var(--bh-paper);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      z-index: 20;
+    }
+
+    .tab-bar-wave {
+      width: 100%;
+      height: 7px;
+      display: block;
+      margin-top: -3px;
+    }
+
+    .tab-bar-items {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: var(--bh-tabbar-height);
+      align-items: center;
+      padding: 2px 6px 6px;
+    }
+
+    .tab-bar-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--bh-secondary);
+      font-family: var(--bh-font-caps);
+      font-size: var(--bh-text-tabbar-size);
+      font-weight: 500;
+      position: relative;
+      padding: 6px 0 10px;
+    }
+
+    .tab-bar-link svg.nav-glyph {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .tab-bar-link .nav-squiggle {
+      width: 22px;
+      height: 5px;
+      position: absolute;
+      bottom: 2px;
+      display: none;
+    }
+
+    .tab-bar-link.is-active {
+      color: var(--bh-ink);
+      font-weight: 700;
+    }
+
+    .tab-bar-link.is-active .nav-squiggle {
+      display: block;
+    }
+
+    @media (max-width: 390px) {
+      .hero-plate {
+        width: 80px;
+        height: 108px;
+      }
+      .hero-title {
+        font-size: 19px;
+      }
+      .header-title {
+        font-size: 19.5px;
+      }
+      .shelf-grid {
+        column-gap: 10px;
+      }
+      .text-tabs-row {
+        gap: 14px;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="notebook">
-    <!-- Top Chrome -->
-    <header class="top-chrome">
-      <a class="icon-disc" href="mailto:meweal.studio@gmail.com" aria-label="聯絡 MeWeAl Studio" title="聯絡 MeWeAl Studio">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 6.75A2.75 2.75 0 0 1 5.75 4h12.5A2.75 2.75 0 0 1 21 6.75v10.5A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75Zm2.22-.75L12 11.1 18.78 6H5.22Zm13.78 2.25-6.4 4.8a1 1 0 0 1-1.2 0L5 8.25v9c0 .41.34.75.75.75h12.5c.41 0 .75-.34.75-.75v-9Z"/>
+  <div class="journal-shell">
+    <main class="journal-page" id="top">
+
+      <!-- 1. Screen Header -->
+      <header class="screen-header">
+        <div class="header-brand">
+          <!-- 40px line-drawn studio emblem with off-register butter disc -->
+          <svg class="studio-avatar" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="23.5" r="16.5" fill="#F8E098"/>
+            <circle cx="21" cy="21" r="17" stroke="var(--bh-ink)" stroke-width="1.5"/>
+            <!-- Hand-drawn studio nib & notebook glyph -->
+            <path d="M14.5 26.5c1.5-5.5 6.5-10.5 13-12-1 6.5-5.8 11.2-11.2 12.6l-1.8-.6Z" fill="var(--bh-sheet)" stroke="var(--bh-ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14.5 26.5 22 19" stroke="var(--bh-ink)" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="21.5" cy="19.5" r="1.3" fill="var(--bh-ink)"/>
+            <path d="M13 28.5h15.5" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+
+          <div class="header-titles">
+            <span class="caps-label">TAIPEI &middot; APP JOURNAL &middot; 2026</span>
+            <h1 class="header-title">MeWeAl Studio (千本)</h1>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a class="round-key" href="mailto:meweal.studio@gmail.com" aria-label="聯絡 MeWeAl Studio (千本)" title="聯絡 MeWeAl Studio (千本)">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="15" height="11" rx="2"/>
+              <path d="M3.5 5.8 10 10.7l6.5-4.9"/>
+            </svg>
+          </a>
+          <button class="round-key" id="themeToggle" type="button" aria-label="切換紙張淺色或深色模式" title="切換淺色或深色模式">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.8 12.6A5.8 5.8 0 0 1 7.4 5.2a6 6 0 1 0 7.4 7.4Z"/>
+              <path d="M14.5 4.2v2.4M13.3 5.4h2.4"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 2. Hero Sticker ("the now card") -->
+      <section class="hero-sticker" aria-label="工作室索引摘要">
+        <!-- Hanging Bookmark Ribbon (off-register butter fill + 1.6px ink outline) -->
+        <svg class="bookmark-ribbon" viewBox="0 0 26 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M5 4h18v36l-9-7.5L5 40V4Z" fill="#F8E098"/>
+          <path d="M3 2h18v36l-9-7.5L3 38V2Z" stroke="var(--bh-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-      </a>
 
-      <div class="caption top-caption">TAIPEI &middot; APP INDEX &middot; 2026</div>
+        <!-- Tilted -3deg 3:4 Picture Plate on Sage Ground -->
+        <div class="plate plate--sage plate--framed hero-plate" aria-hidden="true">
+          <span class="plate-serial">No. 03</span>
+          <div class="plate-art">
+            <svg viewBox="0 0 74 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Hand-drawn Studio Journal Book filled #F7F5EC with hatch shading -->
+              <rect x="13" y="12" width="48" height="54" rx="5" fill="#F7F5EC" stroke="#222322" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 12v54" stroke="#222322" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Diagonal hatch lines on right spine shadow -->
+              <path d="M53 16l6 9M53 25l6 9M53 34l6 9M53 43l6 9M53 52l6 9" stroke="#222322" stroke-width="0.95" stroke-linecap="round"/>
+              <!-- Little sun/moon stamp on cover -->
+              <circle cx="38" cy="34" r="8.5" stroke="#222322" stroke-width="1.5"/>
+              <path d="M36 28.5a5.5 5.5 0 1 0 6.5 7.2 4.5 4.5 0 1 1-6.5-7.2Z" fill="#222322"/>
+              <path d="M28 50h19M31 55h13" stroke="#222322" stroke-width="1.4" stroke-linecap="round"/>
+              <!-- Pen sparkle -->
+              <path d="M62 7v6M59 10h6" stroke="#222322" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
 
-      <button class="icon-disc" id="themeToggle" type="button" aria-label="切換淺色或深色模式" title="切換淺色或深色模式">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2a7 7 0 0 1 0 14V5Z"/>
-        </svg>
-      </button>
-    </header>
+        <div class="hero-body">
+          <div class="hero-top-group">
+            <div class="live-signal">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="caps-label caps-label--green">LIVE DIRECTORY</span>
+            </div>
+            <h2 class="hero-title">03 Published Apps</h2>
+            <p class="hero-aside">iOS &amp; watchOS support, privacy &amp; app-ads.txt</p>
+          </div>
 
-    <!-- Centred Title -->
-    <h1 class="screen-title">MeWeAl Studio.</h1>
+          <a class="hero-progress-wrap" href="https://chingjen-taipei.github.io/app-ads.txt">
+            <div class="hero-progress-meta">
+              <span class="caps-label caps-label--sm">APP-ADS.TXT AUTHORIZED</span>
+              <span class="hero-pct">100%</span>
+            </div>
+            <div class="thin-bar" aria-hidden="true">
+              <div class="thin-bar-fill"></div>
+            </div>
+          </a>
+        </div>
+      </section>
 
-    <!-- Filter Row -->
-    <nav class="filter-row" aria-label="應用程式分類篩選">
-      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">
-        <span class="filter-dot" aria-hidden="true"></span>ALL 3
-      </button>
-      <button class="filter-btn" type="button" data-filter="onethought" aria-pressed="false">
-        <span class="filter-dot" aria-hidden="true"></span>WAKEMOTTO 1
-      </button>
-      <button class="filter-btn" type="button" data-filter="lightsout" aria-pressed="false">
-        <span class="filter-dot" aria-hidden="true"></span>SLEEPPROOF 1
-      </button>
-      <button class="filter-btn" type="button" data-filter="threadsbar" aria-pressed="false">
-        <span class="filter-dot" aria-hidden="true"></span>THREADSBAR 1
-      </button>
+      <!-- 3. Text Tabs (Squiggle Selection, Zero Chips/Pills) -->
+      <nav class="text-tabs" aria-label="應用程式分類篩選">
+        <div class="text-tabs-row">
+          <button class="tab-btn" type="button" data-filter="all" aria-pressed="true">
+            All<span class="tab-count-badge">3</span>
+            <svg class="tab-squiggle" viewBox="0 0 36 7" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path d="M1 3.5c2.2-2.4 4.4 2.4 6.6 0s4.4 2.4 6.6 0 4.4 2.4 6.6 0 4.4 2.4 6.6 0 4.4 2.4 7.6 0" stroke="var(--bh-ink)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button class="tab-btn" type="button" data-filter="onethought" aria-pressed="false">
+            WakeMotto<span class="tab-count-badge">1</span>
+            <svg class="tab-squiggle" viewBox="0 0 84 7" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path d="M1 3.5c3-2.4 6 2.4 9 0s6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 10 0" stroke="var(--bh-ink)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button class="tab-btn" type="button" data-filter="lightsout" aria-pressed="false">
+            SleepProof<span class="tab-count-badge">1</span>
+            <svg class="tab-squiggle" viewBox="0 0 84 7" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path d="M1 3.5c3-2.4 6 2.4 9 0s6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 10 0" stroke="var(--bh-ink)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <button class="tab-btn" type="button" data-filter="threadsbar" aria-pressed="false">
+            ThreadsBar<span class="tab-count-badge">1</span>
+            <svg class="tab-squiggle" viewBox="0 0 84 7" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path d="M1 3.5c3-2.4 6 2.4 9 0s6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 10 0" stroke="var(--bh-ink)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- 4. Shelf Grid of 3:4 Picture Plates -->
+      <section id="shelf" aria-label="應用程式作品架">
+        <div class="section-head section-head--tight">
+          <h2 class="section-title">Studio Shelf</h2>
+          <span class="caps-label" id="shelfSummary">3 APPS &middot; IOS &amp; WATCHOS</span>
+        </div>
+
+        <div class="shelf-grid" id="shelfGrid">
+          <!-- No. 01 WakeMotto (Plate Straw #E9D08A) -->
+          <a class="shelf-item" data-app="onethought" href="https://chingjen-taipei.github.io/OneThought-iOS/">
+            <div class="plate plate--straw plate--framed shelf-plate" aria-hidden="true">
+              <span class="plate-serial">No. 01</span>
+              <div class="plate-art">
+                <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Hand-drawn mindfulness bell & quote slip -->
+                  <path d="M43 18c-13 0-21 10-21 24v12l-6 7h54l-6-7V42c0-14-8-24-21-24Z" fill="#F7F5EC" stroke="#222322" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M36 61a7 7 0 0 0 14 0" fill="#F7F5EC" stroke="#222322" stroke-width="1.7" stroke-linecap="round"/>
+                  <circle cx="43" cy="14" r="3.2" fill="#F7F5EC" stroke="#222322" stroke-width="1.6"/>
+                  <!-- Hatch shading neatly inside bell shadow side -->
+                  <path d="M51 28l6 8M53 38l6 8M54 48l5 7" stroke="#222322" stroke-width="0.95" stroke-linecap="round"/>
+                  <!-- Sound ripple arcs & sparkle -->
+                  <path d="M14 34c-3 4-3 10 0 14M72 34c3 4 3 10 0 14" stroke="#222322" stroke-width="1.4" stroke-linecap="round"/>
+                  <path d="M22 14v6M19 17h6" stroke="#222322" stroke-width="1.2" stroke-linecap="round"/>
+                  <circle cx="67" cy="20" r="1.4" fill="#222322"/>
+                  <circle cx="71" cy="24" r="1.2" fill="#222322"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="shelf-title">WakeMotto</h3>
+            <span class="caps-label caps-label--sm shelf-meta">敲醒 &middot; SUPPORT</span>
+          </a>
+
+          <!-- No. 02 SleepProof (Plate Dark #38332C drawn in Butter #F8E098 line per spec) -->
+          <a class="shelf-item" data-app="lightsout" href="https://chingjen-taipei.github.io/lightsout-docs/">
+            <div class="plate plate--dark plate--framed shelf-plate" aria-hidden="true">
+              <span class="plate-serial">No. 02</span>
+              <div class="plate-art">
+                <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Dark plate subject filled #554E43, drawn in butter #F8E098 line -->
+                  <path d="M47 16a21 21 0 1 0 21 27.5 16.5 16.5 0 1 1-21-27.5Z" fill="#554E43" stroke="#F8E098" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Hatch lines inside crescent shadow -->
+                  <path d="M30 33l7 8M29 41l8 9M34 49l7 8" stroke="#F8E098" stroke-width="0.95" stroke-linecap="round"/>
+                  <!-- Calm sea waves beneath -->
+                  <path d="M14 66c6-3 12 3 18 0s12 3 18 0 12 3 22 0" stroke="#F8E098" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M20 74c5-2.5 10 2.5 15 0s10 2.5 15 0 10 2.5 16 0" stroke="#F8E098" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
+                  <!-- Butter eight-point star & dots -->
+                  <path d="M62 17v7M58.5 20.5h7M60 18.5l4 4M64 18.5l-4 4" stroke="#F8E098" stroke-width="1.15" stroke-linecap="round"/>
+                  <circle cx="22" cy="22" r="1.4" fill="#F8E098"/>
+                  <circle cx="17" cy="28" r="1.1" fill="#F8E098"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="shelf-title">SleepProof</h3>
+            <span class="caps-label caps-label--sm shelf-meta">守護睡眠 &middot; SUPPORT</span>
+          </a>
+
+          <!-- No. 03 脆爆 ThreadsBar (Plate Clay #D3A48C) -->
+          <a class="shelf-item" data-app="threadsbar" href="https://chingjen-taipei.github.io/threadsbar-docs/">
+            <div class="plate plate--clay plate--framed shelf-plate" aria-hidden="true">
+              <span class="plate-serial">No. 03</span>
+              <div class="plate-art">
+                <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Hand-drawn menu-bar strip + stacked topic slips -->
+                  <rect x="14" y="18" width="58" height="15" rx="4.5" fill="#222322" stroke="#222322" stroke-width="1.6"/>
+                  <path d="M22 25.5h22" stroke="#F7F5EC" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="62" cy="25.5" r="2.6" fill="#F8E098"/>
+                  <rect x="14" y="40" width="58" height="14" rx="4" fill="#F7F5EC" stroke="#222322" stroke-width="1.7"/>
+                  <rect x="14" y="60" width="58" height="14" rx="4" fill="#F7F5EC" stroke="#222322" stroke-width="1.7"/>
+                  <!-- Hatch lines on right side of slips -->
+                  <path d="M58 43l5 8M64 43l5 8M58 63l5 8M64 63l5 8" stroke="#222322" stroke-width="0.95" stroke-linecap="round"/>
+                  <path d="M22 47h24M22 67h19" stroke="#222322" stroke-width="1.5" stroke-linecap="round"/>
+                  <!-- Sparkle garnish -->
+                  <path d="M70 10v5M67.5 12.5h5" stroke="#222322" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="shelf-title">ThreadsBar</h3>
+            <span class="caps-label caps-label--sm shelf-meta">脆爆 &middot; SUPPORT</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. Figure Strip (Hairlines top/bottom + 1x36px vertical dividers) -->
+      <section class="figure-strip" aria-label="目錄統計">
+        <div class="figure-cell">
+          <span class="figure-value">03</span>
+          <span class="caps-label caps-label--sm">APPS</span>
+        </div>
+        <div class="figure-cell">
+          <span class="figure-value">06</span>
+          <span class="caps-label caps-label--sm">PAGES</span>
+        </div>
+        <a class="figure-cell" href="https://chingjen-taipei.github.io/app-ads.txt">
+          <span class="figure-value">01</span>
+          <span class="caps-label caps-label--sm">ADS.TXT</span>
+        </a>
+      </section>
+
+      <!-- 6. Directory Plain List Rows on Bare Paper (All 6 Original Links Preserved) -->
+      <section id="directory" aria-label="支援與隱私權政策目錄">
+        <div class="section-head">
+          <h2 class="section-title">Support &amp; Privacy</h2>
+          <span class="caps-label" id="docSummary">06 LINKS</span>
+        </div>
+
+        <ul class="doc-list">
+          <li class="doc-item" data-app="onethought">
+            <a class="doc-link" href="https://chingjen-taipei.github.io/OneThought-iOS/">
+              <span class="plate plate--straw row-plate" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4.5c-3.8 0-6 2.8-6 6.8v3.2l-1.8 2h15.6l-1.8-2v-3.2c0-4-2.2-6.8-6-6.8Z" fill="#F7F5EC"/>
+                  <path d="M9.8 16.5a2.2 2.2 0 0 0 4.4 0"/>
+                </svg>
+              </span>
+              <span class="doc-body">
+                <span class="doc-title">敲醒 WakeMotto（OneThought）產品頁與支援</span>
+                <span class="doc-aside">Support &middot; /OneThought-iOS/</span>
+              </span>
+              <span class="row-marker" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="doc-item" data-app="onethought">
+            <a class="doc-link" href="https://chingjen-taipei.github.io/OneThought-iOS/privacy.html">
+              <span class="plate plate--olive row-plate" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3.8 5.5 6.5v5.3c0 4.3 2.8 7.5 6.5 8.7 3.7-1.2 6.5-4.4 6.5-8.7V6.5L12 3.8Z" fill="#F7F5EC"/>
+                  <path d="M9.4 12.1 11.2 13.9 14.8 10.2"/>
+                </svg>
+              </span>
+              <span class="doc-body">
+                <span class="doc-title">敲醒 WakeMotto（OneThought）隱私權政策</span>
+                <span class="doc-aside">Privacy Policy &middot; /OneThought-iOS/privacy.html</span>
+              </span>
+              <span class="row-marker" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="doc-item" data-app="lightsout">
+            <a class="doc-link" href="https://chingjen-taipei.github.io/lightsout-docs/">
+              <span class="plate plate--dark row-plate" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#F8E098" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15.4 5.2a6.8 6.8 0 1 0 3.4 11.8 5.4 5.4 0 1 1-3.4-11.8Z" fill="#554E43"/>
+                </svg>
+              </span>
+              <span class="doc-body">
+                <span class="doc-title">SleepProof 守護睡眠（LightsOut）產品頁與支援</span>
+                <span class="doc-aside">Support &middot; /lightsout-docs/</span>
+              </span>
+              <span class="row-marker" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="doc-item" data-app="lightsout">
+            <a class="doc-link" href="https://chingjen-taipei.github.io/lightsout-docs/privacy.html">
+              <span class="plate plate--dusk row-plate" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3.8 5.5 6.5v5.3c0 4.3 2.8 7.5 6.5 8.7 3.7-1.2 6.5-4.4 6.5-8.7V6.5L12 3.8Z" fill="#F7F5EC"/>
+                  <path d="M9.4 12.1 11.2 13.9 14.8 10.2"/>
+                </svg>
+              </span>
+              <span class="doc-body">
+                <span class="doc-title">SleepProof 守護睡眠（LightsOut）隱私權政策</span>
+                <span class="doc-aside">Privacy Policy &middot; /lightsout-docs/privacy.html</span>
+              </span>
+              <span class="row-marker" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="doc-item" data-app="threadsbar">
+            <a class="doc-link" href="https://chingjen-taipei.github.io/threadsbar-docs/">
+              <span class="plate plate--clay row-plate" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4.5" y="5.5" width="15" height="4.5" rx="1.5" fill="#222322"/>
+                  <rect x="4.5" y="12.5" width="15" height="6" rx="1.5" fill="#F7F5EC"/>
+                </svg>
+              </span>
+              <span class="doc-body">
+                <span class="doc-title">脆爆 ThreadsBar 產品頁與支援</span>
+                <span class="doc-aside">Support &middot; /threadsbar-docs/</span>
+              </span>
+              <span class="row-marker" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
+              </span>
+            </a>
+          </li>
+
+          <li class="doc-item" data-app="threadsbar">
+            <a class="doc-link" href="https://chingjen-taipei.github.io/threadsbar-docs/privacy.html">
+              <span class="plate plate--plum row-plate" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3.8 5.5 6.5v5.3c0 4.3 2.8 7.5 6.5 8.7 3.7-1.2 6.5-4.4 6.5-8.7V6.5L12 3.8Z" fill="#F7F5EC"/>
+                  <path d="M9.4 12.1 11.2 13.9 14.8 10.2"/>
+                </svg>
+              </span>
+              <span class="doc-body">
+                <span class="doc-title">脆爆 ThreadsBar 隱私權政策</span>
+                <span class="doc-aside">Privacy Policy &middot; /threadsbar-docs/privacy.html</span>
+              </span>
+              <span class="row-marker" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 7. Tilted Hand-Kept Note Sticker + Bottle-Green Verified Badge Pill -->
+      <section class="sticker-cluster" aria-label="工作室備忘錄">
+        <div class="note-card">
+          <!-- Drawn pencil rotated 36deg with off-register butter spot -->
+          <svg class="note-pencil" viewBox="0 0 72 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g transform="rotate(36 38 41)">
+              <!-- Off-register butter spot -->
+              <rect x="31" y="16" width="13" height="44" rx="2.5" fill="#F8E098"/>
+              <!-- Ink pencil body -->
+              <rect x="28" y="14" width="13" height="43" rx="2" fill="var(--bh-sheet)" stroke="var(--bh-ink)" stroke-width="1.6"/>
+              <path d="M28 22h13M34.5 22v35" stroke="var(--bh-ink)" stroke-width="1.2"/>
+              <!-- Pencil tip -->
+              <path d="M28 57l6.5 14 6.5-14Z" fill="var(--bh-paper)" stroke="var(--bh-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M32.4 66.5h4.2L34.5 71Z" fill="var(--bh-ink)"/>
+            </g>
+            <!-- Little sparkle -->
+            <path d="M12 18v5M9.5 20.5h5" stroke="var(--bh-ink)" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+
+          <span class="caps-label">NOTE FROM STUDIO</span>
+          <p class="note-hand">Quiet iOS &amp; watchOS tools — official support, privacy policies, and authorized app-ads.txt.</p>
+
+          <div class="note-footer">
+            <svg class="note-squiggle" viewBox="0 0 76 8" fill="none" aria-hidden="true">
+              <path d="M1 4c2.8-2.6 5.6 2.6 8.4 0s5.6 2.6 8.4 0 5.6 2.6 8.4 0 5.6 2.6 8.4 0 5.6 2.6 8.4 0 5.6 2.6 8.4 0 5.6 2.6 8.4 0 5.6 2.6 8.4 0 5.6 2.6 7.8 0" stroke="var(--bh-ink)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <a class="squiggle-link" href="mailto:meweal.studio@gmail.com">
+              <span>meweal.studio@gmail.com</span>
+              <svg viewBox="0 0 120 6" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M1 3c4-2.2 8 2.2 12 0s8 2.2 12 0 8 2.2 12 0 8 2.2 12 0 8 2.2 12 0 8 2.2 12 0 8 2.2 12 0 8 2.2 12 0 8 2.2 11 0" stroke="var(--bh-warm-ink)" stroke-width="1.15" stroke-linecap="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <a class="badge-pill" href="https://chingjen-taipei.github.io/app-ads.txt">
+          <span class="badge-green-disc" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.8 10.4 8.4 14l6.8-7.4"/>
+            </svg>
+          </span>
+          <span class="badge-pill-text">
+            <span class="badge-pill-title">app-ads.txt</span>
+            <span class="badge-pill-sub">authorized &middot; live</span>
+          </span>
+        </a>
+      </section>
+
+      <!-- Studio Footer -->
+      <footer class="studio-footer">@2026 MeWeAl Studio (千本)</footer>
+    </main>
+
+    <!-- 8. Bottom Wavy-Edge Tab Bar -->
+    <nav class="tab-bar" aria-label="快速導覽">
+      <svg class="tab-bar-wave" viewBox="0 0 440 7" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 3.5 Q 55 1 110 3.5 T 220 3.5 T 330 3.5 T 440 3.5" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <div class="tab-bar-items">
+        <a class="tab-bar-link is-active" href="#top" data-nav="shelf">
+          <svg class="nav-glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="3.5" width="14" height="15" rx="2.2"/>
+            <path d="M8 3.5v15M11.5 8.5h3.5M11.5 12h2.5"/>
+          </svg>
+          <span>Shelf</span>
+          <svg class="nav-squiggle" viewBox="0 0 22 5" fill="none" aria-hidden="true">
+            <path d="M1 2.5c2-1.8 4 1.8 6 0s4 1.8 6 0 4 1.8 8 0" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <a class="tab-bar-link" href="#directory" data-nav="directory">
+          <svg class="nav-glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 6.5h12M5 11h12M5 15.5h8.5"/>
+          </svg>
+          <span>Docs</span>
+          <svg class="nav-squiggle" viewBox="0 0 22 5" fill="none" aria-hidden="true">
+            <path d="M1 2.5c2-1.8 4 1.8 6 0s4 1.8 6 0 4 1.8 8 0" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <a class="tab-bar-link" href="https://chingjen-taipei.github.io/app-ads.txt" data-nav="ads">
+          <svg class="nav-glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 3.2 5 5.8v5.1c0 4 2.5 6.9 6 8 3.5-1.1 6-4 6-8V5.8l-6-2.6Z"/>
+            <path d="M8.5 11.2 10.3 13l3.4-3.6"/>
+          </svg>
+          <span>Ads.txt</span>
+          <svg class="nav-squiggle" viewBox="0 0 22 5" fill="none" aria-hidden="true">
+            <path d="M1 2.5c2-1.8 4 1.8 6 0s4 1.8 6 0 4 1.8 8 0" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <a class="tab-bar-link" href="mailto:meweal.studio@gmail.com" data-nav="contact">
+          <svg class="nav-glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.2" y="5.2" width="15.6" height="11.6" rx="2.2"/>
+            <path d="M4.2 6.5 11 11.8l6.8-5.3"/>
+          </svg>
+          <span>Contact</span>
+          <svg class="nav-squiggle" viewBox="0 0 22 5" fill="none" aria-hidden="true">
+            <path d="M1 2.5c2-1.8 4 1.8 6 0s4 1.8 6 0 4 1.8 8 0" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
     </nav>
-
-    <!-- Signature Anchor: Single Inverted Block -->
-    <section class="hero-card" aria-label="工作室索引摘要">
-      <div class="hero-top">
-        <div class="hero-figure-group">
-          <div class="hero-figure">03</div>
-          <div class="caption hero-caption">PUBLISHED APPS</div>
-        </div>
-        <div class="hero-metrics">
-          <div class="hero-metric">
-            <span class="hero-metric-value">iOS &middot; watchOS</span>
-            <span class="caption hero-caption">PLATFORMS</span>
-          </div>
-          <a class="hero-metric" href="https://chingjen-taipei.github.io/app-ads.txt">
-            <span class="hero-metric-value">app-ads.txt</span>
-            <span class="caption hero-caption">AUTHORIZED</span>
-          </a>
-        </div>
-      </div>
-      <p class="hero-note">
-        official support pages, privacy policies, and <a href="https://chingjen-taipei.github.io/app-ads.txt">app-ads.txt</a> directory.
-      </p>
-    </section>
-
-    <!-- Stat Strip -->
-    <section class="stat-strip" aria-label="文件統計">
-      <div class="stat-cell">
-        <span class="stat-value">03</span>
-        <span class="caption">APPS</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-value">06</span>
-        <span class="caption">PAGES</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-value">01</span>
-        <span class="caption">ADS.TXT</span>
-      </div>
-    </section>
-
-    <!-- 2-Column App Atlas Grid (Monochrome Architectural Plates) -->
-    <section class="atlas-grid" id="atlasGrid" aria-label="應用程式列表">
-      <!-- 01 WakeMotto -->
-      <a class="app-tile" data-app="onethought" href="https://chingjen-taipei.github.io/OneThought-iOS/">
-        <span class="plate-art" aria-hidden="true">
-          <svg viewBox="0 0 168 124" xmlns="http://www.w3.org/2000/svg">
-            <!-- Monochrome Figure-Ground Blocks -->
-            <rect x="10" y="10" width="38" height="26" rx="4" fill="var(--color-plate-block)"/>
-            <rect x="120" y="10" width="38" height="22" rx="4" fill="var(--color-plate-block)"/>
-            <rect x="10" y="88" width="44" height="26" rx="4" fill="var(--color-plate-block)"/>
-            <rect x="116" y="84" width="42" height="30" rx="4" fill="var(--color-plate-block)"/>
-            <!-- Concentric Hairline Rings -->
-            <circle cx="84" cy="62" r="44" fill="none" stroke="var(--color-plate-block)" stroke-width="1"/>
-            <circle cx="84" cy="62" r="30" fill="none" stroke="var(--color-plate-block)" stroke-width="1"/>
-            <circle cx="84" cy="62" r="20" fill="none" stroke="var(--color-tertiary)" stroke-width="1"/>
-            <!-- Solid Ink Landmark Mass -->
-            <circle cx="84" cy="62" r="11" fill="var(--color-ink)"/>
-            <circle cx="84" cy="62" r="3.5" fill="var(--color-surface)"/>
-            <!-- Dimension Ticks -->
-            <line x1="22" y1="62" x2="36" y2="62" stroke="var(--color-tertiary)" stroke-width="0.75"/>
-            <line x1="132" y1="62" x2="146" y2="62" stroke="var(--color-tertiary)" stroke-width="0.75"/>
-          </svg>
-        </span>
-        <div class="tile-meta">
-          <div class="tile-text">
-            <div class="tile-heading">
-              <span class="tile-index">01</span>
-              <span class="tile-title">敲醒 WakeMotto</span>
-            </div>
-            <span class="tile-sub">ONETHOUGHT &middot; SUPPORT</span>
-          </div>
-          <span class="status-disc" aria-hidden="true">
-            <svg viewBox="0 0 16 16"><path d="M5.5 3.5h7v7h-1.8V6.57L4.77 12.5 3.5 11.23 9.43 5.3H5.5V3.5Z"/></svg>
-          </span>
-        </div>
-      </a>
-
-      <!-- 02 SleepProof -->
-      <a class="app-tile" data-app="lightsout" href="https://chingjen-taipei.github.io/lightsout-docs/">
-        <span class="plate-art" aria-hidden="true">
-          <svg viewBox="0 0 168 124" xmlns="http://www.w3.org/2000/svg">
-            <!-- Horizontal Survey Gridlines -->
-            <line x1="12" y1="30" x2="156" y2="30" stroke="var(--color-plate-block)" stroke-width="0.75"/>
-            <line x1="12" y1="62" x2="156" y2="62" stroke="var(--color-plate-block)" stroke-width="0.75"/>
-            <line x1="12" y1="94" x2="156" y2="94" stroke="var(--color-plate-block)" stroke-width="0.75"/>
-            <!-- Monochrome Mass Blocks -->
-            <rect x="16" y="72" width="18" height="22" rx="3" fill="var(--color-plate-block)"/>
-            <rect x="42" y="58" width="18" height="36" rx="3" fill="var(--color-plate-block)"/>
-            <rect x="68" y="48" width="18" height="46" rx="3" fill="var(--color-plate-block)"/>
-            <!-- Solid Ink Crescent Silhouette -->
-            <path d="M132 22a15 15 0 1 0 14 20 12 12 0 1 1-14-20Z" fill="var(--color-ink)"/>
-            <!-- Single 1.5px Slate-Blue Step Chart Line -->
-            <polyline points="16,84 42,84 42,68 68,68 68,54 102,54 102,38 124,38" fill="none" stroke="var(--color-chart-line)" stroke-width="1.5" stroke-linejoin="miter"/>
-            <!-- Latest Point Solid Ink Dot -->
-            <circle cx="124" cy="38" r="4.5" fill="var(--color-ink)"/>
-          </svg>
-        </span>
-        <div class="tile-meta">
-          <div class="tile-text">
-            <div class="tile-heading">
-              <span class="tile-index">02</span>
-              <span class="tile-title">SleepProof 守護睡眠</span>
-            </div>
-            <span class="tile-sub">LIGHTSOUT &middot; SUPPORT</span>
-          </div>
-          <span class="status-disc" aria-hidden="true">
-            <svg viewBox="0 0 16 16"><path d="M5.5 3.5h7v7h-1.8V6.57L4.77 12.5 3.5 11.23 9.43 5.3H5.5V3.5Z"/></svg>
-          </span>
-        </div>
-      </a>
-
-      <!-- 03 脆爆 ThreadsBar -->
-      <a class="app-tile" data-app="threadsbar" href="https://chingjen-taipei.github.io/threadsbar-docs/">
-        <span class="plate-art" aria-hidden="true">
-          <svg viewBox="0 0 168 124" xmlns="http://www.w3.org/2000/svg">
-            <rect x="16" y="18" width="136" height="22" rx="6" fill="var(--color-ink)"/>
-            <rect x="24" y="26" width="54" height="6" rx="3" fill="var(--color-surface)"/>
-            <rect x="16" y="48" width="136" height="16" rx="5" fill="var(--color-plate-block)"/>
-            <rect x="16" y="70" width="136" height="16" rx="5" fill="var(--color-plate-block)"/>
-            <rect x="16" y="92" width="136" height="16" rx="5" fill="var(--color-plate-block)"/>
-            <circle cx="138" cy="29" r="4" fill="var(--color-chart-line)"/>
-          </svg>
-        </span>
-        <div class="tile-meta">
-          <div class="tile-text">
-            <div class="tile-heading">
-              <span class="tile-index">03</span>
-              <span class="tile-title">脆爆 ThreadsBar</span>
-            </div>
-            <span class="tile-sub">THREADSBAR &middot; SUPPORT</span>
-          </div>
-          <span class="status-disc" aria-hidden="true">
-            <svg viewBox="0 0 16 16"><path d="M5.5 3.5h7v7h-1.8V6.57L4.77 12.5 3.5 11.23 9.43 5.3H5.5V3.5Z"/></svg>
-          </span>
-        </div>
-      </a>
-    </section>
-
-    <!-- Fact / Directory List Plate (All Original Links Preserved) -->
-    <section class="doc-plate" aria-label="支援與隱私權政策目錄">
-      <div class="doc-plate-head">
-        <span class="caption">DIRECTORY &middot; SUPPORT &amp; PRIVACY</span>
-        <span class="caption">06 LINKS</span>
-      </div>
-      <ul class="doc-list">
-        <li class="doc-item" data-app="onethought">
-          <a class="doc-link" href="https://chingjen-taipei.github.io/OneThought-iOS/">
-            <span class="doc-num">01</span>
-            <span class="doc-body">
-              <span class="doc-name">敲醒 WakeMotto（OneThought）產品頁與支援</span>
-              <span class="doc-meta">Support &middot; /OneThought-iOS/</span>
-            </span>
-            <svg class="doc-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.5 10.7 8l-4.5 4.5-1.2-1.2L8.3 8 5 4.7l1.2-1.2Z"/></svg>
-          </a>
-        </li>
-        <li class="doc-item" data-app="onethought">
-          <a class="doc-link" href="https://chingjen-taipei.github.io/OneThought-iOS/privacy.html">
-            <span class="doc-num">02</span>
-            <span class="doc-body">
-              <span class="doc-name">敲醒 WakeMotto（OneThought）隱私權政策</span>
-              <span class="doc-meta">Privacy Policy &middot; /OneThought-iOS/privacy.html</span>
-            </span>
-            <svg class="doc-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.5 10.7 8l-4.5 4.5-1.2-1.2L8.3 8 5 4.7l1.2-1.2Z"/></svg>
-          </a>
-        </li>
-        <li class="doc-item" data-app="lightsout">
-          <a class="doc-link" href="https://chingjen-taipei.github.io/lightsout-docs/">
-            <span class="doc-num">03</span>
-            <span class="doc-body">
-              <span class="doc-name">SleepProof 守護睡眠（LightsOut）產品頁與支援</span>
-              <span class="doc-meta">Support &middot; /lightsout-docs/</span>
-            </span>
-            <svg class="doc-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.5 10.7 8l-4.5 4.5-1.2-1.2L8.3 8 5 4.7l1.2-1.2Z"/></svg>
-          </a>
-        </li>
-        <li class="doc-item" data-app="lightsout">
-          <a class="doc-link" href="https://chingjen-taipei.github.io/lightsout-docs/privacy.html">
-            <span class="doc-num">04</span>
-            <span class="doc-body">
-              <span class="doc-name">SleepProof 守護睡眠（LightsOut）隱私權政策</span>
-              <span class="doc-meta">Privacy Policy &middot; /lightsout-docs/privacy.html</span>
-            </span>
-            <svg class="doc-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.5 10.7 8l-4.5 4.5-1.2-1.2L8.3 8 5 4.7l1.2-1.2Z"/></svg>
-          </a>
-        </li>
-        <li class="doc-item" data-app="threadsbar">
-          <a class="doc-link" href="https://chingjen-taipei.github.io/threadsbar-docs/">
-            <span class="doc-num">05</span>
-            <span class="doc-body">
-              <span class="doc-name">脆爆 ThreadsBar 產品頁與支援</span>
-              <span class="doc-meta">Support &middot; /threadsbar-docs/</span>
-            </span>
-            <svg class="doc-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.5 10.7 8l-4.5 4.5-1.2-1.2L8.3 8 5 4.7l1.2-1.2Z"/></svg>
-          </a>
-        </li>
-        <li class="doc-item" data-app="threadsbar">
-          <a class="doc-link" href="https://chingjen-taipei.github.io/threadsbar-docs/privacy.html">
-            <span class="doc-num">06</span>
-            <span class="doc-body">
-              <span class="doc-name">脆爆 ThreadsBar 隱私權政策</span>
-              <span class="doc-meta">Privacy Policy &middot; /threadsbar-docs/privacy.html</span>
-            </span>
-            <svg class="doc-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.5 10.7 8l-4.5 4.5-1.2-1.2L8.3 8 5 4.7l1.2-1.2Z"/></svg>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- Studio Footer -->
-    <footer class="studio-footer">@2026 MeWeAl Studio (千本)</footer>
-  </main>
+  </div>
 
   <script>
     (function () {
       const root = document.documentElement;
+      const themeMeta = document.getElementById('themeColorMeta');
       const toggle = document.getElementById('themeToggle');
+
+      function applyTheme(mode) {
+        root.setAttribute('data-theme', mode);
+        if (themeMeta) {
+          themeMeta.setAttribute('content', mode === 'dark' ? '#1E1C19' : '#F0EAD8');
+        }
+      }
+
       const saved = localStorage.getItem('meweal-theme');
       if (saved === 'dark' || saved === 'light') {
-        root.setAttribute('data-theme', saved);
+        applyTheme(saved);
       }
 
       toggle.addEventListener('click', function () {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
+        applyTheme(next);
         localStorage.setItem('meweal-theme', next);
       });
 
-      const buttons = Array.from(document.querySelectorAll('.filter-btn'));
-      const tiles = Array.from(document.querySelectorAll('.app-tile'));
-      const docs = Array.from(document.querySelectorAll('.doc-item'));
-      const grid = document.getElementById('atlasGrid');
+      const buttons = Array.from(document.querySelectorAll('.tab-btn'));
+      const shelfItems = Array.from(document.querySelectorAll('.shelf-item'));
+      const docItems = Array.from(document.querySelectorAll('.doc-item'));
+      const shelfGrid = document.getElementById('shelfGrid');
+      const shelfSummary = document.getElementById('shelfSummary');
+      const docSummary = document.getElementById('docSummary');
 
       buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -756,20 +1386,40 @@
             b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
           });
 
-          let visibleTiles = 0;
-          tiles.forEach(function (tile) {
-            const match = filter === 'all' || tile.getAttribute('data-app') === filter;
-            tile.hidden = !match;
-            if (match) visibleTiles += 1;
-          });
-
-          grid.classList.toggle('single-col', visibleTiles === 1);
-
-          docs.forEach(function (item) {
+          let visibleApps = 0;
+          shelfItems.forEach(function (item) {
             const match = filter === 'all' || item.getAttribute('data-app') === filter;
             item.hidden = !match;
+            if (match) visibleApps += 1;
           });
+          shelfGrid.classList.toggle('is-single', visibleApps === 1);
+          if (shelfSummary) {
+            shelfSummary.textContent = visibleApps === 1
+              ? '1 APP \u00B7 IOS & WATCHOS'
+              : visibleApps + ' APPS \u00B7 IOS & WATCHOS';
+          }
+
+          let visibleDocs = 0;
+          docItems.forEach(function (item) {
+            const match = filter === 'all' || item.getAttribute('data-app') === filter;
+            item.hidden = !match;
+            if (match) visibleDocs += 1;
+          });
+          if (docSummary) {
+            docSummary.textContent = '0' + visibleDocs + ' LINKS';
+          }
         });
+      });
+
+      const navLinks = Array.from(document.querySelectorAll('.tab-bar-link[data-nav]'));
+      navLinks.forEach(function (link) {
+        const nav = link.getAttribute('data-nav');
+        if (nav === 'shelf' || nav === 'directory') {
+          link.addEventListener('click', function () {
+            navLinks.forEach(function (l) { l.classList.remove('is-active'); });
+            link.classList.add('is-active');
+          });
+        }
       });
     })();
   </script>
