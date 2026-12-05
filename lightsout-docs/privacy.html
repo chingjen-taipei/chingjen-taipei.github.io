@@ -79,7 +79,7 @@
   <main class="container">
     <div class="badge">App Store 官方隱私權政策 · Official Privacy Policy</div>
     <h1>SleepProof 守護睡眠 隱私權政策</h1>
-    <p class="subtitle">本機離線健康運算、HealthKit 嚴格隔離、Google AdMob 廣告與 StoreKit 2 買斷聲明 · 最後更新日期：2026 年 12 月 3 日</p>
+    <p class="subtitle">本機離線健康運算、HealthKit 嚴格隔離、Google AdMob 廣告與 StoreKit 2 買斷聲明 · 最後更新日期：2026 年 12 月 4 日</p>
 
     <section class="card">
       <div class="kicker">SECTION 01 · DATA ACCESSED</div>
@@ -87,7 +87,7 @@
       <p>「SleepProof 守護睡眠」（Bundle ID：<code>com.mewealstudio.lightsout</code>）無需註冊或登入帳號，僅在您於裝置上主動授權後讀取以下兩項本機資料：</p>
       <ul>
         <li><strong>Apple 健康（HealthKit）睡眠分析紀錄</strong>：包含入睡時間、起床時間、睡眠持續時間、深睡（Deep）、核心（Core）、快速動眼期（REM）與夜間清醒中斷等睡眠數據。本 App 僅作唯讀分析，絕不主動修改或寫入您的外部健康紀錄。</li>
-        <li><strong>睡前最後使用螢幕時間</strong>：透過本機鎖屏／切背景事件或 iOS 捷徑自動化（AppIntents）記錄之時間戳，用於計算睡前不使用手機的緩衝分鐘數。</li>
+        <li><strong>睡前最後使用螢幕時間（本機動作與健身感測）</strong>：透過 iOS <code>CoreMotion</code> 本機讀取過去 7 天的手機靜止與移動狀態，自動偵測睡前放下手機時刻（免手動設定捷徑），並可選搭本機鎖屏或 iOS 捷徑自動化（AppIntents）記錄時間戳，用於計算睡前不使用手機的緩衝分鐘數。</li>
       </ul>
       <p>上述資料之<strong>唯一用途</strong>，是在您的裝置本機計算個人睡眠分數與「睡前幾分鐘開始不使用手機」之關聯分析。</p>
     </section>
@@ -115,7 +115,7 @@
     <section class="card">
       <div class="kicker">SECTION 04 · IN-APP PURCHASE</div>
       <h2>4. 一次性買斷內購（StoreKit 2）與恢復購買</h2>
-      <p>購買 NT$50 一次性買斷項目（<code>com.mewealstudio.lightsout.pro_unlock</code>，非消耗型／非訂閱）後，所有廣告將立即停止並隱藏，並永久解鎖累積超過 5 天（30 天以上）的長期睡眠數據分析。所有付款與「恢復購買」皆由 Apple StoreKit 2 與 App Store 安全處理，我們無法取得您的付款資訊。</p>
+      <p>購買 NT$50 一次性買斷項目（<code>com.mewealstudio.lightsout.pro_unlock_v2</code>，非消耗型／非訂閱）後，所有廣告將立即停止並隱藏，並永久解鎖累積超過 5 天（30 天以上）的長期睡眠數據分析。所有付款與「恢復購買」皆由 Apple StoreKit 2 與 App Store 安全處理，我們無法取得您的付款資訊。</p>
     </section>
 
     <section class="card">
@@ -131,7 +131,7 @@
       <div class="kicker">ENGLISH SUMMARY · PRIVACY POLICY</div>
       <h2>6. English Privacy Policy Summary</h2>
       <p><strong>SleepProof (守護睡眠)</strong> requires no account and processes all Apple Health (HealthKit) sleep analysis and pre-sleep screen-off timestamps <strong>100% on-device</strong>. We operate no backend servers and never upload, sell, or share health or sleep data with any third party.</p>
-      <p>The free tier supports up to 5 days of recorded nights and displays a generic bottom banner ad via Google Mobile Ads (AdMob) after requesting Apple App Tracking Transparency (ATT) consent; declining ATT serves non-personalized ads only. In strict compliance with Apple HealthKit Guidelines (5.1.3), <strong>HealthKit data is strictly isolated on-device and is never shared with AdMob or used for advertising or targeting</strong>. A one-time non-consumable purchase (<code>com.mewealstudio.lightsout.pro_unlock</code>, handled securely via Apple StoreKit 2) permanently removes all ads and unlocks unlimited tracking beyond 5 days. Uninstalling the app permanently deletes all local records. SleepProof is for personal wellness awareness only and is not a medical device.</p>
+      <p>The free tier supports up to 5 days of recorded nights and displays a generic bottom banner ad via Google Mobile Ads (AdMob) after requesting Apple App Tracking Transparency (ATT) consent; declining ATT serves non-personalized ads only. In strict compliance with Apple HealthKit Guidelines (5.1.3), <strong>HealthKit data is strictly isolated on-device and is never shared with AdMob or used for advertising or targeting</strong>. A one-time non-consumable purchase (<code>com.mewealstudio.lightsout.pro_unlock_v2</code>, handled securely via Apple StoreKit 2) permanently removes all ads and unlocks unlimited tracking beyond 5 days. Uninstalling the app permanently deletes all local records. SleepProof is for personal wellness awareness only and is not a medical device.</p>
     </section>
 
     <section class="card">
