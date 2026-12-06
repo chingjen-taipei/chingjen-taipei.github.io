@@ -1117,7 +1117,7 @@
       <nav class="text-tabs" aria-label="應用程式分類篩選">
         <div class="text-tabs-row">
           <button class="tab-btn" type="button" data-filter="all" aria-pressed="true">
-            全部<span class="tab-count-badge">3</span>
+            全部<span class="tab-count-badge">4</span>
             <svg class="tab-squiggle" viewBox="0 0 36 7" preserveAspectRatio="none" fill="none" aria-hidden="true">
               <path d="M1 3.5c2.2-2.4 4.4 2.4 6.6 0s4.4 2.4 6.6 0 4.4 2.4 6.6 0 4.4 2.4 6.6 0 4.4 2.4 7.6 0" stroke="var(--bh-ink)" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
@@ -1143,6 +1143,13 @@
               <path d="M1 3.5c3-2.4 6 2.4 9 0s6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 10 0" stroke="var(--bh-ink)" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
           </button>
+
+          <button class="tab-btn" type="button" data-filter="fiftyfifty" aria-pressed="false">
+            50/50<span class="tab-count-badge">1</span>
+            <svg class="tab-squiggle" viewBox="0 0 84 7" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path d="M1 3.5c3-2.4 6 2.4 9 0s6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 9 0 6 2.4 10 0" stroke="var(--bh-ink)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
         </div>
       </nav>
 
@@ -1150,7 +1157,7 @@
       <section id="shelf" aria-label="應用程式作品架">
         <div class="section-head section-head--tight">
           <h2 class="section-title">作品架</h2>
-          <span class="caps-label" id="shelfSummary">03 個作品 &middot; 支援 iPhone 與 Watch</span>
+          <span class="caps-label" id="shelfSummary">04 個作品 &middot; 支援 iPhone 與 Watch</span>
         </div>
 
         <div class="shelf-grid" id="shelfGrid">
@@ -1225,17 +1232,43 @@
             <h3 class="shelf-title">ThreadsBar</h3>
             <span class="shelf-meta">脆爆 App</span>
           </a>
+
+          <!-- No. 04 50/50 五十分五十步 (內部開發用) -->
+          <a class="shelf-item" data-app="fiftyfifty" href="https://github.com/chingjen-taipei/FiftyFifty-iOS" target="_blank" rel="noopener noreferrer">
+            <div class="plate plate--olive plate--framed shelf-plate" aria-hidden="true">
+              <span class="plate-serial">04</span>
+              <div class="plate-art">
+                <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Hand-drawn Miffy bunny head & 50/50 timer badge -->
+                  <rect x="27" y="14" width="11" height="27" rx="5.5" fill="#F7F5EC" stroke="#222322" stroke-width="1.8"/>
+                  <rect x="48" y="14" width="11" height="27" rx="5.5" fill="#F7F5EC" stroke="#222322" stroke-width="1.8"/>
+                  <ellipse cx="43" cy="52" rx="22" ry="16" fill="#F7F5EC" stroke="#222322" stroke-width="1.8"/>
+                  <rect x="29" y="34" width="7" height="8" fill="#F7F5EC"/>
+                  <rect x="50" y="34" width="7" height="8" fill="#F7F5EC"/>
+                  <circle cx="34" cy="51" r="2.2" fill="#222322"/>
+                  <circle cx="52" cy="51" r="2.2" fill="#222322"/>
+                  <path d="M40.5 55.5l5 4M45.5 55.5l-5 4" stroke="#222322" stroke-width="1.6" stroke-linecap="round"/>
+                  <ellipse cx="29" cy="56" rx="3.2" ry="1.8" fill="#E39B96"/>
+                  <ellipse cx="57" cy="56" rx="3.2" ry="1.8" fill="#E39B96"/>
+                  <rect x="23" y="72" width="40" height="12" rx="6" fill="#F8E098" stroke="#222322" stroke-width="1.5"/>
+                  <path d="M32 78h22" stroke="#222322" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="shelf-title">50/50</h3>
+            <span class="shelf-meta">五十分五十步 · 內部開發用</span>
+          </a>
         </div>
       </section>
 
       <!-- 5. Figure Strip (Hairlines top/bottom + 1x36px vertical dividers) -->
       <section class="figure-strip" aria-label="目錄統計">
         <div class="figure-cell">
-          <span class="figure-value">03<span class="figure-unit">個</span></span>
+          <span class="figure-value">04<span class="figure-unit">個</span></span>
           <span class="caps-label caps-label--sm">應用程式</span>
         </div>
         <div class="figure-cell">
-          <span class="figure-value">06<span class="figure-unit">個</span></span>
+          <span class="figure-value">07<span class="figure-unit">個</span></span>
           <span class="caps-label caps-label--sm">說明頁</span>
         </div>
         <a class="figure-cell" href="https://chingjen-taipei.github.io/app-ads.txt">
@@ -1248,7 +1281,7 @@
       <section id="directory" aria-label="支援與隱私權政策目錄">
         <div class="section-head">
           <h2 class="section-title">支援與隱私權</h2>
-          <span class="caps-label" id="docSummary">06 個連結</span>
+          <span class="caps-label" id="docSummary">07 個連結</span>
         </div>
 
         <ul class="doc-list">
@@ -1358,6 +1391,27 @@
               </span>
             </a>
           </li>
+
+          <li class="doc-item" data-app="fiftyfifty">
+            <a class="doc-link" href="https://github.com/chingjen-taipei/FiftyFifty-iOS" target="_blank" rel="noopener noreferrer">
+              <span class="plate plate--olive row-plate" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="7.5" y="3.5" width="3.2" height="7.5" rx="1.6" fill="#F7F5EC"/>
+                  <rect x="13.3" y="3.5" width="3.2" height="7.5" rx="1.6" fill="#F7F5EC"/>
+                  <ellipse cx="12" cy="15.2" rx="6.5" ry="4.8" fill="#F7F5EC"/>
+                  <circle cx="9.6" cy="14.8" r="0.8" fill="#222322"/>
+                  <circle cx="14.4" cy="14.8" r="0.8" fill="#222322"/>
+                </svg>
+              </span>
+              <span class="doc-body">
+                <span class="doc-title">50/50 五十分五十步（內部開發用）</span>
+                <span class="doc-aside">內部開發測試專案 &middot; GitHub 原始碼與 TestFlight</span>
+              </span>
+              <span class="row-marker" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
+              </span>
+            </a>
+          </li>
         </ul>
       </section>
 
@@ -1365,7 +1419,7 @@
       <section id="promos" aria-label="應用程式文宣介紹">
         <div class="section-head">
           <h2 class="section-title">App 文宣一覽</h2>
-          <span class="caps-label" id="promoSummary">03 個文宣</span>
+          <span class="caps-label" id="promoSummary">04 個文宣</span>
         </div>
 
         <div class="promo-list">
@@ -1414,6 +1468,20 @@
                 <span class="caps-label caps-label--sm" style="text-transform:none;">審核中 &middot; 支援 iPhone 與 Apple Watch</span>
               </div>
               <span class="promo-review-pill">審核中</span>
+            </div>
+          </article>
+
+          <!-- 04 50/50 五十分五十步 (內部開發用) -->
+          <article class="promo-card" data-app="fiftyfifty">
+            <a class="promo-poster-link" href="https://github.com/chingjen-taipei/FiftyFifty-iOS" target="_blank" rel="noopener noreferrer">
+              <img class="promo-poster" src="./assets/promo-fiftyfifty.jpg" alt="50/50 五十分五十步 — 內部開發用" loading="lazy" />
+            </a>
+            <div class="promo-meta">
+              <div class="promo-titles">
+                <h3 class="promo-name">50/50 五十分五十步</h3>
+                <span class="caps-label caps-label--sm" style="text-transform:none;">內部開發用 &middot; 專注 50 分鐘、起身漫步 50 步</span>
+              </div>
+              <span class="promo-review-pill">內部開發用</span>
             </div>
           </article>
         </div>
