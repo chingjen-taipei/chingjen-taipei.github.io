@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>框拍 PoseFrame — 官方產品與支援頁｜MeWeAl Studio (千本)</title>
+  <meta name="description" content="框拍 PoseFrame — 男友救星・極簡姿勢線框輔助相機。54 組編輯級人像線框、即時水平綠燈快門、Apple Vision 本機 AI 參考照抽輪廓。100% 離線運作、零訂閱、零廣告。" />
+  <meta name="theme-color" content="#0B0A08" />
+  <style>
+    :root {
+      --bg: #0B0A08;
+      --surface: #151311;
+      --raised: #1F1C18;
+      --hairline: #2D2924;
+      --ink: #F5F0E7;
+      --muted: #B9B1A3;
+      --subtle: #8C8476;
+      --amber: #F2B03D;
+      --brass: #C9A24D;
+      --emerald: #3DD68C;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans TC", "Noto Sans TC", "SF Pro Rounded", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .back-link:hover { color: var(--ink); text-decoration: none; }
+    .hero {
+      position: relative;
+      margin-top: 28px;
+      padding: 32px 26px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 82% 18%, rgba(242,176,61,0.12), transparent 52%), var(--surface);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+    .hero-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(201,162,77,0.55);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+    .hero-copy { flex: 1; min-width: 240px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(61,214,140,0.12);
+      border: 1px solid rgba(61,214,140,0.42);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+    h1 {
+      margin: 10px 0 6px;
+      font-size: 32px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .tagline {
+      margin: 0;
+      color: var(--amber);
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .lead {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .cta-row {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--hairline);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-amber {
+      background: var(--amber);
+      color: #0B0A08;
+      border-color: transparent;
+    }
+    .btn-ghost {
+      background: var(--raised);
+      color: var(--ink);
+    }
+    .poster {
+      margin-top: 22px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+    }
+    .poster img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    section {
+      margin-top: 30px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--amber);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .faq-item {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      margin-bottom: 10px;
+    }
+    .faq-q {
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+    .faq-a {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .en-note {
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--raised);
+      border: 1px solid var(--hairline);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .en-note strong { color: var(--ink); }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      font-size: 12.5px;
+      color: var(--subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="頁首導覽">
+      <a class="back-link" href="https://chingjen-taipei.github.io/">&larr; MeWeAl Studio (千本)</a>
+      <a href="./privacy.html">隱私權政策 / Privacy</a>
+    </nav>
+
+    <header class="hero">
+      <img class="hero-icon" src="./app-icon.png" alt="框拍 PoseFrame App Icon" width="96" height="96" />
+      <div class="hero-copy">
+        <span class="badge"><span class="badge-dot"></span>iOS 17+ · 100% 本機離線</span>
+        <h1>框拍 PoseFrame</h1>
+        <p class="tagline">對準線框，變綠就按快門</p>
+        <p class="lead">專為日常人像與男友掌鏡打造的單頁姿勢線框相機。零伺服器、零帳號、零訂閱、零廣告。</p>
+        <div class="cta-row">
+          <a class="btn btn-amber" href="mailto:meweal.studio@gmail.com?subject=%5BPoseFrame%5D%20%E4%BD%BF%E7%94%A8%E5%9B%9E%E9%A5%8B">聯絡支援信箱</a>
+          <a class="btn btn-ghost" href="./privacy.html">查看隱私權政策</a>
+        </div>
+      </div>
+    </header>
+
+    <figure class="poster" style="margin-left:0;margin-right:0;">
+      <img src="../assets/promo-poseframe.jpg" alt="框拍 PoseFrame — 對準線框，變綠就按快門" />
+    </figure>
+
+    <section aria-label="核心功能">
+      <h2>核心功能</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>54 組編輯級姿勢線框</h3>
+          <p>涵蓋顯腿長、情侶、咖啡廳、獨旅、閨蜜、男生 6 大場景（免費內建 18 組），每組附一句話白話構圖提示與建議焦段。</p>
+        </article>
+        <article class="card">
+          <h3>即時水平儀與綠燈快門</h3>
+          <p>透過 CoreMotion 偵測左右傾斜與前後俯仰角，對齊瞬間輕震提醒並亮起翡翠綠快門環，從此告別歪斜照片。</p>
+        </article>
+        <article class="card">
+          <h3>本機 AI 參考照抽輪廓</h3>
+          <p>匯入喜歡的穿搭或旅遊參考照，以 Apple Vision 直接在 iPhone 抽出透明人物線框。完全離線，照片不傳雲端。</p>
+        </article>
+        <article class="card">
+          <h3>順手旁軸取景微調</h3>
+          <p>支援 0.5× / 1× / 2× 焦段、前後鏡頭、閃光燈、4:3 / 16:9 / 1:1 畫幅、3s / 10s 倒數自拍，以及拖曳、縮放、鏡像與配色調整。</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="常見問題">
+      <h2>常見問題與支援（FAQ）</h2>
+      <div class="faq-item">
+        <p class="faq-q">Q：照片會上傳到伺服器或被 AI 訓練嗎？</p>
+        <p class="faq-a">絕對不會。框拍所有相機預覽、水平感測與 Apple Vision 輪廓抽取皆 100% 在您的 iPhone 本機端執行，沒有後端伺服器、不需要登入帳號，也完全支援飛航模式使用。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q：免費版與 Pro 買斷版有什麼差別？</p>
+        <p class="faq-a">免費版即可永久使用 18 組精選姿勢（6 大場景各 3 組）、水平綠燈快門與完整相機功能，也能免費即時試玩參考照抽輪廓。一次買斷 Pro（非消耗型內購，無月費訂閱）即可永久解鎖全部 54 組姿勢、無限儲存套用自訂線框與全部配色（珊瑚橘／薄荷綠／墨黑），並支援家人共享。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q：換新 iPhone 或重新安裝後如何恢復 Pro？</p>
+        <p class="faq-a">請確認使用同一個 Apple ID 登入，打開框拍右上角設定或 Pro 解鎖頁面，點擊「恢復購買紀錄（Restore Purchases）」即可免費恢復。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q：拍攝時不小心拒絕相機或相簿權限怎麼辦？</p>
+        <p class="faq-a">請前往 iPhone「設定 &gt; 隱私權與安全性 &gt; 相機 / 照片」重新開啟「框拍 PoseFrame」的權限。此外，即使未開啟相機權限，也可點選上方「預覽景」先體驗全部線框構圖。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q：如何回報問題或建議新姿勢？</p>
+        <p class="faq-a">歡迎直接來信至 <a href="mailto:meweal.studio@gmail.com">meweal.studio@gmail.com</a>，附上您的 iPhone 型號、iOS 版本或想要的姿勢場景，我們會在工作日內儘速回覆。</p>
+      </div>
+    </section>
+
+    <section class="en-note" aria-label="English Support Summary">
+      <strong>Support (English)</strong><br />
+      PoseFrame is a 100% on-device pose outline camera guide for iPhone (iOS 17+). It includes 54 editorial outlines across 6 categories (18 free), live roll/pitch leveling with haptic lock, and offline Apple Vision reference-photo contour extraction — with zero accounts, zero servers, zero ads, and a single non-consumable lifetime unlock (Family Sharing enabled).<br />
+      Need help, refund info, or want to request a pose? Email <a href="mailto:meweal.studio@gmail.com">meweal.studio@gmail.com</a> or read our <a href="./privacy.html">Privacy Policy</a>.
+    </section>
+
+    <footer>
+      <span>&copy; 2026 MeWeAl Studio (千本)</span>
+      <span>支援信箱：<a href="mailto:meweal.studio@gmail.com">meweal.studio@gmail.com</a></span>
+    </footer>
+  </div>
+</body>
+</html>
