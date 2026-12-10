@@ -179,10 +179,101 @@
       display: block;
     }
 
+    /* 1.5 Paper Hoops Mini-Game Sticker (Butter Hatch Horizontal Arcade Strip) */
+    .hoops-sticker {
+      position: relative;
+      margin-top: 2px;
+      background: var(--bh-sticker);
+      border: 0.7px solid var(--bh-sticker-border);
+      border-radius: var(--bh-radius-hero);
+      box-shadow: var(--bh-shadow-sticker);
+      overflow: hidden;
+    }
+
+    .hoops-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px 2px;
+    }
+
+    .hoops-label-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .hoops-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--bh-radius-pill);
+      background: var(--bh-brick);
+      flex-shrink: 0;
+    }
+
+    .hoops-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hoops-best {
+      font-family: var(--bh-font-serif);
+      font-style: italic;
+      font-size: 11.5px;
+      color: var(--bh-secondary);
+      white-space: nowrap;
+    }
+
+    .hoops-best[hidden] {
+      display: none;
+    }
+
+    .hoops-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: var(--bh-radius-pill);
+      background: var(--bh-butter);
+      border: 1.3px solid var(--bh-ink);
+      color: #222322;
+      font-family: var(--bh-font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      transform: rotate(-2deg);
+      transition: transform 150ms ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .hoops-badge.is-pop {
+      transform: rotate(-2deg) scale(1.14);
+    }
+
+    .hoops-canvas {
+      display: block;
+      width: 100%;
+      height: 100px;
+      touch-action: none;
+      cursor: crosshair;
+      user-select: none;
+      -webkit-user-select: none;
+      outline: none;
+    }
+
+    .hoops-canvas:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--bh-ink);
+      border-radius: 0 0 var(--bh-radius-hero) var(--bh-radius-hero);
+    }
+
     /* 2. Hero Sticker ("the now card") — #FDFCF7, 18px corners, sticker shadow, bookmark ribbon */
     .hero-sticker {
       position: relative;
-      margin-top: 6px;
+      margin-top: 16px;
       background: var(--bh-sticker);
       border: 0.7px solid var(--bh-sticker-border);
       border-radius: var(--bh-radius-hero);
@@ -1005,6 +1096,9 @@
     }
 
     @media (max-width: 390px) {
+      .hoops-canvas {
+        height: 92px;
+      }
       .hero-plate {
         width: 80px;
         height: 108px;
@@ -1065,6 +1159,27 @@
           </button>
         </div>
       </header>
+
+      <!-- 1.5 Paper Hoops Mini-Game Sticker -->
+      <section class="hoops-sticker" aria-label="紙上小籃球遊戲區">
+        <div class="hoops-header">
+          <div class="hoops-label-group">
+            <span class="hoops-dot" aria-hidden="true"></span>
+            <span class="caps-label" style="color:var(--bh-warm-ink);">PAPER HOOPS &middot; 紙上小籃球</span>
+          </div>
+          <div class="hoops-meta">
+            <span class="hoops-best" id="hoopsBest" hidden>best 00</span>
+            <span class="hoops-badge" id="hoopsScore" aria-live="polite">00 球</span>
+          </div>
+        </div>
+        <canvas
+          class="hoops-canvas"
+          id="hoopsCanvas"
+          tabindex="0"
+          role="application"
+          aria-label="紙上小籃球球場：點擊畫面或拖曳拉弓投籃，也可按空白鍵投球"
+        ></canvas>
+      </section>
 
       <!-- 2. Hero Sticker ("the now card") -->
       <section class="hero-sticker" aria-label="工作室索引摘要">
@@ -1792,10 +1907,15 @@
       const themeMeta = document.getElementById('themeColorMeta');
       const toggle = document.getElementById('themeToggle');
 
+      let hoopsRedraw = null;
+
       function applyTheme(mode) {
         root.setAttribute('data-theme', mode);
         if (themeMeta) {
           themeMeta.setAttribute('content', mode === 'dark' ? '#1E1C19' : '#F0EAD8');
+        }
+        if (typeof hoopsRedraw === 'function') {
+          hoopsRedraw();
         }
       }
 
@@ -1809,6 +1929,553 @@
         applyTheme(next);
         localStorage.setItem('meweal-theme', next);
       });
+
+      /* Paper Hoops Mini-Game Engine (Butter Hatch Option A) */
+      (function initPaperHoops() {
+        const canvas = document.getElementById('hoopsCanvas');
+        const scoreEl = document.getElementById('hoopsScore');
+        const bestEl = document.getElementById('hoopsBest');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+
+        function readBest() {
+          try {
+            const v = parseInt(localStorage.getItem('meweal-paper-hoops-best') || '0', 10);
+            return Number.isFinite(v) && v > 0 ? v : 0;
+          } catch (_) {
+            return 0;
+          }
+        }
+
+        function saveBest(v) {
+          try {
+            localStorage.setItem('meweal-paper-hoops-best', String(v));
+          } catch (_) {}
+        }
+
+        const pad2 = function (n) {
+          return (n < 10 ? '0' : '') + n;
+        };
+
+        const GRAVITY = 0.30;
+        const state = {
+          w: 360,
+          h: 100,
+          score: 0,
+          best: readBest(),
+          streak: 0,
+          ball: { x: 64, y: 86, vx: 0, vy: 0, r: 9.0, angle: 0, active: false, scored: false, prevY: 86 },
+          hoop: { x: 302, y: 56, rimW: 34, netWave: 0 },
+          drag: { down: false, sx: 0, sy: 0, cx: 0, cy: 0, moved: false },
+          pops: [],
+          sparkles: [],
+          idleHint: true,
+          rafId: null,
+        };
+
+        function updateScoreUI(pop) {
+          if (scoreEl) {
+            scoreEl.textContent = pad2(state.score) + ' 球';
+            if (pop) {
+              scoreEl.classList.remove('is-pop');
+              void scoreEl.offsetWidth;
+              scoreEl.classList.add('is-pop');
+              setTimeout(function () {
+                scoreEl.classList.remove('is-pop');
+              }, 170);
+            }
+          }
+          if (bestEl) {
+            if (state.best > 0) {
+              bestEl.hidden = false;
+              bestEl.textContent = 'best ' + pad2(state.best);
+            } else {
+              bestEl.hidden = true;
+            }
+          }
+        }
+        updateScoreUI(false);
+
+        function getColors() {
+          const dark = root.getAttribute('data-theme') === 'dark';
+          return {
+            sheet: dark ? '#262320' : '#F7F5EC',
+            hairline: dark ? '#3F3A33' : '#D9D2BD',
+            ink: dark ? '#EFE8D6' : '#222322',
+            secondary: dark ? '#A69F8E' : '#696457',
+            faint: dark ? '#756F62' : '#ABA38C',
+            butter: '#F8E098',
+            green: '#218871',
+            brick: '#B4533C',
+            dark: dark,
+          };
+        }
+
+        function startX() {
+          return Math.round(Math.max(44, Math.min(96, state.w * 0.22)));
+        }
+
+        function resetBall() {
+          state.ball.active = false;
+          state.ball.scored = false;
+          state.ball.vx = 0;
+          state.ball.vy = 0;
+          state.ball.x = startX();
+          state.ball.y = state.h - state.ball.r - 5;
+          state.ball.prevY = state.ball.y;
+        }
+
+        function resize() {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width < 10 || rect.height < 10) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          state.w = rect.width;
+          state.h = rect.height;
+          canvas.width = Math.round(state.w * dpr);
+          canvas.height = Math.round(state.h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          state.hoop.x = Math.round(state.w - Math.max(46, Math.min(72, state.w * 0.16)));
+          state.hoop.y = Math.round(state.h * 0.56);
+          if (!state.ball.active) {
+            resetBall();
+          }
+          draw();
+        }
+
+        function spawnSparkles(x, y) {
+          for (let i = 0; i < 9; i++) {
+            const a = (Math.PI * 2 * i) / 9 + Math.random() * 0.25;
+            const sp = 1.2 + Math.random() * 2.1;
+            state.sparkles.push({
+              x: x,
+              y: y,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp - 0.85,
+              life: 1,
+            });
+          }
+        }
+
+        function shootWithVelocity(vx, vy) {
+          state.idleHint = false;
+          state.ball.x = startX();
+          state.ball.y = state.h - state.ball.r - 5;
+          state.ball.prevY = state.ball.y;
+          state.ball.vx = vx;
+          state.ball.vy = vy;
+          state.ball.active = true;
+          state.ball.scored = false;
+          ensureLoop();
+        }
+
+        function quickLob(tapX) {
+          const sx = startX();
+          const sy = state.h - state.ball.r - 5;
+          const tx = state.hoop.x + 3;
+          const ty = state.hoop.y;
+          const peakY = state.ball.r + 5;
+          const vy = -Math.sqrt(2 * GRAVITY * Math.max(24, sy - peakY));
+          const qa = 0.5 * GRAVITY;
+          const qb = vy + 0.5 * GRAVITY;
+          const qc = sy - ty;
+          const disc = Math.max(1, qb * qb - 4 * qa * qc);
+          const frames = (-qb + Math.sqrt(disc)) / (2 * qa);
+          const offset = typeof tapX === 'number' ? ((tapX - state.w * 0.5) / state.w) * 0.36 : 0;
+          const vx = (tx - sx) / frames + offset;
+          shootWithVelocity(vx, vy);
+        }
+
+        function dragVelocity(sx, sy, cx, cy) {
+          const courtSpan = Math.max(180, state.hoop.x - startX());
+          const scaleX = courtSpan / 240;
+          let dx = (sx - cx) * 0.095 * scaleX;
+          let dy = (sy - cy) * 0.088;
+          if (dx < 1.2 && cx > sx + 10) {
+            dx = (cx - sx) * 0.085 * scaleX;
+            dy = -Math.abs(cy - sy) * 0.068 - 3.8;
+          }
+          const maxVy = -Math.sqrt(2 * GRAVITY * Math.max(26, (state.h - state.ball.r - 5) - (state.ball.r + 3)));
+          dx = Math.max(2.6, Math.min(11.8, dx));
+          dy = Math.max(maxVy, Math.min(-3.2, dy));
+          return { vx: dx, vy: dy };
+        }
+
+        function getPos(e) {
+          const r = canvas.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        }
+
+        canvas.addEventListener('pointerdown', function (e) {
+          if (e.button && e.button !== 0) return;
+          canvas.setPointerCapture(e.pointerId);
+          const p = getPos(e);
+          state.drag = { down: true, sx: p.x, sy: p.y, cx: p.x, cy: p.y, moved: false };
+          if (state.ball.active) {
+            if (!state.ball.scored) state.streak = 0;
+            resetBall();
+          }
+          ensureLoop();
+        });
+
+        canvas.addEventListener('pointermove', function (e) {
+          if (!state.drag.down) return;
+          const p = getPos(e);
+          state.drag.cx = p.x;
+          state.drag.cy = p.y;
+          if (Math.hypot(p.x - state.drag.sx, p.y - state.drag.sy) > 8) {
+            state.drag.moved = true;
+          }
+          ensureLoop();
+        });
+
+        function finishPointer(e) {
+          if (!state.drag.down) return;
+          const p = getPos(e);
+          const d = state.drag;
+          d.down = false;
+          if (d.moved) {
+            const vel = dragVelocity(d.sx, d.sy, p.x, p.y);
+            shootWithVelocity(vel.vx, vel.vy);
+          } else {
+            quickLob(p.x);
+          }
+        }
+
+        canvas.addEventListener('pointerup', finishPointer);
+        canvas.addEventListener('pointercancel', function () {
+          state.drag.down = false;
+          draw();
+        });
+
+        canvas.addEventListener('keydown', function (e) {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            quickLob();
+          }
+        });
+
+        function needsAnimation() {
+          return (
+            state.ball.active ||
+            state.drag.down ||
+            state.hoop.netWave > 0.02 ||
+            state.pops.length > 0 ||
+            state.sparkles.length > 0
+          );
+        }
+
+        function update() {
+          const b = state.ball;
+          const h = state.hoop;
+
+          if (h.netWave > 0.02) h.netWave *= 0.90;
+          else h.netWave = 0;
+
+          if (b.active) {
+            b.prevY = b.y;
+            b.vy += GRAVITY;
+            b.x += b.vx;
+            b.y += b.vy;
+            b.angle += b.vx * 0.065;
+
+            const boardX = h.x + h.rimW * 0.5 + 3;
+            const boardTop = h.y - 28;
+            const boardBot = h.y + 8;
+            if (b.x + b.r > boardX && b.x - b.r < boardX + 6 && b.y > boardTop && b.y < boardBot && b.vx > 0) {
+              b.x = boardX - b.r;
+              b.vx = -b.vx * 0.42;
+              b.vy *= 0.85;
+            }
+
+            const pins = [
+              { x: h.x - h.rimW * 0.5, y: h.y },
+              { x: h.x + h.rimW * 0.5, y: h.y },
+            ];
+            for (let i = 0; i < pins.length; i++) {
+              const pin = pins[i];
+              const dx = b.x - pin.x;
+              const dy = b.y - pin.y;
+              const dist = Math.hypot(dx, dy);
+              const minD = b.r + 1.6;
+              if (dist < minD && dist > 0.01) {
+                const nx = dx / dist;
+                const ny = dy / dist;
+                b.x = pin.x + nx * minD;
+                b.y = pin.y + ny * minD;
+                const dot = b.vx * nx + b.vy * ny;
+                if (dot < 0) {
+                  b.vx -= 1.45 * dot * nx;
+                  b.vy -= 1.45 * dot * ny;
+                }
+              }
+            }
+
+            if (!b.scored && b.vy > 0 && b.prevY <= h.y + 2 && b.y >= h.y + 2) {
+              if (b.x > h.x - h.rimW * 0.52 && b.x < h.x + h.rimW * 0.52) {
+                b.scored = true;
+                state.score += 1;
+                state.streak += 1;
+                if (state.score > state.best) {
+                  state.best = state.score;
+                  saveBest(state.best);
+                }
+                h.netWave = 1;
+                spawnSparkles(h.x, h.y + 8);
+                state.pops.push({
+                  x: h.x - 10,
+                  y: h.y - 6,
+                  text: state.streak >= 2 ? 'SWISH \u00D7' + state.streak : '+1',
+                  life: 1,
+                });
+                updateScoreUI(true);
+              }
+            }
+
+            const floorY = state.h - 5;
+            if (b.y + b.r > floorY) {
+              b.y = floorY - b.r;
+              b.vy = -b.vy * 0.52;
+              b.vx *= 0.84;
+              if (Math.abs(b.vy) < 0.7 && Math.abs(b.vx) < 0.4) {
+                if (!b.scored) state.streak = 0;
+                resetBall();
+              }
+            }
+
+            if (b.x - b.r > state.w + 20 || b.x + b.r < -20) {
+              if (!b.scored) state.streak = 0;
+              resetBall();
+            }
+          }
+
+          for (let i = state.pops.length - 1; i >= 0; i--) {
+            state.pops[i].y -= 0.55;
+            state.pops[i].life -= 0.022;
+            if (state.pops[i].life <= 0) state.pops.splice(i, 1);
+          }
+
+          for (let i = state.sparkles.length - 1; i >= 0; i--) {
+            const s = state.sparkles[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += 0.06;
+            s.life -= 0.032;
+            if (s.life <= 0) state.sparkles.splice(i, 1);
+          }
+        }
+
+        function draw() {
+          const c = getColors();
+          const w = state.w;
+          const h = state.h;
+          const floorY = h - 5;
+          ctx.clearRect(0, 0, w, h);
+
+          /* Dashed paper court floor */
+          ctx.strokeStyle = c.hairline;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(14, floorY);
+          ctx.lineTo(w - 14, floorY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          /* Idle dotted hint arc */
+          const hp = state.hoop;
+          if (state.idleHint && !state.drag.down) {
+            ctx.save();
+            ctx.strokeStyle = c.faint;
+            ctx.lineWidth = 1.1;
+            ctx.setLineDash([3, 4]);
+            ctx.beginPath();
+            ctx.moveTo(state.ball.x + 14, state.ball.y - 6);
+            ctx.quadraticCurveTo(w * 0.48, 8, hp.x - 16, hp.y - 6);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = c.secondary;
+            ctx.font = '11px "PingFang TC", -apple-system, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('點一下 或 拉弓投籃', w * 0.47, floorY - 8);
+            ctx.restore();
+          }
+
+          /* Dotted parabolic trajectory preview while aiming */
+          if (state.drag.down && state.drag.moved) {
+            const vel = dragVelocity(state.drag.sx, state.drag.sy, state.drag.cx, state.drag.cy);
+            let px = state.ball.x;
+            let py = state.ball.y;
+            let vx = vel.vx;
+            let vy = vel.vy;
+            ctx.fillStyle = c.ink;
+            for (let i = 0; i < 20; i++) {
+              vy += GRAVITY;
+              px += vx;
+              py += vy;
+              if (i % 2 === 1 && py < floorY && py > 4) {
+                ctx.globalAlpha = Math.max(0.15, 0.78 - i * 0.035);
+                ctx.beginPath();
+                ctx.arc(px, py, 2, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+            ctx.globalAlpha = 1;
+          }
+
+          /* Backboard with off-register butter spot & pole */
+          const boardX = hp.x + hp.rimW * 0.5 + 3;
+          const boardTop = hp.y - 28;
+          const boardH = 36;
+
+          ctx.fillStyle = c.butter;
+          ctx.fillRect(boardX + 2.5, boardTop + 2, 5, boardH);
+
+          ctx.strokeStyle = c.ink;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(boardX + 4, boardTop + boardH);
+          ctx.lineTo(boardX + 4, floorY);
+          ctx.stroke();
+
+          ctx.fillStyle = c.sheet;
+          ctx.strokeStyle = c.ink;
+          ctx.lineWidth = 1.6;
+          ctx.fillRect(boardX, boardTop, 5, boardH);
+          ctx.strokeRect(boardX, boardTop, 5, boardH);
+
+          /* Animated hand-drawn net */
+          const netL = hp.x - hp.rimW * 0.45;
+          const netR = hp.x + hp.rimW * 0.45;
+          const sway = Math.sin(Date.now() * 0.025) * hp.netWave * 5.2;
+          ctx.strokeStyle = c.secondary;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(netL, hp.y);
+          ctx.quadraticCurveTo(netL + 4 + sway, hp.y + 11, netL + 6 + sway, hp.y + 20);
+          ctx.moveTo(netR, hp.y);
+          ctx.quadraticCurveTo(netR - 4 + sway, hp.y + 11, netR - 6 + sway, hp.y + 20);
+          ctx.moveTo(netL + 2, hp.y + 6);
+          ctx.lineTo(netR - 4 + sway * 0.6, hp.y + 14);
+          ctx.moveTo(netR - 2, hp.y + 6);
+          ctx.lineTo(netL + 4 + sway * 0.6, hp.y + 14);
+          ctx.moveTo(netL + 5 + sway * 0.8, hp.y + 18);
+          ctx.lineTo(netR - 5 + sway * 0.8, hp.y + 18);
+          ctx.stroke();
+
+          /* Floor shadow beneath basketball */
+          const b = state.ball;
+          const heightRatio = Math.max(0.25, 1 - (floorY - b.y) / 92);
+          ctx.fillStyle = c.dark ? 'rgba(0, 0, 0, 0.36)' : 'rgba(56, 51, 44, 0.14)';
+          ctx.beginPath();
+          ctx.ellipse(b.x, floorY + 0.5, b.r * 0.92 * heightRatio, 2.5 * heightRatio, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          /* Hand-drawn terracotta basketball */
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.angle);
+          ctx.fillStyle = c.brick;
+          ctx.beginPath();
+          ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = c.butter;
+          ctx.globalAlpha = 0.30;
+          ctx.beginPath();
+          ctx.arc(-b.r * 0.3, -b.r * 0.3, b.r * 0.36, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(0, 0, b.r - 0.6, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.strokeStyle = '#222322';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(-b.r, 0);
+          ctx.lineTo(b.r, 0);
+          ctx.moveTo(0, -b.r);
+          ctx.lineTo(0, b.r);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(-b.r * 0.95, 0, b.r * 0.72, -0.9, 0.9);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(b.r * 0.95, 0, b.r * 0.72, Math.PI - 0.9, Math.PI + 0.9);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.strokeStyle = c.dark ? '#EFE8D6' : '#222322';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          /* Front rim lip */
+          ctx.strokeStyle = c.brick;
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(hp.x - hp.rimW * 0.5, hp.y);
+          ctx.lineTo(hp.x + hp.rimW * 0.5 + 4, hp.y);
+          ctx.stroke();
+          ctx.strokeStyle = c.ink;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(hp.x - hp.rimW * 0.5, hp.y - 1.3);
+          ctx.lineTo(hp.x + hp.rimW * 0.5 + 4, hp.y - 1.3);
+          ctx.stroke();
+
+          /* Butter celebration sparkles */
+          for (let i = 0; i < state.sparkles.length; i++) {
+            const s = state.sparkles[i];
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, s.life);
+            ctx.fillStyle = c.butter;
+            ctx.strokeStyle = c.ink;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, 2.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          /* Floating bottle-green score pops */
+          for (let i = 0; i < state.pops.length; i++) {
+            const p = state.pops[i];
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillStyle = c.green;
+            ctx.font = 'bold 12px Georgia, "PingFang TC", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(p.text, p.x, p.y);
+            ctx.restore();
+          }
+        }
+
+        function tick() {
+          update();
+          draw();
+          if (needsAnimation()) {
+            state.rafId = requestAnimationFrame(tick);
+          } else {
+            state.rafId = null;
+          }
+        }
+
+        function ensureLoop() {
+          if (state.rafId === null) {
+            state.rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        hoopsRedraw = draw;
+        window.addEventListener('resize', resize);
+        requestAnimationFrame(resize);
+      })();
 
       const buttons = Array.from(document.querySelectorAll('.tab-btn'));
       const shelfItems = Array.from(document.querySelectorAll('.shelf-item'));
