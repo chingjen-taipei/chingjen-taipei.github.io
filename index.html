@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>MeWeAl Studio</title>
-  <meta name="description" content="MeWeAl Studio — 產品支援、隱私權政策與 app-ads.txt 官方目錄。" />
+  <title>MeWeAl Studio — iPhone 與 Apple Watch 日常小工具</title>
+  <meta name="description" content="MeWeAl Studio 一人工作室 — 6 款已上架 App Store 的 iPhone、iPad 與 Apple Watch 日常工具，點開即可前往 App Store 免費下載。" />
+  <meta property="og:title" content="MeWeAl Studio｜一人工作室 iOS 日常工具" />
+  <meta property="og:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具，全數 6 款已上架 App Store 免費下載。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chingjen-taipei.github.io/" />
   <meta name="theme-color" content="#F0EAD8" id="themeColorMeta" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -96,13 +100,13 @@
       color: var(--bh-secondary);
     }
 
-    /* 1. Screen Header (20px margins, 40px line-drawn avatar + caps + bold serif 22px + round keys) */
+    /* 1. Screen Header (Compact for mobile above-the-fold conversion) */
     .screen-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 6px 0 14px;
+      padding: 4px 0 8px;
     }
 
     .header-brand {
@@ -114,8 +118,8 @@
     }
 
     .studio-avatar {
-      width: var(--bh-avatar-size);
-      height: var(--bh-avatar-size);
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
       display: block;
     }
@@ -123,7 +127,7 @@
     .header-titles {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
       flex: 1;
       min-width: 0;
     }
@@ -131,11 +135,22 @@
     .header-title {
       margin: 0;
       font-family: var(--bh-font-cjk-title);
-      font-size: clamp(17px, 4.7vw, 21px);
+      font-size: clamp(17px, 4.7vw, 20px);
       font-weight: 700;
-      line-height: 1.14;
+      line-height: 1.15;
       letter-spacing: -0.4px;
       color: var(--bh-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-tagline {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--bh-secondary);
+      line-height: 1.3;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -458,9 +473,9 @@
       background: var(--bh-ink);
     }
 
-    /* 3. Text Tabs — Plain words 18px apart, active = bold ink + sine squiggle, rest = italic #696457 */
+    /* 3. Text Tabs — Plain words 18px apart, active = bold ink + sine squiggle */
     .text-tabs {
-      margin-top: 22px;
+      margin-top: 6px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -547,7 +562,8 @@
     }
 
     .section-head--tight {
-      margin-top: 16px;
+      margin-top: 10px;
+      margin-bottom: 10px;
     }
 
     .section-title {
@@ -560,66 +576,180 @@
       color: var(--bh-ink);
     }
 
-    /* 4. Shelf Grid — 3 columns of 3:4 plates on bare paper */
-    .shelf-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: var(--bh-grid-col-gap);
-      row-gap: var(--bh-grid-row-gap);
-    }
-
-    .shelf-grid.is-single {
-      grid-template-columns: minmax(0, 152px);
-    }
-
-    .shelf-item {
-      text-decoration: none;
-      color: var(--bh-ink);
+    /* 4. First-Screen App Download Cards (Butter Hatch Sticker Rows with Direct App Store CTA) */
+    .app-card-list {
       display: flex;
       flex-direction: column;
+      gap: 10px;
+    }
+
+    .app-card {
+      background: var(--bh-sticker);
+      border: 0.7px solid var(--bh-sticker-border);
+      border-radius: 16px;
+      box-shadow: var(--bh-shadow-sticker);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
       transition: transform var(--bh-press-duration) ease;
     }
 
-    .shelf-item[hidden] {
+    .app-card[hidden] {
       display: none;
     }
 
-    .shelf-item:active {
+    .app-card-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--bh-ink);
+    }
+
+    .app-card-plate {
+      width: 46px;
+      height: 58px;
+      border-radius: var(--bh-radius-plate);
+      box-shadow: var(--bh-shadow-plate-sm);
+    }
+
+    .app-card-plate .plate-serial {
+      padding-top: 5px;
+      font-size: 9px;
+    }
+
+    .app-card-plate .plate-art {
+      padding: 2px 5px 5px;
+    }
+
+    .app-card-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .app-card-name {
+      margin: 0;
+      font-family: var(--bh-font-cjk-title);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--bh-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-card-pitch {
+      margin: 0;
+      font-family: var(--bh-font-cjk-body);
+      font-size: 12px;
+      line-height: 1.32;
+      color: var(--bh-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-card-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+      font-family: var(--bh-font-caps);
+      font-size: 10px;
+      color: var(--bh-faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-card-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .app-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: var(--bh-radius-pill);
+      background: var(--bh-butter);
+      border: 1.5px solid var(--bh-ink);
+      color: #222322;
+      font-family: var(--bh-font-cjk-body);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform var(--bh-press-duration) ease;
+    }
+
+    .app-download-btn:active {
       transform: scale(var(--bh-press-scale));
     }
 
-    .shelf-plate {
-      width: 100%;
-      aspect-ratio: 3 / 4;
+    .app-download-btn svg {
+      width: 11px;
+      height: 11px;
+      display: block;
     }
 
-    .shelf-item:hover .shelf-plate {
-      transform: translateY(-2px);
-      transition: transform 160ms ease;
+    .app-doc-sublink {
+      font-family: var(--bh-font-cjk-body);
+      font-size: 10.5px;
+      color: var(--bh-secondary);
+      text-decoration: none;
+      padding: 1px 4px;
     }
 
-    .shelf-title {
-      margin: 10px 0 0;
-      font-family: var(--bh-font-cjk-title);
-      font-size: var(--bh-text-item-title-size);
-      font-weight: 700;
-      line-height: 1.22;
+    .app-doc-sublink:hover {
       color: var(--bh-ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      text-decoration: underline;
     }
 
-    .shelf-meta {
-      margin-top: 3px;
-      font-family: var(--bh-font-cjk-title);
-      font-size: var(--bh-text-item-title-size);
-      font-weight: 700;
-      line-height: 1.22;
+    .footer-ads-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--bh-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--bh-secondary);
+      font-style: normal;
+    }
+
+    .footer-ads-bar:hover {
       color: var(--bh-ink);
+    }
+
+    .footer-ads-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--bh-font-caps);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-ads-status {
+      font-family: var(--bh-font-caps);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--bh-green);
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* 5. Figure Strip — Hairline, 3 equal centred columns split by 1x36px hairlines, hairline */
@@ -1099,18 +1229,26 @@
       .hoops-canvas {
         height: 92px;
       }
-      .hero-plate {
-        width: 80px;
-        height: 108px;
-      }
-      .hero-title {
-        font-size: 19px;
-      }
       .header-title {
-        font-size: 19.5px;
+        font-size: 18.5px;
       }
-      .shelf-grid {
-        column-gap: 10px;
+      .app-card {
+        padding: 9px 10px;
+        gap: 9px;
+      }
+      .app-card-main {
+        gap: 9px;
+      }
+      .app-card-plate {
+        width: 42px;
+        height: 54px;
+      }
+      .app-card-name {
+        font-size: 14.5px;
+      }
+      .app-download-btn {
+        padding: 6px 9px;
+        font-size: 11px;
       }
       .text-tabs-row {
         gap: 14px;
@@ -1122,10 +1260,10 @@
   <div class="journal-shell">
     <main class="journal-page" id="top">
 
-      <!-- 1. Screen Header -->
+      <!-- 1. Screen Header (Compact) -->
       <header class="screen-header">
         <div class="header-brand">
-          <!-- 40px line-drawn studio emblem with off-register butter disc -->
+          <!-- Line-drawn studio emblem with off-register butter disc -->
           <svg class="studio-avatar" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="24" cy="23.5" r="16.5" fill="#F8E098"/>
             <circle cx="21" cy="21" r="17" stroke="var(--bh-ink)" stroke-width="1.5"/>
@@ -1137,10 +1275,9 @@
           </svg>
 
           <div class="header-titles">
-            <span class="caps-label">台北 &middot; 作品目錄 &middot; 2026</span>
+            <span class="caps-label">台北 &middot; 一人工作室 &middot; 2026</span>
             <h1 class="header-title">MeWeAl Studio</h1>
-            <p style="margin:4px 0 0;font-size:12.5px;font-weight:600;color:var(--bh-ink);line-height:1.45;">一人工作室｜只做自己愛用的日常工具</p>
-            <p style="margin:1px 0 0;font-size:11.5px;color:var(--bh-warm-ink);line-height:1.35;">Crafting apps I genuinely use every day.</p>
+            <p class="header-tagline">只做自己每天愛用的 iPhone 與 Watch 工具</p>
           </div>
         </div>
 
@@ -1160,78 +1297,7 @@
         </div>
       </header>
 
-      <!-- 1.5 Paper Hoops Mini-Game Sticker -->
-      <section class="hoops-sticker" aria-label="紙上小籃球遊戲區">
-        <div class="hoops-header">
-          <div class="hoops-label-group">
-            <span class="hoops-dot" aria-hidden="true"></span>
-            <span class="caps-label" style="color:var(--bh-warm-ink);">PAPER HOOPS &middot; 紙上小籃球</span>
-          </div>
-          <div class="hoops-meta">
-            <span class="hoops-best" id="hoopsBest" hidden>best 00</span>
-            <span class="hoops-badge" id="hoopsScore" aria-live="polite">00 球</span>
-          </div>
-        </div>
-        <canvas
-          class="hoops-canvas"
-          id="hoopsCanvas"
-          tabindex="0"
-          role="application"
-          aria-label="紙上小籃球球場：點擊畫面或拖曳拉弓投籃，也可按空白鍵投球"
-        ></canvas>
-      </section>
-
-      <!-- 2. Hero Sticker ("the now card") -->
-      <section class="hero-sticker" aria-label="工作室索引摘要">
-        <!-- Hanging Bookmark Ribbon (off-register butter fill + 1.6px ink outline) -->
-        <svg class="bookmark-ribbon" viewBox="0 0 26 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M5 4h18v36l-9-7.5L5 40V4Z" fill="#F8E098"/>
-          <path d="M3 2h18v36l-9-7.5L3 38V2Z" stroke="var(--bh-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-
-        <!-- Tilted -3deg 3:4 Picture Plate on Sage Ground -->
-        <div class="plate plate--sage plate--framed hero-plate" aria-hidden="true">
-          <span class="plate-serial">第 06 冊</span>
-          <div class="plate-art">
-            <svg viewBox="0 0 74 78" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Hand-drawn Studio Journal Book filled #F7F5EC with hatch shading -->
-              <rect x="13" y="12" width="48" height="54" rx="5" fill="#F7F5EC" stroke="#222322" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M22 12v54" stroke="#222322" stroke-width="1.5" stroke-linecap="round"/>
-              <!-- Diagonal hatch lines on right spine shadow -->
-              <path d="M53 16l6 9M53 25l6 9M53 34l6 9M53 43l6 9M53 52l6 9" stroke="#222322" stroke-width="0.95" stroke-linecap="round"/>
-              <!-- Little sun/moon stamp on cover -->
-              <circle cx="38" cy="34" r="8.5" stroke="#222322" stroke-width="1.5"/>
-              <path d="M36 28.5a5.5 5.5 0 1 0 6.5 7.2 4.5 4.5 0 1 1-6.5-7.2Z" fill="#222322"/>
-              <path d="M28 50h19M31 55h13" stroke="#222322" stroke-width="1.4" stroke-linecap="round"/>
-              <!-- Pen sparkle -->
-              <path d="M62 7v6M59 10h6" stroke="#222322" stroke-width="1.2" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </div>
-
-        <div class="hero-body">
-          <div class="hero-top-group">
-            <div class="live-signal">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span class="caps-label caps-label--green">全數已上架 &middot; App Store</span>
-            </div>
-            <h2 class="hero-title">06 個作品</h2>
-            <p class="hero-aside cjk-aside">全數 6 款已於 App Store 上架｜支援、隱私與 app-ads.txt</p>
-          </div>
-
-          <a class="hero-progress-wrap" href="https://chingjen-taipei.github.io/app-ads.txt">
-            <div class="hero-progress-meta">
-              <span class="caps-label caps-label--sm" style="text-transform:none;">app-ads.txt 已認證</span>
-              <span class="hero-pct">100%</span>
-            </div>
-            <div class="thin-bar" aria-hidden="true">
-              <div class="thin-bar-fill"></div>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- 3. Text Tabs (Squiggle Selection, Zero Chips/Pills) -->
+      <!-- 2. Text Tabs (Squiggle Selection, Right Above the First-Screen App List) -->
       <nav class="text-tabs" aria-label="應用程式分類篩選">
         <div class="text-tabs-row">
           <button class="tab-btn" type="button" data-filter="all" aria-pressed="true">
@@ -1285,170 +1351,339 @@
         </div>
       </nav>
 
-      <!-- 4. Shelf Grid of 3:4 Picture Plates -->
-      <section id="shelf" aria-label="應用程式作品架">
+      <!-- 3. First-Screen App List with Direct App Store Download Buttons -->
+      <section id="shelf" aria-label="App Store 作品免費下載">
         <div class="section-head section-head--tight">
-          <h2 class="section-title">作品架</h2>
-          <span class="caps-label" id="shelfSummary">06 個作品 &middot; 支援 iPhone、iPad 與 Watch</span>
+          <h2 class="section-title">App 免費下載</h2>
+          <div class="live-signal">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="caps-label caps-label--green" id="shelfSummary">06 款已上架 &middot; App Store</span>
+          </div>
         </div>
 
-        <div class="shelf-grid" id="shelfGrid">
-          <!-- No. 01 WakeMotto (Plate Straw #E9D08A) -->
-          <a class="shelf-item" data-app="onethought" href="https://chingjen-taipei.github.io/OneThought-iOS/">
-            <div class="plate plate--straw plate--framed shelf-plate" aria-hidden="true">
-              <span class="plate-serial">01</span>
-              <div class="plate-art">
-                <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Hand-drawn mindfulness bell & quote slip -->
-                  <path d="M43 18c-13 0-21 10-21 24v12l-6 7h54l-6-7V42c0-14-8-24-21-24Z" fill="#F7F5EC" stroke="#222322" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M36 61a7 7 0 0 0 14 0" fill="#F7F5EC" stroke="#222322" stroke-width="1.7" stroke-linecap="round"/>
-                  <circle cx="43" cy="14" r="3.2" fill="#F7F5EC" stroke="#222322" stroke-width="1.6"/>
-                  <!-- Hatch shading neatly inside bell shadow side -->
-                  <path d="M51 28l6 8M53 38l6 8M54 48l5 7" stroke="#222322" stroke-width="0.95" stroke-linecap="round"/>
-                  <!-- Sound ripple arcs & sparkle -->
-                  <path d="M14 34c-3 4-3 10 0 14M72 34c3 4 3 10 0 14" stroke="#222322" stroke-width="1.4" stroke-linecap="round"/>
-                  <path d="M22 14v6M19 17h6" stroke="#222322" stroke-width="1.2" stroke-linecap="round"/>
-                  <circle cx="67" cy="20" r="1.4" fill="#222322"/>
-                  <circle cx="71" cy="24" r="1.2" fill="#222322"/>
-                </svg>
+        <div class="app-card-list" id="shelfGrid">
+          <!-- No. 01 敲醒 WakeMotto -->
+          <article class="app-card shelf-item" data-app="onethought">
+            <a class="app-card-main" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">
+              <div class="plate plate--straw plate--framed app-card-plate" aria-hidden="true">
+                <span class="plate-serial">01</span>
+                <div class="plate-art">
+                  <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M43 18c-13 0-21 10-21 24v12l-6 7h54l-6-7V42c0-14-8-24-21-24Z" fill="#F7F5EC" stroke="#222322" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M36 61a7 7 0 0 0 14 0" fill="#F7F5EC" stroke="#222322" stroke-width="1.9" stroke-linecap="round"/>
+                    <circle cx="43" cy="14" r="3.2" fill="#F7F5EC" stroke="#222322" stroke-width="1.8"/>
+                    <path d="M14 34c-3 4-3 10 0 14M72 34c3 4 3 10 0 14" stroke="#222322" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
               </div>
+              <div class="app-card-info">
+                <h3 class="app-card-name">敲醒 WakeMotto</h3>
+                <p class="app-card-pitch">鎖屏與動態島座右銘・佛系防內耗</p>
+                <span class="app-card-sub">iPhone &middot; Apple Watch</span>
+              </div>
+            </a>
+            <div class="app-card-actions">
+              <a class="app-download-btn" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">
+                <span>App Store</span>
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+              </a>
+              <a class="app-doc-sublink" href="https://chingjen-taipei.github.io/OneThought-iOS/">介紹與支援</a>
             </div>
-            <h3 class="shelf-title">WakeMotto</h3>
-            <span class="shelf-meta">敲醒 App</span>
-          </a>
+          </article>
 
-          <!-- No. 02 SleepProof (Plate Dark #38332C drawn in Butter #F8E098 line per spec) -->
-          <a class="shelf-item" data-app="lightsout" href="https://chingjen-taipei.github.io/lightsout-docs/">
-            <div class="plate plate--dark plate--framed shelf-plate" aria-hidden="true">
-              <span class="plate-serial">02</span>
-              <div class="plate-art">
-                <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Dark plate subject filled #554E43, drawn in butter #F8E098 line -->
-                  <path d="M47 16a21 21 0 1 0 21 27.5 16.5 16.5 0 1 1-21-27.5Z" fill="#554E43" stroke="#F8E098" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  <!-- Hatch lines inside crescent shadow -->
-                  <path d="M30 33l7 8M29 41l8 9M34 49l7 8" stroke="#F8E098" stroke-width="0.95" stroke-linecap="round"/>
-                  <!-- Calm sea waves beneath -->
-                  <path d="M14 66c6-3 12 3 18 0s12 3 18 0 12 3 22 0" stroke="#F8E098" stroke-width="1.6" stroke-linecap="round"/>
-                  <path d="M20 74c5-2.5 10 2.5 15 0s10 2.5 15 0 10 2.5 16 0" stroke="#F8E098" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
-                  <!-- Butter eight-point star & dots -->
-                  <path d="M62 17v7M58.5 20.5h7M60 18.5l4 4M64 18.5l-4 4" stroke="#F8E098" stroke-width="1.15" stroke-linecap="round"/>
-                  <circle cx="22" cy="22" r="1.4" fill="#F8E098"/>
-                  <circle cx="17" cy="28" r="1.1" fill="#F8E098"/>
-                </svg>
+          <!-- No. 02 SleepProof 守護睡眠 -->
+          <article class="app-card shelf-item" data-app="lightsout">
+            <a class="app-card-main" href="https://apps.apple.com/app/id6840495264" target="_blank" rel="noopener noreferrer">
+              <div class="plate plate--dark plate--framed app-card-plate" aria-hidden="true">
+                <span class="plate-serial">02</span>
+                <div class="plate-art">
+                  <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M47 16a21 21 0 1 0 21 27.5 16.5 16.5 0 1 1-21-27.5Z" fill="#554E43" stroke="#F8E098" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 66c6-3 12 3 18 0s12 3 18 0 12 3 22 0" stroke="#F8E098" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M62 17v7M58.5 20.5h7" stroke="#F8E098" stroke-width="1.4" stroke-linecap="round"/>
+                  </svg>
+                </div>
               </div>
+              <div class="app-card-info">
+                <h3 class="app-card-name">守護睡眠 SleepProof</h3>
+                <p class="app-card-pitch">抬手即見深睡與睡眠恢復數據</p>
+                <span class="app-card-sub">iPhone &middot; Apple Watch</span>
+              </div>
+            </a>
+            <div class="app-card-actions">
+              <a class="app-download-btn" href="https://apps.apple.com/app/id6840495264" target="_blank" rel="noopener noreferrer">
+                <span>App Store</span>
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+              </a>
+              <a class="app-doc-sublink" href="https://chingjen-taipei.github.io/lightsout-docs/">介紹與支援</a>
             </div>
-            <h3 class="shelf-title">SleepProof</h3>
-            <span class="shelf-meta">守護睡眠 App</span>
-          </a>
+          </article>
 
-          <!-- No. 03 脆爆 ThreadsBar (Plate Clay #D3A48C) -->
-          <a class="shelf-item" data-app="threadsbar" href="https://chingjen-taipei.github.io/threadsbar-docs/">
-            <div class="plate plate--clay plate--framed shelf-plate" aria-hidden="true">
-              <span class="plate-serial">03</span>
-              <div class="plate-art">
-                <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Hand-drawn menu-bar strip + stacked topic slips -->
-                  <rect x="14" y="18" width="58" height="15" rx="4.5" fill="#222322" stroke="#222322" stroke-width="1.6"/>
-                  <path d="M22 25.5h22" stroke="#F7F5EC" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="62" cy="25.5" r="2.6" fill="#F8E098"/>
-                  <rect x="14" y="40" width="58" height="14" rx="4" fill="#F7F5EC" stroke="#222322" stroke-width="1.7"/>
-                  <rect x="14" y="60" width="58" height="14" rx="4" fill="#F7F5EC" stroke="#222322" stroke-width="1.7"/>
-                  <!-- Hatch lines on right side of slips -->
-                  <path d="M58 43l5 8M64 43l5 8M58 63l5 8M64 63l5 8" stroke="#222322" stroke-width="0.95" stroke-linecap="round"/>
-                  <path d="M22 47h24M22 67h19" stroke="#222322" stroke-width="1.5" stroke-linecap="round"/>
-                  <!-- Sparkle garnish -->
-                  <path d="M70 10v5M67.5 12.5h5" stroke="#222322" stroke-width="1.2" stroke-linecap="round"/>
-                </svg>
+          <!-- No. 03 脆爆 ThreadsBar -->
+          <article class="app-card shelf-item" data-app="threadsbar">
+            <a class="app-card-main" href="https://apps.apple.com/tw/app/id6839511903" target="_blank" rel="noopener noreferrer">
+              <div class="plate plate--clay plate--framed app-card-plate" aria-hidden="true">
+                <span class="plate-serial">03</span>
+                <div class="plate-art">
+                  <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="14" y="18" width="58" height="15" rx="4.5" fill="#222322" stroke="#222322" stroke-width="1.6"/>
+                    <path d="M22 25.5h22" stroke="#F7F5EC" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="62" cy="25.5" r="2.8" fill="#F8E098"/>
+                    <rect x="14" y="40" width="58" height="14" rx="4" fill="#F7F5EC" stroke="#222322" stroke-width="1.9"/>
+                    <rect x="14" y="60" width="58" height="14" rx="4" fill="#F7F5EC" stroke="#222322" stroke-width="1.9"/>
+                  </svg>
+                </div>
               </div>
+              <div class="app-card-info">
+                <h3 class="app-card-name">脆爆 ThreadsBar</h3>
+                <p class="app-card-pitch">看見同溫層外的台灣脆爆熱門文</p>
+                <span class="app-card-sub">iPhone &middot; Apple Watch</span>
+              </div>
+            </a>
+            <div class="app-card-actions">
+              <a class="app-download-btn" href="https://apps.apple.com/tw/app/id6839511903" target="_blank" rel="noopener noreferrer">
+                <span>App Store</span>
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+              </a>
+              <a class="app-doc-sublink" href="https://chingjen-taipei.github.io/threadsbar-docs/">介紹與支援</a>
             </div>
-            <h3 class="shelf-title">ThreadsBar</h3>
-            <span class="shelf-meta">脆爆 App</span>
-          </a>
+          </article>
 
           <!-- No. 04 五十分五十步 -->
-          <a class="shelf-item" data-app="fiftyfifty" href="https://chingjen-taipei.github.io/fiftyfifty-docs/">
-            <div class="plate plate--olive plate--framed shelf-plate" aria-hidden="true">
-              <span class="plate-serial">04</span>
-              <div class="plate-art">
-                <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Original sprout-puff buddy -->
-                  <path d="M43 26V15M43 15c-6-5-12-3-14 0 4 4 9 4 14 0ZM43 15c6-5 12-3 14 0-4 4-9 4-14 0Z" fill="#A9C29A" stroke="#222322" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                  <rect x="20" y="26" width="46" height="36" rx="18" fill="#F7F5EC" stroke="#222322" stroke-width="1.8"/>
-                  <rect x="23" y="52" width="40" height="10" rx="5" fill="#F9531B" stroke="#222322" stroke-width="1.6"/>
-                  <circle cx="34" cy="42" r="2.3" fill="#222322"/>
-                  <circle cx="52" cy="42" r="2.3" fill="#222322"/>
-                  <path d="M39 46c2 2.8 6 2.8 8 0" stroke="#222322" stroke-width="1.7" stroke-linecap="round"/>
-                  <ellipse cx="28" cy="46" rx="3.2" ry="1.8" fill="#E39B96"/>
-                  <ellipse cx="58" cy="46" rx="3.2" ry="1.8" fill="#E39B96"/>
-                  <rect x="26" y="64" width="14" height="8" rx="4" fill="#F8E098" stroke="#222322" stroke-width="1.5"/>
-                  <rect x="46" y="62" width="14" height="8" rx="4" fill="#F8E098" stroke="#222322" stroke-width="1.5"/>
-                </svg>
+          <article class="app-card shelf-item" data-app="fiftyfifty">
+            <a class="app-card-main" href="https://apps.apple.com/app/id6843564212" target="_blank" rel="noopener noreferrer">
+              <div class="plate plate--olive plate--framed app-card-plate" aria-hidden="true">
+                <span class="plate-serial">04</span>
+                <div class="plate-art">
+                  <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M43 26V15M43 15c-6-5-12-3-14 0 4 4 9 4 14 0ZM43 15c6-5 12-3 14 0-4 4-9 4-14 0Z" fill="#A9C29A" stroke="#222322" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="20" y="26" width="46" height="36" rx="18" fill="#F7F5EC" stroke="#222322" stroke-width="2"/>
+                    <rect x="23" y="52" width="40" height="10" rx="5" fill="#F9531B" stroke="#222322" stroke-width="1.8"/>
+                    <circle cx="34" cy="42" r="2.6" fill="#222322"/>
+                    <circle cx="52" cy="42" r="2.6" fill="#222322"/>
+                  </svg>
+                </div>
               </div>
+              <div class="app-card-info">
+                <h3 class="app-card-name">五十分五十步</h3>
+                <p class="app-card-pitch">專注 50 分鐘・起身漫步 50 步防久坐</p>
+                <span class="app-card-sub">iPhone &middot; Apple Watch</span>
+              </div>
+            </a>
+            <div class="app-card-actions">
+              <a class="app-download-btn" href="https://apps.apple.com/app/id6843564212" target="_blank" rel="noopener noreferrer">
+                <span>App Store</span>
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+              </a>
+              <a class="app-doc-sublink" href="https://chingjen-taipei.github.io/fiftyfifty-docs/">介紹與支援</a>
             </div>
-            <h3 class="shelf-title">五十分五十步</h3>
-            <span class="shelf-meta">專注漫步 App</span>
-          </a>
+          </article>
 
           <!-- No. 05 國一三視圖 -->
-          <a class="shelf-item" data-app="cubeview3d" href="https://chingjen-taipei.github.io/cubeview3d-docs/">
-            <div class="plate plate--straw plate--framed shelf-plate" aria-hidden="true">
-              <span class="plate-serial">05</span>
-              <div class="plate-art">
-                <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Hand-drawn isometric 3D cubes -->
-                  <polygon points="43,16 62,27 43,38 24,27" fill="#F4AE3D" stroke="#222322" stroke-width="1.8" stroke-linejoin="round"/>
-                  <polygon points="24,27 43,38 43,60 24,49" fill="#1F6B70" stroke="#222322" stroke-width="1.8" stroke-linejoin="round"/>
-                  <polygon points="62,27 43,38 43,60 62,49" fill="#8A5A2B" stroke="#222322" stroke-width="1.8" stroke-linejoin="round"/>
-                  <polygon points="43,50 62,61 43,72 24,61" fill="#F4AE3D" stroke="#222322" stroke-width="1.6" stroke-linejoin="round" opacity="0.9"/>
-                  <path d="M18 18v5M15.5 20.5h5" stroke="#222322" stroke-width="1.2" stroke-linecap="round"/>
-                  <circle cx="69" cy="20" r="1.5" fill="#222322"/>
-                </svg>
+          <article class="app-card shelf-item" data-app="cubeview3d">
+            <a class="app-card-main" href="https://apps.apple.com/tw/app/id6844067696" target="_blank" rel="noopener noreferrer">
+              <div class="plate plate--straw plate--framed app-card-plate" aria-hidden="true">
+                <span class="plate-serial">05</span>
+                <div class="plate-art">
+                  <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="43,16 62,27 43,38 24,27" fill="#F4AE3D" stroke="#222322" stroke-width="2" stroke-linejoin="round"/>
+                    <polygon points="24,27 43,38 43,60 24,49" fill="#1F6B70" stroke="#222322" stroke-width="2" stroke-linejoin="round"/>
+                    <polygon points="62,27 43,38 43,60 62,49" fill="#8A5A2B" stroke="#222322" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </div>
               </div>
+              <div class="app-card-info">
+                <h3 class="app-card-name">國一三視圖</h3>
+                <p class="app-card-pitch">互動 3D 立體積木・三視圖一眼看懂</p>
+                <span class="app-card-sub">iPhone &middot; iPad</span>
+              </div>
+            </a>
+            <div class="app-card-actions">
+              <a class="app-download-btn" href="https://apps.apple.com/tw/app/id6844067696" target="_blank" rel="noopener noreferrer">
+                <span>App Store</span>
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+              </a>
+              <a class="app-doc-sublink" href="https://chingjen-taipei.github.io/cubeview3d-docs/">介紹與支援</a>
             </div>
-            <h3 class="shelf-title">國一三視圖</h3>
-            <span class="shelf-meta">立體幾何數學 App</span>
-          </a>
+          </article>
 
-          <!-- No. 06 框拍 PoseFrame (Plate Dark #38332C with Butter #F8E098 optical contour) -->
-          <a class="shelf-item" data-app="poseframe" href="https://chingjen-taipei.github.io/poseframe-docs/">
-            <div class="plate plate--dark plate--framed shelf-plate" aria-hidden="true">
-              <span class="plate-serial">06</span>
-              <div class="plate-art">
-                <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Rangefinder corner L-ticks -->
-                  <path d="M16 26V17h9M70 26V17h-9M16 66v9h9M70 66v9h-9" stroke="#F8E098" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  <!-- Minimalist continuous pose silhouette -->
-                  <ellipse cx="43" cy="29" rx="5.6" ry="7.2" fill="#554E43" stroke="#F8E098" stroke-width="1.65"/>
-                  <path d="M35 41c2.5-2.2 13.5-2.2 16 0l4 13M35 41l-4 12M36 42l2 14-5 15M50 42l-2 14 5 15" stroke="#F8E098" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                  <!-- Dashed foot baseline & emerald horizon dot -->
-                  <path d="M25 72h36" stroke="#F8E098" stroke-width="1.2" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.8"/>
-                  <circle cx="62" cy="23" r="2.6" fill="#3DD68C"/>
-                </svg>
+          <!-- No. 06 框拍 PoseFrame -->
+          <article class="app-card shelf-item" data-app="poseframe">
+            <a class="app-card-main" href="https://apps.apple.com/app/id6844441095" target="_blank" rel="noopener noreferrer">
+              <div class="plate plate--dark plate--framed app-card-plate" aria-hidden="true">
+                <span class="plate-serial">06</span>
+                <div class="plate-art">
+                  <svg viewBox="0 0 86 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 26V17h9M70 26V17h-9M16 66v9h9M70 66v9h-9" stroke="#F8E098" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <ellipse cx="43" cy="29" rx="5.6" ry="7.2" fill="#554E43" stroke="#F8E098" stroke-width="1.8"/>
+                    <path d="M35 41c2.5-2.2 13.5-2.2 16 0l4 13M35 41l-4 12M36 42l2 14-5 15M50 42l-2 14 5 15" stroke="#F8E098" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="62" cy="23" r="3" fill="#3DD68C"/>
+                  </svg>
+                </div>
               </div>
+              <div class="app-card-info">
+                <h3 class="app-card-name">框拍 PoseFrame</h3>
+                <p class="app-card-pitch">人像構圖線框引導・變綠就按快門</p>
+                <span class="app-card-sub">iPhone</span>
+              </div>
+            </a>
+            <div class="app-card-actions">
+              <a class="app-download-btn" href="https://apps.apple.com/app/id6844441095" target="_blank" rel="noopener noreferrer">
+                <span>App Store</span>
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+              </a>
+              <a class="app-doc-sublink" href="https://chingjen-taipei.github.io/poseframe-docs/">介紹與支援</a>
             </div>
-            <h3 class="shelf-title">PoseFrame</h3>
-            <span class="shelf-meta">框拍 App</span>
-          </a>
+          </article>
         </div>
       </section>
 
-      <!-- 5. Figure Strip (Hairlines top/bottom + 1x36px vertical dividers) -->
-      <section class="figure-strip" aria-label="目錄統計">
-        <div class="figure-cell">
-          <span class="figure-value">06<span class="figure-unit">個</span></span>
-          <span class="caps-label caps-label--sm">應用程式</span>
+      <!-- 4. App Promo Showcase (6 Official Posters & App Store Links) -->
+      <section id="promos" aria-label="應用程式文宣介紹">
+        <div class="section-head">
+          <h2 class="section-title">App 特色一覽</h2>
+          <span class="caps-label" id="promoSummary">06 個文宣</span>
         </div>
-        <div class="figure-cell">
-          <span class="figure-value">12<span class="figure-unit">個</span></span>
-          <span class="caps-label caps-label--sm">說明頁</span>
+
+        <div class="promo-list">
+          <!-- 01 敲醒 WakeMotto (App Store Live) -->
+          <article class="promo-card" data-app="onethought">
+            <a class="promo-poster-link" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">
+              <img class="promo-poster" src="./assets/promo-wakemotto.jpg" alt="敲醒 WakeMotto — 亮屏抬手，一句敲醒" loading="lazy" />
+            </a>
+            <div class="promo-meta">
+              <div class="promo-titles">
+                <h3 class="promo-name">敲醒 WakeMotto</h3>
+                <span class="caps-label caps-label--sm" style="text-transform:none;">已上架 &middot; 支援 iPhone 與 Apple Watch</span>
+                <a class="promo-short-url" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">apps.apple.com/app/id6841446059</a>
+              </div>
+              <a class="promo-store-btn" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">
+                <span>前往下載</span>
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 02 脆爆 ThreadsBar (App Store Live) -->
+          <article class="promo-card" data-app="threadsbar">
+            <a class="promo-poster-link" href="https://apps.apple.com/tw/app/id6839511903" target="_blank" rel="noopener noreferrer">
+              <img class="promo-poster" src="./assets/promo-threadsbar.jpg" alt="脆爆 ThreadsBar — 看見同溫層外的脆爆文" loading="lazy" />
+            </a>
+            <div class="promo-meta">
+              <div class="promo-titles">
+                <h3 class="promo-name">脆爆 ThreadsBar</h3>
+                <span class="caps-label caps-label--sm" style="text-transform:none;">已上架 &middot; 支援 iPhone 與 Apple Watch</span>
+                <a class="promo-short-url" href="https://apps.apple.com/tw/app/id6839511903" target="_blank" rel="noopener noreferrer">apps.apple.com/tw/app/id6839511903</a>
+              </div>
+              <a class="promo-store-btn" href="https://apps.apple.com/tw/app/id6839511903" target="_blank" rel="noopener noreferrer">
+                <span>前往下載</span>
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 03 SleepProof 守護睡眠 (App Store Live) -->
+          <article class="promo-card" data-app="lightsout">
+            <a class="promo-poster-link" href="https://apps.apple.com/app/id6840495264" target="_blank" rel="noopener noreferrer">
+              <img class="promo-poster" src="./assets/promo-sleepproof.jpg" alt="SleepProof 守護睡眠 — 精選數據，抬手即見" loading="lazy" />
+            </a>
+            <div class="promo-meta">
+              <div class="promo-titles">
+                <h3 class="promo-name">SleepProof 守護睡眠</h3>
+                <span class="caps-label caps-label--sm" style="text-transform:none;">已上架 &middot; 支援 iPhone 與 Apple Watch</span>
+                <a class="promo-short-url" href="https://apps.apple.com/app/id6840495264" target="_blank" rel="noopener noreferrer">apps.apple.com/app/id6840495264</a>
+              </div>
+              <a class="promo-store-btn" href="https://apps.apple.com/app/id6840495264" target="_blank" rel="noopener noreferrer">
+                <span>前往下載</span>
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 04 五十分五十步 (App Store Live) -->
+          <article class="promo-card" data-app="fiftyfifty">
+            <a class="promo-poster-link" href="https://apps.apple.com/app/id6843564212" target="_blank" rel="noopener noreferrer">
+              <img class="promo-poster" src="./assets/promo-fiftyfifty.jpg" alt="五十分五十步 — 專注 50 分鐘、起身漫步 50 步" loading="lazy" />
+            </a>
+            <div class="promo-meta">
+              <div class="promo-titles">
+                <h3 class="promo-name">五十分五十步</h3>
+                <span class="caps-label caps-label--sm" style="text-transform:none;">已上架 &middot; 支援 iPhone 與 Apple Watch</span>
+                <a class="promo-short-url" href="https://apps.apple.com/app/id6843564212" target="_blank" rel="noopener noreferrer">apps.apple.com/app/id6843564212</a>
+              </div>
+              <a class="promo-store-btn" href="https://apps.apple.com/app/id6843564212" target="_blank" rel="noopener noreferrer">
+                <span>前往下載</span>
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 05 國一三視圖 (App Store Live) -->
+          <article class="promo-card" data-app="cubeview3d">
+            <a class="promo-poster-link" href="https://apps.apple.com/tw/app/id6844067696" target="_blank" rel="noopener noreferrer">
+              <img class="promo-poster" src="./assets/promo-cubeview3d.jpg" alt="國一三視圖 — 立體 3D 積木一眼看懂" loading="lazy" />
+            </a>
+            <div class="promo-meta">
+              <div class="promo-titles">
+                <h3 class="promo-name">國一三視圖</h3>
+                <span class="caps-label caps-label--sm" style="text-transform:none;">已上架 &middot; 支援 iPhone 與 iPad</span>
+                <a class="promo-short-url" href="https://apps.apple.com/tw/app/id6844067696" target="_blank" rel="noopener noreferrer">apps.apple.com/tw/app/id6844067696</a>
+              </div>
+              <a class="promo-store-btn" href="https://apps.apple.com/tw/app/id6844067696" target="_blank" rel="noopener noreferrer">
+                <span>前往下載</span>
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 06 框拍 PoseFrame (App Store Live) -->
+          <article class="promo-card" data-app="poseframe">
+            <a class="promo-poster-link" href="https://apps.apple.com/app/id6844441095" target="_blank" rel="noopener noreferrer">
+              <img class="promo-poster" src="./assets/promo-poseframe.jpg" alt="框拍 PoseFrame — 對準線框，變綠就按快門" loading="lazy" />
+            </a>
+            <div class="promo-meta">
+              <div class="promo-titles">
+                <h3 class="promo-name">框拍 PoseFrame</h3>
+                <span class="caps-label caps-label--sm" style="text-transform:none;">已上架 &middot; 支援 iPhone</span>
+                <a class="promo-short-url" href="https://apps.apple.com/app/id6844441095" target="_blank" rel="noopener noreferrer">apps.apple.com/app/id6844441095</a>
+              </div>
+              <a class="promo-store-btn" href="https://apps.apple.com/app/id6844441095" target="_blank" rel="noopener noreferrer">
+                <span>前往下載</span>
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+              </a>
+            </div>
+          </article>
         </div>
-        <a class="figure-cell" href="https://chingjen-taipei.github.io/app-ads.txt">
-          <span class="figure-value">01<span class="figure-unit">個</span></span>
-          <span class="caps-label caps-label--sm" style="text-transform:none;">app-ads.txt</span>
-        </a>
       </section>
 
-      <!-- 6. Directory Plain List Rows on Bare Paper (All 12 Links Preserved) -->
+      <!-- 5. Paper Hoops Mini-Game Sticker (Moved below apps as a fun studio Easter egg) -->
+      <section id="hoops" aria-label="紙上小籃球遊戲區">
+        <div class="section-head">
+          <h2 class="section-title">休息一下</h2>
+          <span class="caps-label">工作室彩蛋小遊戲</span>
+        </div>
+        <div class="hoops-sticker">
+          <div class="hoops-header">
+            <div class="hoops-label-group">
+              <span class="hoops-dot" aria-hidden="true"></span>
+              <span class="caps-label" style="color:var(--bh-warm-ink);">PAPER HOOPS &middot; 紙上小籃球</span>
+            </div>
+            <div class="hoops-meta">
+              <span class="hoops-best" id="hoopsBest" hidden>best 00</span>
+              <span class="hoops-badge" id="hoopsScore" aria-live="polite">00 球</span>
+            </div>
+          </div>
+          <canvas
+            class="hoops-canvas"
+            id="hoopsCanvas"
+            tabindex="0"
+            role="application"
+            aria-label="紙上小籃球球場：點擊畫面或拖曳拉弓投籃，也可按空白鍵投球"
+          ></canvas>
+        </div>
+      </section>
+
+      <!-- 6. Directory Plain List Rows on Bare Paper (All 12 Support & Privacy Links Preserved) -->
       <section id="directory" aria-label="支援與隱私權政策目錄">
         <div class="section-head">
           <h2 class="section-title">支援與隱私權</h2>
@@ -1675,125 +1910,7 @@
         </ul>
       </section>
 
-      <!-- 6.5 App Promo Showcase (6 Official Posters & App Store Links — All Live) -->
-      <section id="promos" aria-label="應用程式文宣介紹">
-        <div class="section-head">
-          <h2 class="section-title">App 文宣一覽</h2>
-          <span class="caps-label" id="promoSummary">06 個文宣</span>
-        </div>
-
-        <div class="promo-list">
-          <!-- 01 敲醒 WakeMotto (App Store Live) -->
-          <article class="promo-card" data-app="onethought">
-            <a class="promo-poster-link" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">
-              <img class="promo-poster" src="./assets/promo-wakemotto.jpg" alt="敲醒 WakeMotto — 亮屏抬手，一句敲醒" loading="lazy" />
-            </a>
-            <div class="promo-meta">
-              <div class="promo-titles">
-                <h3 class="promo-name">敲醒 WakeMotto</h3>
-                <span class="caps-label caps-label--sm" style="text-transform:none;">已上架 &middot; 支援 iPhone 與 Apple Watch</span>
-                <a class="promo-short-url" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">apps.apple.com/app/id6841446059</a>
-              </div>
-              <a class="promo-store-btn" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">
-                <span>前往下載</span>
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- 02 脆爆 ThreadsBar (App Store Live) -->
-          <article class="promo-card" data-app="threadsbar">
-            <a class="promo-poster-link" href="https://apps.apple.com/tw/app/id6839511903" target="_blank" rel="noopener noreferrer">
-              <img class="promo-poster" src="./assets/promo-threadsbar.jpg" alt="脆爆 ThreadsBar — 看見同溫層外的脆爆文" loading="lazy" />
-            </a>
-            <div class="promo-meta">
-              <div class="promo-titles">
-                <h3 class="promo-name">脆爆 ThreadsBar</h3>
-                <span class="caps-label caps-label--sm" style="text-transform:none;">已上架 &middot; 支援 iPhone 與 Apple Watch</span>
-                <a class="promo-short-url" href="https://apps.apple.com/tw/app/id6839511903" target="_blank" rel="noopener noreferrer">apps.apple.com/tw/app/id6839511903</a>
-              </div>
-              <a class="promo-store-btn" href="https://apps.apple.com/tw/app/id6839511903" target="_blank" rel="noopener noreferrer">
-                <span>前往下載</span>
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- 03 SleepProof 守護睡眠 (App Store Live) -->
-          <article class="promo-card" data-app="lightsout">
-            <a class="promo-poster-link" href="https://apps.apple.com/app/id6840495264" target="_blank" rel="noopener noreferrer">
-              <img class="promo-poster" src="./assets/promo-sleepproof.jpg" alt="SleepProof 守護睡眠 — 精選數據，抬手即見" loading="lazy" />
-            </a>
-            <div class="promo-meta">
-              <div class="promo-titles">
-                <h3 class="promo-name">SleepProof 守護睡眠</h3>
-                <span class="caps-label caps-label--sm" style="text-transform:none;">已上架 &middot; 支援 iPhone 與 Apple Watch</span>
-                <a class="promo-short-url" href="https://apps.apple.com/app/id6840495264" target="_blank" rel="noopener noreferrer">apps.apple.com/app/id6840495264</a>
-              </div>
-              <a class="promo-store-btn" href="https://apps.apple.com/app/id6840495264" target="_blank" rel="noopener noreferrer">
-                <span>前往下載</span>
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- 04 五十分五十步 (App Store Live) -->
-          <article class="promo-card" data-app="fiftyfifty">
-            <a class="promo-poster-link" href="https://apps.apple.com/app/id6843564212" target="_blank" rel="noopener noreferrer">
-              <img class="promo-poster" src="./assets/promo-fiftyfifty.jpg" alt="五十分五十步 — 專注 50 分鐘、起身漫步 50 步" loading="lazy" />
-            </a>
-            <div class="promo-meta">
-              <div class="promo-titles">
-                <h3 class="promo-name">五十分五十步</h3>
-                <span class="caps-label caps-label--sm" style="text-transform:none;">已上架 &middot; 支援 iPhone 與 Apple Watch</span>
-                <a class="promo-short-url" href="https://apps.apple.com/app/id6843564212" target="_blank" rel="noopener noreferrer">apps.apple.com/app/id6843564212</a>
-              </div>
-              <a class="promo-store-btn" href="https://apps.apple.com/app/id6843564212" target="_blank" rel="noopener noreferrer">
-                <span>前往下載</span>
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- 05 國一三視圖 (App Store Live) -->
-          <article class="promo-card" data-app="cubeview3d">
-            <a class="promo-poster-link" href="https://apps.apple.com/tw/app/id6844067696" target="_blank" rel="noopener noreferrer">
-              <img class="promo-poster" src="./assets/promo-cubeview3d.jpg" alt="國一三視圖 — 立體 3D 積木一眼看懂" loading="lazy" />
-            </a>
-            <div class="promo-meta">
-              <div class="promo-titles">
-                <h3 class="promo-name">國一三視圖</h3>
-                <span class="caps-label caps-label--sm" style="text-transform:none;">已上架 &middot; 支援 iPhone 與 iPad</span>
-                <a class="promo-short-url" href="https://apps.apple.com/tw/app/id6844067696" target="_blank" rel="noopener noreferrer">apps.apple.com/tw/app/id6844067696</a>
-              </div>
-              <a class="promo-store-btn" href="https://apps.apple.com/tw/app/id6844067696" target="_blank" rel="noopener noreferrer">
-                <span>前往下載</span>
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- 06 框拍 PoseFrame (App Store Live) -->
-          <article class="promo-card" data-app="poseframe">
-            <a class="promo-poster-link" href="https://apps.apple.com/app/id6844441095" target="_blank" rel="noopener noreferrer">
-              <img class="promo-poster" src="./assets/promo-poseframe.jpg" alt="框拍 PoseFrame — 對準線框，變綠就按快門" loading="lazy" />
-            </a>
-            <div class="promo-meta">
-              <div class="promo-titles">
-                <h3 class="promo-name">框拍 PoseFrame</h3>
-                <span class="caps-label caps-label--sm" style="text-transform:none;">已上架 &middot; 支援 iPhone</span>
-                <a class="promo-short-url" href="https://apps.apple.com/app/id6844441095" target="_blank" rel="noopener noreferrer">apps.apple.com/app/id6844441095</a>
-              </div>
-              <a class="promo-store-btn" href="https://apps.apple.com/app/id6844441095" target="_blank" rel="noopener noreferrer">
-                <span>前往下載</span>
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
-              </a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 7. Tilted Hand-Kept Note Sticker + Bottle-Green Verified Badge Pill -->
+      <!-- 7. Tilted Hand-Kept Note Sticker -->
       <section class="sticker-cluster" aria-label="工作室備忘錄">
         <div class="note-card">
           <!-- Drawn pencil rotated 36deg with off-register butter spot -->
@@ -1813,7 +1930,7 @@
           </svg>
 
           <span class="caps-label">工作室手記</span>
-          <p class="note-hand"> 只寫自己都會打開的 App iPhone 與 Apple Watch 小工具——提供官方支援說明、隱私權政策，以及授權認證的 app-ads.txt。</p>
+          <p class="note-hand">只寫自己每天都會打開的 iPhone 與 Apple Watch 小工具——如果有任何功能許願或使用建議，歡迎直接來信聊聊。</p>
 
           <div class="note-footer">
             <svg class="note-squiggle" viewBox="0 0 76 8" fill="none" aria-hidden="true">
@@ -1827,29 +1944,25 @@
             </a>
           </div>
         </div>
-
-        <a class="badge-pill" href="https://chingjen-taipei.github.io/app-ads.txt">
-          <span class="badge-green-disc" aria-hidden="true">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.8 10.4 8.4 14l6.8-7.4"/>
-            </svg>
-          </span>
-          <span class="badge-pill-text">
-            <span class="badge-pill-title">app-ads.txt</span>
-            <span class="badge-pill-sub cjk-aside">已授權 &middot; 生效中</span>
-          </span>
-        </a>
       </section>
 
-      <!-- Studio Footer -->
-      <footer class="studio-footer">
+      <!-- Studio Footer (with app-ads.txt verification moved cleanly to footer) -->
+      <footer class="studio-footer" id="footer">
         <div style="font-weight:700;color:var(--bh-ink);margin-bottom:2px;">一人工作室｜只做自己愛用的日常工具</div>
         <div style="font-size:12px;color:var(--bh-warm-ink);margin-bottom:8px;">Crafting apps I genuinely use every day.</div>
         <div>&copy; 2026 MeWeAl Studio</div>
+
+        <a class="footer-ads-bar" href="https://chingjen-taipei.github.io/app-ads.txt">
+          <span class="footer-ads-left">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>app-ads.txt</span>
+          </span>
+          <span class="footer-ads-status">已認證 100% &middot; 生效中 &rsaquo;</span>
+        </a>
       </footer>
     </main>
 
-    <!-- 8. Bottom Wavy-Edge Tab Bar -->
+    <!-- 8. Bottom Wavy-Edge Tab Bar (User-Focused Navigation) -->
     <nav class="tab-bar" aria-label="快速導覽">
       <svg class="tab-bar-wave" viewBox="0 0 440 7" preserveAspectRatio="none" fill="none" aria-hidden="true">
         <path d="M0 3.5 Q 55 1 110 3.5 T 220 3.5 T 330 3.5 T 440 3.5" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
@@ -1860,7 +1973,19 @@
             <rect x="4" y="3.5" width="14" height="15" rx="2.2"/>
             <path d="M8 3.5v15M11.5 8.5h3.5M11.5 12h2.5"/>
           </svg>
-          <span>作品</span>
+          <span>下載 App</span>
+          <svg class="nav-squiggle" viewBox="0 0 22 5" fill="none" aria-hidden="true">
+            <path d="M1 2.5c2-1.8 4 1.8 6 0s4 1.8 6 0 4 1.8 8 0" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <a class="tab-bar-link" href="#promos" data-nav="promos">
+          <svg class="nav-glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="4.5" width="15" height="13" rx="2.2"/>
+            <path d="M3.5 14l4-4 3.5 3.5 2.5-2.5 5 5"/>
+            <circle cx="8.2" cy="8.5" r="1.2"/>
+          </svg>
+          <span>特色圖</span>
           <svg class="nav-squiggle" viewBox="0 0 22 5" fill="none" aria-hidden="true">
             <path d="M1 2.5c2-1.8 4 1.8 6 0s4 1.8 6 0 4 1.8 8 0" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
@@ -1870,18 +1995,7 @@
           <svg class="nav-glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 6.5h12M5 11h12M5 15.5h8.5"/>
           </svg>
-          <span>文件</span>
-          <svg class="nav-squiggle" viewBox="0 0 22 5" fill="none" aria-hidden="true">
-            <path d="M1 2.5c2-1.8 4 1.8 6 0s4 1.8 6 0 4 1.8 8 0" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </a>
-
-        <a class="tab-bar-link" href="https://chingjen-taipei.github.io/app-ads.txt" data-nav="ads">
-          <svg class="nav-glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 3.2 5 5.8v5.1c0 4 2.5 6.9 6 8 3.5-1.1 6-4 6-8V5.8l-6-2.6Z"/>
-            <path d="M8.5 11.2 10.3 13l3.4-3.6"/>
-          </svg>
-          <span>app-ads.txt</span>
+          <span>支援隱私</span>
           <svg class="nav-squiggle" viewBox="0 0 22 5" fill="none" aria-hidden="true">
             <path d="M1 2.5c2-1.8 4 1.8 6 0s4 1.8 6 0 4 1.8 8 0" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
@@ -2486,50 +2600,71 @@
       const docSummary = document.getElementById('docSummary');
       const promoSummary = document.getElementById('promoSummary');
 
+      function applyFilter(filter) {
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-filter') === filter ? 'true' : 'false');
+        });
+
+        let visibleApps = 0;
+        shelfItems.forEach(function (item) {
+          const match = filter === 'all' || item.getAttribute('data-app') === filter;
+          item.hidden = !match;
+          if (match) visibleApps += 1;
+        });
+        if (shelfSummary) {
+          shelfSummary.textContent = '0' + visibleApps + ' 款已上架 \u00B7 App Store';
+        }
+
+        let visibleDocs = 0;
+        docItems.forEach(function (item) {
+          const match = filter === 'all' || item.getAttribute('data-app') === filter;
+          item.hidden = !match;
+          if (match) visibleDocs += 1;
+        });
+        if (docSummary) {
+          docSummary.textContent = (visibleDocs < 10 ? '0' : '') + visibleDocs + ' 個連結';
+        }
+
+        let visiblePromos = 0;
+        promoCards.forEach(function (card) {
+          const match = filter === 'all' || card.getAttribute('data-app') === filter;
+          card.hidden = !match;
+          if (match) visiblePromos += 1;
+        });
+        if (promoSummary) {
+          promoSummary.textContent = '0' + visiblePromos + ' 個文宣';
+        }
+      }
+
       buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          const filter = btn.getAttribute('data-filter');
-          buttons.forEach(function (b) {
-            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-          });
-
-          let visibleApps = 0;
-          shelfItems.forEach(function (item) {
-            const match = filter === 'all' || item.getAttribute('data-app') === filter;
-            item.hidden = !match;
-            if (match) visibleApps += 1;
-          });
-          shelfGrid.classList.toggle('is-single', visibleApps === 1);
-          if (shelfSummary) {
-            shelfSummary.textContent = '0' + visibleApps + ' 個作品 \u00B7 支援 iPhone、iPad 與 Watch';
-          }
-
-          let visibleDocs = 0;
-          docItems.forEach(function (item) {
-            const match = filter === 'all' || item.getAttribute('data-app') === filter;
-            item.hidden = !match;
-            if (match) visibleDocs += 1;
-          });
-          if (docSummary) {
-            docSummary.textContent = (visibleDocs < 10 ? '0' : '') + visibleDocs + ' 個連結';
-          }
-
-          let visiblePromos = 0;
-          promoCards.forEach(function (card) {
-            const match = filter === 'all' || card.getAttribute('data-app') === filter;
-            card.hidden = !match;
-            if (match) visiblePromos += 1;
-          });
-          if (promoSummary) {
-            promoSummary.textContent = '0' + visiblePromos + ' 個文宣';
-          }
+          applyFilter(btn.getAttribute('data-filter'));
         });
       });
+
+      /* Support deep-linking from Threads/social posts e.g. ?app=wakemotto */
+      const appAliasMap = {
+        wakemotto: 'onethought',
+        onethought: 'onethought',
+        sleepproof: 'lightsout',
+        lightsout: 'lightsout',
+        threadsbar: 'threadsbar',
+        fiftyfifty: 'fiftyfifty',
+        cubeview3d: 'cubeview3d',
+        poseframe: 'poseframe',
+      };
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const requested = (params.get('app') || '').toLowerCase();
+        if (requested && appAliasMap[requested]) {
+          applyFilter(appAliasMap[requested]);
+        }
+      } catch (_) {}
 
       const navLinks = Array.from(document.querySelectorAll('.tab-bar-link[data-nav]'));
       navLinks.forEach(function (link) {
         const nav = link.getAttribute('data-nav');
-        if (nav === 'shelf' || nav === 'directory') {
+        if (nav === 'shelf' || nav === 'promos' || nav === 'directory') {
           link.addEventListener('click', function () {
             navLinks.forEach(function (l) { l.classList.remove('is-active'); });
             link.classList.add('is-active');
