@@ -473,6 +473,324 @@
       background: var(--bh-ink);
     }
 
+    /* 2.5 Featured Promo Video Hero Sticker (Option A: Left 9:16 Video + Right Copy & CTAs) */
+    .hero-video-card {
+      position: relative;
+      margin: 4px 0 12px;
+      background: var(--bh-sticker);
+      border: 0.7px solid var(--bh-sticker-border);
+      border-radius: var(--bh-radius-hero);
+      box-shadow: var(--bh-shadow-sticker);
+      padding: 12px;
+      display: flex;
+      align-items: stretch;
+      gap: 13px;
+    }
+
+    .hero-video-ribbon {
+      position: absolute;
+      top: -6px;
+      right: 18px;
+      width: 20px;
+      height: 34px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-video-frame {
+      position: relative;
+      width: 108px;
+      height: 192px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--bh-ink);
+      box-shadow: 0 5px 10px rgba(56, 51, 44, 0.22);
+      background: #1E1C19 url('./assets/wakemotto-promo-poster.jpg') center / cover no-repeat;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .hero-video-el {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-video-pill {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 6px;
+      border-radius: var(--bh-radius-pill);
+      background: rgba(34, 35, 34, 0.76);
+      color: #FDFCF7;
+      font-family: var(--bh-font-caps);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .hero-video-rec-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: var(--bh-radius-pill);
+      background: var(--bh-butter);
+    }
+
+    .hero-video-mute {
+      position: absolute;
+      right: 6px;
+      bottom: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--bh-radius-pill);
+      background: rgba(34, 35, 34, 0.78);
+      border: 1px solid rgba(253, 252, 247, 0.52);
+      color: #FDFCF7;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      transition: transform var(--bh-press-duration) ease, background-color var(--bh-press-duration) ease;
+    }
+
+    .hero-video-mute:active {
+      transform: scale(0.92);
+    }
+
+    .hero-video-mute svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+    }
+
+    .hero-video-mute svg[hidden] {
+      display: none;
+    }
+
+    .hero-video-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.24);
+      pointer-events: none;
+    }
+
+    .hero-video-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: var(--bh-butter);
+      transition: width 120ms linear;
+    }
+
+    .hero-video-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2px 14px 2px 0;
+    }
+
+    .hero-video-title {
+      margin: 4px 0 5px;
+      font-family: var(--bh-font-cjk-title);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.25px;
+      color: var(--bh-ink);
+    }
+
+    .hero-video-desc {
+      margin: 0;
+      font-family: var(--bh-font-cjk-body);
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--bh-secondary);
+    }
+
+    .hero-video-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .hero-video-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 12px;
+      border-radius: var(--bh-radius-pill);
+      background: var(--bh-butter);
+      border: 1.5px solid var(--bh-ink);
+      color: #222322;
+      font-family: var(--bh-font-cjk-body);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform var(--bh-press-duration) ease;
+    }
+
+    .hero-video-cta:active {
+      transform: scale(var(--bh-press-scale));
+    }
+
+    .hero-video-cta svg {
+      width: 11px;
+      height: 11px;
+      display: block;
+    }
+
+    .hero-video-expand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: var(--bh-radius-pill);
+      background: var(--bh-sheet);
+      border: 1px solid var(--bh-hairline);
+      color: var(--bh-warm-ink);
+      font-family: var(--bh-font-cjk-body);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform var(--bh-press-duration) ease, border-color var(--bh-press-duration) ease;
+    }
+
+    .hero-video-expand:hover {
+      border-color: var(--bh-ink);
+    }
+
+    .hero-video-expand:active {
+      transform: scale(var(--bh-press-scale));
+    }
+
+    .hero-video-expand svg {
+      width: 11px;
+      height: 11px;
+      display: block;
+    }
+
+    /* Fullscreen Lightbox for 9:16 Promo Video */
+    .video-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(24, 22, 19, 0.86);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(18px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .video-lightbox[hidden] {
+      display: none;
+    }
+
+    .video-lightbox-sheet {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bh-sticker);
+      border: 1px solid var(--bh-sticker-border);
+      border-radius: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    .video-lightbox-close {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--bh-radius-pill);
+      background: var(--bh-sheet);
+      border: 1.5px solid var(--bh-ink);
+      color: var(--bh-ink);
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .video-lightbox-close svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .video-lightbox-stage {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: min(68dvh, 560px);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--bh-ink);
+      background: #141311;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-lightbox-player {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .video-lightbox-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 2px 0;
+    }
+
+    .video-lightbox-meta {
+      min-width: 0;
+    }
+
+    .video-lightbox-name {
+      margin: 0;
+      font-family: var(--bh-font-cjk-title);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--bh-ink);
+    }
+
+    .video-lightbox-sub {
+      margin: 1px 0 0;
+      font-size: 11px;
+      color: var(--bh-secondary);
+    }
+
     /* 3. Text Tabs — Plain words 18px apart, active = bold ink + sine squiggle */
     .text-tabs {
       margin-top: 6px;
@@ -1011,6 +1329,23 @@
     }
 
     @media (max-width: 390px) {
+      .hero-video-card {
+        padding: 10px;
+        gap: 11px;
+      }
+      .hero-video-frame {
+        width: 100px;
+        height: 178px;
+      }
+      .hero-video-info {
+        padding-right: 8px;
+      }
+      .hero-video-title {
+        font-size: 16.5px;
+      }
+      .hero-video-desc {
+        font-size: 11.5px;
+      }
       .hoops-canvas {
         height: 92px;
       }
@@ -1081,6 +1416,75 @@
           </button>
         </div>
       </header>
+
+      <!-- 1.5 Featured Promo Video Hero Sticker (WakeMotto 9:16 Autoplay + Lightbox) -->
+      <section class="hero-video-card" aria-label="敲醒 WakeMotto 主打文宣影片">
+        <svg class="hero-video-ribbon" viewBox="0 0 24 42" fill="none" aria-hidden="true">
+          <path d="M2 0h20v38l-10-8-10 8V0Z" fill="#B4533C" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="hero-video-frame" id="heroVideoTrigger" role="button" tabindex="0" aria-label="點擊放大觀看敲醒 WakeMotto 完整影片">
+          <video
+            class="hero-video-el"
+            id="heroPromoVideo"
+            src="./assets/wakemotto-promo.mp4"
+            poster="./assets/wakemotto-promo-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          ></video>
+          <span class="hero-video-pill" aria-hidden="true">
+            <span class="hero-video-rec-dot"></span>
+            <span>0:08</span>
+          </span>
+          <button
+            class="hero-video-mute"
+            id="heroMuteToggle"
+            type="button"
+            aria-label="開啟影片聲音"
+            aria-pressed="false"
+            title="切換影片聲音"
+          >
+            <svg id="heroMuteIconOff" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.5 4.8 6.5 8H3.8v4h2.7l4 3.2V4.8Z"/>
+              <path d="m14 8 3.2 4M17.2 8 14 12"/>
+            </svg>
+            <svg id="heroMuteIconOn" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <path d="M10.5 4.8 6.5 8H3.8v4h2.7l4 3.2V4.8Z"/>
+              <path d="M13.8 7.5a3.5 3.5 0 0 1 0 5M16 5.5a6.3 6.3 0 0 1 0 9"/>
+            </svg>
+          </button>
+          <div class="hero-video-progress" aria-hidden="true">
+            <div class="hero-video-progress-bar" id="heroVideoProgress"></div>
+          </div>
+        </div>
+
+        <div class="hero-video-info">
+          <div>
+            <div class="live-signal">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="caps-label caps-label--green">主打文宣 &middot; 自動播放</span>
+            </div>
+            <h2 class="hero-video-title">敲醒 WakeMotto</h2>
+            <p class="hero-video-desc">下午四點半電力只剩 1%？鎖屏與動態島一句敲醒，佛系防內耗。</p>
+          </div>
+
+          <div class="hero-video-actions">
+            <a class="hero-video-cta" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">
+              <span>App Store 下載</span>
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+            </a>
+            <button class="hero-video-expand" id="heroVideoExpandBtn" type="button">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8.5 2.5h3v3M5.5 11.5h-3v-3M11.5 2.5 7.8 6.2M2.5 11.5l3.7-3.7"/>
+              </svg>
+              <span>放大看完整影片</span>
+            </button>
+          </div>
+        </div>
+      </section>
 
       <!-- 2. Text Tabs (Squiggle Selection, Right Above the First-Screen App List) -->
       <nav class="text-tabs" aria-label="應用程式分類篩選">
@@ -1433,6 +1837,45 @@
     </nav>
   </div>
 
+  <!-- Fullscreen Video Lightbox -->
+  <div class="video-lightbox" id="videoLightbox" role="dialog" aria-modal="true" aria-label="敲醒 WakeMotto 完整文宣影片" hidden>
+    <div class="video-lightbox-sheet">
+      <div class="video-lightbox-bar">
+        <div class="live-signal">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="caps-label caps-label--green">敲醒 WAKEMOTTO &middot; 0:08</span>
+        </div>
+        <button class="video-lightbox-close" id="videoLightboxClose" type="button" aria-label="關閉影片視窗">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="m4 4 8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+      <div class="video-lightbox-stage">
+        <video
+          class="video-lightbox-player"
+          id="lightboxPromoVideo"
+          src="./assets/wakemotto-promo.mp4"
+          poster="./assets/wakemotto-promo-poster.jpg"
+          controls
+          loop
+          playsinline
+          preload="none"
+        ></video>
+      </div>
+      <div class="video-lightbox-foot">
+        <div class="video-lightbox-meta">
+          <p class="video-lightbox-name">敲醒 WakeMotto</p>
+          <p class="video-lightbox-sub">鎖屏與動態島座右銘・佛系防內耗</p>
+        </div>
+        <a class="hero-video-cta" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">
+          <span>App Store</span>
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const root = document.documentElement;
@@ -1461,6 +1904,119 @@
         applyTheme(next);
         localStorage.setItem('meweal-theme', next);
       });
+
+      /* Featured Promo Video (Autoplay Muted Loop + Progress + Sound Toggle + Lightbox) */
+      (function initHeroPromoVideo() {
+        const heroVideo = document.getElementById('heroPromoVideo');
+        const heroTrigger = document.getElementById('heroVideoTrigger');
+        const muteBtn = document.getElementById('heroMuteToggle');
+        const muteIconOff = document.getElementById('heroMuteIconOff');
+        const muteIconOn = document.getElementById('heroMuteIconOn');
+        const progressBar = document.getElementById('heroVideoProgress');
+        const expandBtn = document.getElementById('heroVideoExpandBtn');
+        const lightbox = document.getElementById('videoLightbox');
+        const lightboxVideo = document.getElementById('lightboxPromoVideo');
+        const lightboxClose = document.getElementById('videoLightboxClose');
+        if (!heroVideo) return;
+
+        function syncMuteUI() {
+          if (!muteBtn) return;
+          const isMuted = heroVideo.muted;
+          muteBtn.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
+          muteBtn.setAttribute('aria-label', isMuted ? '開啟影片聲音' : '關閉影片聲音');
+          if (muteIconOff) muteIconOff.hidden = !isMuted;
+          if (muteIconOn) muteIconOn.hidden = isMuted;
+        }
+        syncMuteUI();
+
+        const tryPlay = function (videoEl) {
+          if (!videoEl) return;
+          const p = videoEl.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {});
+          }
+        };
+        tryPlay(heroVideo);
+
+        heroVideo.addEventListener('timeupdate', function () {
+          if (!progressBar || !heroVideo.duration || !Number.isFinite(heroVideo.duration)) return;
+          const pct = Math.max(0, Math.min(100, (heroVideo.currentTime / heroVideo.duration) * 100));
+          progressBar.style.width = pct.toFixed(1) + '%';
+        });
+
+        if (muteBtn) {
+          muteBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            heroVideo.muted = !heroVideo.muted;
+            syncMuteUI();
+            if (heroVideo.paused) tryPlay(heroVideo);
+          });
+        }
+
+        function openLightbox() {
+          if (!lightbox || !lightboxVideo) return;
+          const t = heroVideo.currentTime || 0;
+          heroVideo.pause();
+          lightbox.hidden = false;
+          document.body.style.overflow = 'hidden';
+          try {
+            lightboxVideo.currentTime = t;
+          } catch (_) {}
+          lightboxVideo.muted = false;
+          tryPlay(lightboxVideo);
+        }
+
+        function closeLightbox() {
+          if (!lightbox || lightbox.hidden) return;
+          const t = lightboxVideo ? (lightboxVideo.currentTime || 0) : 0;
+          if (lightboxVideo) lightboxVideo.pause();
+          lightbox.hidden = true;
+          document.body.style.overflow = '';
+          try {
+            heroVideo.currentTime = t;
+          } catch (_) {}
+          tryPlay(heroVideo);
+        }
+
+        if (heroTrigger) {
+          heroTrigger.addEventListener('click', openLightbox);
+          heroTrigger.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox();
+            }
+          });
+        }
+
+        if (expandBtn) {
+          expandBtn.addEventListener('click', openLightbox);
+        }
+
+        if (lightboxClose) {
+          lightboxClose.addEventListener('click', closeLightbox);
+        }
+
+        if (lightbox) {
+          lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) closeLightbox();
+          });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && lightbox && !lightbox.hidden) {
+            closeLightbox();
+          }
+        });
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            heroVideo.pause();
+            if (lightboxVideo) lightboxVideo.pause();
+          } else if (!lightbox || lightbox.hidden) {
+            tryPlay(heroVideo);
+          }
+        });
+      })();
 
       /* Paper Hoops Mini-Game Engine (Butter Hatch Option A) */
       (function initPaperHoops() {
