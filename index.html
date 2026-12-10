@@ -801,116 +801,6 @@
       color: var(--bh-secondary);
     }
 
-    /* 6. Plain List Rows on Bare Paper (No white card container per Butter Hatch Do's & Don'ts) */
-    .doc-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .doc-item {
-      position: relative;
-    }
-
-    .doc-item[hidden] {
-      display: none;
-    }
-
-    .doc-item:not([hidden]) ~ .doc-item:not([hidden])::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 54px;
-      right: 0;
-      height: 1px;
-      background: var(--bh-hairline);
-    }
-
-    .doc-link {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-height: 64px;
-      padding: 8px 0;
-      text-decoration: none;
-      color: var(--bh-ink);
-      transition: opacity var(--bh-press-duration) ease;
-    }
-
-    .doc-link:active {
-      opacity: 0.72;
-    }
-
-    .row-plate {
-      width: 40px;
-      height: 52px;
-      border-radius: var(--bh-radius-plate-sm);
-      box-shadow: var(--bh-shadow-plate-sm);
-      padding: 6px;
-      justify-content: center;
-    }
-
-    .row-plate svg {
-      width: 24px;
-      height: 24px;
-      display: block;
-    }
-
-    .doc-body {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .doc-title {
-      font-family: var(--bh-font-cjk-title);
-      font-size: 15.5px;
-      font-weight: 700;
-      line-height: 1.28;
-      color: var(--bh-ink);
-    }
-
-    .doc-aside {
-      font-family: var(--bh-font-cjk-body);
-      font-style: normal;
-      font-size: 12.5px;
-      line-height: 1.3;
-      color: var(--bh-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Step / Action Marker Circle (22px, 1.5px ink outline, paper fill -> butter fill on hover) */
-    .row-marker {
-      width: 24px;
-      height: 24px;
-      border-radius: var(--bh-radius-pill);
-      border: 1.5px solid var(--bh-ink);
-      background: var(--bh-paper);
-      color: var(--bh-ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: background-color 140ms ease, transform 140ms ease;
-    }
-
-    .doc-link:hover .row-marker {
-      background: var(--bh-butter);
-      transform: translateX(2px);
-    }
-
-    .row-marker svg {
-      width: 11px;
-      height: 11px;
-      display: block;
-    }
-
     /* 7. Hand-Kept Note Sticker (-1.4deg tilt, hanging pencil with off-register butter spot) + Small Badge Pill */
     .sticker-cluster {
       margin-top: 30px;
@@ -1076,7 +966,7 @@
 
     .tab-bar-items {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       height: var(--bh-tabbar-height);
       align-items: center;
       padding: 2px 6px 6px;
@@ -1460,234 +1350,7 @@
         </div>
       </section>
 
-      <!-- 6. Directory Plain List Rows on Bare Paper (All 12 Support & Privacy Links Preserved) -->
-      <section id="directory" aria-label="支援與隱私權政策目錄">
-        <div class="section-head">
-          <h2 class="section-title">支援與隱私權</h2>
-          <span class="caps-label" id="docSummary">12 個連結</span>
-        </div>
-
-        <ul class="doc-list">
-          <li class="doc-item" data-app="onethought">
-            <a class="doc-link" href="https://chingjen-taipei.github.io/OneThought-iOS/">
-              <span class="plate plate--straw row-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 4.5c-3.8 0-6 2.8-6 6.8v3.2l-1.8 2h15.6l-1.8-2v-3.2c0-4-2.2-6.8-6-6.8Z" fill="#F7F5EC"/>
-                  <path d="M9.8 16.5a2.2 2.2 0 0 0 4.4 0"/>
-                </svg>
-              </span>
-              <span class="doc-body">
-                <span class="doc-title">敲醒 WakeMotto 產品頁與支援</span>
-                <span class="doc-aside">官方產品介紹與使用支援</span>
-              </span>
-              <span class="row-marker" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="doc-item" data-app="onethought">
-            <a class="doc-link" href="https://chingjen-taipei.github.io/OneThought-iOS/privacy.html">
-              <span class="plate plate--olive row-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3.8 5.5 6.5v5.3c0 4.3 2.8 7.5 6.5 8.7 3.7-1.2 6.5-4.4 6.5-8.7V6.5L12 3.8Z" fill="#F7F5EC"/>
-                  <path d="M9.4 12.1 11.2 13.9 14.8 10.2"/>
-                </svg>
-              </span>
-              <span class="doc-body">
-                <span class="doc-title">敲醒 WakeMotto 隱私權政策</span>
-                <span class="doc-aside">官方隱私權保護聲明</span>
-              </span>
-              <span class="row-marker" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="doc-item" data-app="lightsout">
-            <a class="doc-link" href="https://chingjen-taipei.github.io/lightsout-docs/">
-              <span class="plate plate--dark row-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#F8E098" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M15.4 5.2a6.8 6.8 0 1 0 3.4 11.8 5.4 5.4 0 1 1-3.4-11.8Z" fill="#554E43"/>
-                </svg>
-              </span>
-              <span class="doc-body">
-                <span class="doc-title">SleepProof 守護睡眠 產品頁與支援</span>
-                <span class="doc-aside">官方產品介紹與使用支援</span>
-              </span>
-              <span class="row-marker" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="doc-item" data-app="lightsout">
-            <a class="doc-link" href="https://chingjen-taipei.github.io/lightsout-docs/privacy.html">
-              <span class="plate plate--dusk row-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3.8 5.5 6.5v5.3c0 4.3 2.8 7.5 6.5 8.7 3.7-1.2 6.5-4.4 6.5-8.7V6.5L12 3.8Z" fill="#F7F5EC"/>
-                  <path d="M9.4 12.1 11.2 13.9 14.8 10.2"/>
-                </svg>
-              </span>
-              <span class="doc-body">
-                <span class="doc-title">SleepProof 守護睡眠 隱私權政策</span>
-                <span class="doc-aside">官方隱私權保護聲明</span>
-              </span>
-              <span class="row-marker" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="doc-item" data-app="threadsbar">
-            <a class="doc-link" href="https://chingjen-taipei.github.io/threadsbar-docs/">
-              <span class="plate plate--clay row-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4.5" y="5.5" width="15" height="4.5" rx="1.5" fill="#222322"/>
-                  <rect x="4.5" y="12.5" width="15" height="6" rx="1.5" fill="#F7F5EC"/>
-                </svg>
-              </span>
-              <span class="doc-body">
-                <span class="doc-title">脆爆 ThreadsBar 產品頁與支援</span>
-                <span class="doc-aside">官方產品介紹與使用支援</span>
-              </span>
-              <span class="row-marker" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="doc-item" data-app="threadsbar">
-            <a class="doc-link" href="https://chingjen-taipei.github.io/threadsbar-docs/privacy.html">
-              <span class="plate plate--plum row-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3.8 5.5 6.5v5.3c0 4.3 2.8 7.5 6.5 8.7 3.7-1.2 6.5-4.4 6.5-8.7V6.5L12 3.8Z" fill="#F7F5EC"/>
-                  <path d="M9.4 12.1 11.2 13.9 14.8 10.2"/>
-                </svg>
-              </span>
-              <span class="doc-body">
-                <span class="doc-title">脆爆 ThreadsBar 隱私權政策</span>
-                <span class="doc-aside">官方隱私權保護聲明</span>
-              </span>
-              <span class="row-marker" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="doc-item" data-app="fiftyfifty">
-            <a class="doc-link" href="https://chingjen-taipei.github.io/fiftyfifty-docs/">
-              <span class="plate plate--olive row-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 8V4.5M12 4.5c-2.5-1.5-4.5-.5-5 1 1.5 1.2 3.5 1 5-1ZM12 4.5c2.5-1.5 4.5-.5 5 1-1.5 1.2-3.5 1-5-1Z" fill="#A9C29A"/>
-                  <rect x="5.5" y="8.5" width="13" height="10.5" rx="5.2" fill="#F7F5EC"/>
-                </svg>
-              </span>
-              <span class="doc-body">
-                <span class="doc-title">五十分五十步 產品頁與支援</span>
-                <span class="doc-aside">官方產品介紹與使用支援</span>
-              </span>
-              <span class="row-marker" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="doc-item" data-app="fiftyfifty">
-            <a class="doc-link" href="https://chingjen-taipei.github.io/fiftyfifty-docs/privacy.html">
-              <span class="plate plate--straw row-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3.8 5.5 6.5v5.3c0 4.3 2.8 7.5 6.5 8.7 3.7-1.2 6.5-4.4 6.5-8.7V6.5L12 3.8Z" fill="#F7F5EC"/>
-                  <path d="M9.4 12.1 11.2 13.9 14.8 10.2"/>
-                </svg>
-              </span>
-              <span class="doc-body">
-                <span class="doc-title">五十分五十步 隱私權政策</span>
-                <span class="doc-aside">官方隱私權保護聲明</span>
-              </span>
-              <span class="row-marker" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="doc-item" data-app="cubeview3d">
-            <a class="doc-link" href="https://chingjen-taipei.github.io/cubeview3d-docs/">
-              <span class="plate plate--straw row-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12,4 19,8 12,12 5,8" fill="#F4AE3D"/>
-                  <polygon points="5,8 12,12 12,20 5,16" fill="#F7F5EC"/>
-                  <polygon points="19,8 12,12 12,20 19,16" fill="#E7DCC3"/>
-                </svg>
-              </span>
-              <span class="doc-body">
-                <span class="doc-title">國一三視圖 產品頁與支援</span>
-                <span class="doc-aside">官方產品介紹與使用支援</span>
-              </span>
-              <span class="row-marker" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="doc-item" data-app="cubeview3d">
-            <a class="doc-link" href="https://chingjen-taipei.github.io/cubeview3d-docs/privacy.html">
-              <span class="plate plate--clay row-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3.8 5.5 6.5v5.3c0 4.3 2.8 7.5 6.5 8.7 3.7-1.2 6.5-4.4 6.5-8.7V6.5L12 3.8Z" fill="#F7F5EC"/>
-                  <path d="M9.4 12.1 11.2 13.9 14.8 10.2"/>
-                </svg>
-              </span>
-              <span class="doc-body">
-                <span class="doc-title">國一三視圖 隱私權政策</span>
-                <span class="doc-aside">官方隱私權保護聲明</span>
-              </span>
-              <span class="row-marker" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="doc-item" data-app="poseframe">
-            <a class="doc-link" href="https://chingjen-taipei.github.io/poseframe-docs/">
-              <span class="plate plate--dark row-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#F8E098" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 9V5h4M19 9V5h-4M5 15v4h4M19 15v4h-4"/>
-                  <circle cx="12" cy="9.2" r="2.1" fill="#554E43"/>
-                  <path d="M8.8 16.5c.6-2.2 1.8-3.2 3.2-3.2s2.6 1 3.2 3.2"/>
-                </svg>
-              </span>
-              <span class="doc-body">
-                <span class="doc-title">框拍 PoseFrame 產品頁與支援</span>
-                <span class="doc-aside">官方產品介紹與使用支援</span>
-              </span>
-              <span class="row-marker" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
-              </span>
-            </a>
-          </li>
-
-          <li class="doc-item" data-app="poseframe">
-            <a class="doc-link" href="https://chingjen-taipei.github.io/poseframe-docs/privacy.html">
-              <span class="plate plate--dusk row-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#222322" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3.8 5.5 6.5v5.3c0 4.3 2.8 7.5 6.5 8.7 3.7-1.2 6.5-4.4 6.5-8.7V6.5L12 3.8Z" fill="#F7F5EC"/>
-                  <path d="M9.4 12.1 11.2 13.9 14.8 10.2"/>
-                </svg>
-              </span>
-              <span class="doc-body">
-                <span class="doc-title">框拍 PoseFrame 隱私權政策</span>
-                <span class="doc-aside">官方隱私權保護聲明（零資料蒐集）</span>
-              </span>
-              <span class="row-marker" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 2.5 7.8 6 4.2 9.5"/></svg>
-              </span>
-            </a>
-          </li>
-        </ul>
-      </section>
-
-      <!-- 7. Tilted Hand-Kept Note Sticker -->
+      <!-- 5. Tilted Hand-Kept Note Sticker -->
       <section class="sticker-cluster" aria-label="工作室備忘錄">
         <div class="note-card">
           <!-- Drawn pencil rotated 36deg with off-register butter spot -->
@@ -1751,16 +1414,6 @@
             <path d="M8 3.5v15M11.5 8.5h3.5M11.5 12h2.5"/>
           </svg>
           <span>下載 App</span>
-          <svg class="nav-squiggle" viewBox="0 0 22 5" fill="none" aria-hidden="true">
-            <path d="M1 2.5c2-1.8 4 1.8 6 0s4 1.8 6 0 4 1.8 8 0" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </a>
-
-        <a class="tab-bar-link" href="#directory" data-nav="directory">
-          <svg class="nav-glyph" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 6.5h12M5 11h12M5 15.5h8.5"/>
-          </svg>
-          <span>支援隱私</span>
           <svg class="nav-squiggle" viewBox="0 0 22 5" fill="none" aria-hidden="true">
             <path d="M1 2.5c2-1.8 4 1.8 6 0s4 1.8 6 0 4 1.8 8 0" stroke="var(--bh-ink)" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
@@ -2358,10 +2011,8 @@
 
       const buttons = Array.from(document.querySelectorAll('.tab-btn'));
       const shelfItems = Array.from(document.querySelectorAll('.shelf-item'));
-      const docItems = Array.from(document.querySelectorAll('.doc-item'));
       const shelfGrid = document.getElementById('shelfGrid');
       const shelfSummary = document.getElementById('shelfSummary');
-      const docSummary = document.getElementById('docSummary');
 
       function applyFilter(filter) {
         buttons.forEach(function (b) {
@@ -2376,16 +2027,6 @@
         });
         if (shelfSummary) {
           shelfSummary.textContent = '0' + visibleApps + ' 款已上架 \u00B7 App Store';
-        }
-
-        let visibleDocs = 0;
-        docItems.forEach(function (item) {
-          const match = filter === 'all' || item.getAttribute('data-app') === filter;
-          item.hidden = !match;
-          if (match) visibleDocs += 1;
-        });
-        if (docSummary) {
-          docSummary.textContent = (visibleDocs < 10 ? '0' : '') + visibleDocs + ' 個連結';
         }
       }
 
@@ -2417,7 +2058,7 @@
       const navLinks = Array.from(document.querySelectorAll('.tab-bar-link[data-nav]'));
       navLinks.forEach(function (link) {
         const nav = link.getAttribute('data-nav');
-        if (nav === 'shelf' || nav === 'directory') {
+        if (nav === 'shelf') {
           link.addEventListener('click', function () {
             navLinks.forEach(function (l) { l.classList.remove('is-active'); });
             link.classList.add('is-active');
