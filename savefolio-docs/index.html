@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>存股記帳 SaveFolio — 官方產品與支援頁｜MeWeAl Studio</title>
+  <meta name="description" content="存股記帳 SaveFolio — 100% 離線本機股票資產與每日報酬日曆 App。單屏一眼看完總淨值、持股配置、每日報酬日曆與年度 YTD 推移。" />
+  <meta name="theme-color" content="#F0BC22" />
+  <style>
+    :root {
+      --yellow: #F0BC22;
+      --lacquer: #16110A;
+      --ink: #1A1309;
+      --bronze: #6A4E14;
+      --gilt: #D4A647;
+      --gilt-light: #F3DC8F;
+      --ivory: #FBF2D5;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans TC", "Noto Sans TC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+    a { color: var(--ink); text-decoration: underline; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .topbar a { text-decoration: none; color: var(--bronze); }
+    .topbar a:hover { color: var(--ink); }
+    .plaque {
+      margin-top: 26px;
+      background: var(--lacquer);
+      color: var(--ivory);
+      padding: 28px 24px;
+      border: 1px solid var(--gilt);
+      outline: 4px solid var(--lacquer);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+    }
+    .icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      border: 1.5px solid var(--gilt);
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+    .hero-copy { flex: 1; min-width: 240px; }
+    .eyebrow {
+      font-family: Didot, Georgia, serif;
+      letter-spacing: 0.16em;
+      font-size: 12px;
+      color: var(--gilt);
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 6px 0;
+      font-size: 32px;
+      line-height: 1.2;
+      color: var(--gilt-light);
+    }
+    .lead { margin: 8px 0 0; font-size: 14.5px; color: var(--ivory); opacity: 0.92; }
+    .cta-row { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--gilt);
+      color: var(--ink);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--gilt-light);
+      border: 1px solid var(--gilt);
+    }
+    .frame {
+      margin-top: 22px;
+      padding: 22px;
+      border: 1.5px solid var(--ink);
+      box-shadow: inset 0 0 0 4px var(--yellow), inset 0 0 0 5px rgba(26,19,9,0.55);
+    }
+    h2 { margin: 0 0 10px; font-size: 19px; color: var(--ink); }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 6px; font-size: 15px; }
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(26,19,9,0.35);
+      text-align: center;
+      font-size: 13px;
+      color: var(--bronze);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="https://chingjen-taipei.github.io/">← 返回 MeWeAl Studio 官網</a>
+      <span>SAVEFOLIO · v1.0</span>
+    </nav>
+
+    <header class="plaque">
+      <img class="icon" src="./app-icon.png" alt="存股記帳 SaveFolio App Icon" />
+      <div class="hero-copy">
+        <div class="eyebrow">07 · MEWEAL STUDIO · IPHONE</div>
+        <h1>存股記帳 SaveFolio</h1>
+        <p class="lead">100% 離線本機股票資產與每日報酬日曆。免綁券商帳號、免註冊，單屏一眼檢視總淨值、成本價、每日損益與年度 YTD 曲線。</p>
+        <div class="cta-row">
+          <a class="btn" href="./privacy.html">隱私權政策</a>
+          <a class="btn btn-outline" href="mailto:meweal.studio@gmail.com">聯絡開發者</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="frame">
+      <h2>三大核心視圖</h2>
+      <ul>
+        <li><strong>淨值與持倉配置（Net Worth）</strong>：總淨值、今日損益、成本基數與 A6–A10 資產等級徽章一目了然；支援台股、美股與現金點線排版。</li>
+        <li><strong>每日報酬日曆（Calendar）</strong>：週一至週五交易日＋週損益單屏呈現，點擊任一日格 5 秒修改當日變動或收盤淨值。</li>
+        <li><strong>年度績效正牌（YTD）</strong>：年度報酬曲線、12 個月雕版豎針圖、總成本、最大回檔與股現比一次掌握。</li>
+      </ul>
+    </section>
+
+    <section class="frame">
+      <h2>設定與安全特色</h2>
+      <ul>
+        <li><strong>自由輸入成本價與每日變動價</strong>：點右上齒輪即可編輯每筆持股張數／股數、成本價、現價與每日損益。</li>
+        <li><strong>三段隱私顯示</strong>：一鍵切換「完整金額／精簡縮寫／僅比例」，社群截圖分享更安心。</li>
+        <li><strong>主畫面 Widget 小工具</strong>：透過本機 App Group 即時同步小／中尺寸桌面小工具。</li>
+        <li><strong>零後端純離線</strong>：所有投資數字僅存於您的 iPhone 本機，無帳號系統、絕不上傳任何持股明細。</li>
+      </ul>
+    </section>
+
+    <section class="frame">
+      <h2>支援與免責聲明</h2>
+      <p>本 App 為個人離線手動記帳與視覺化排版工具，不連接券商、不提供即時報價，亦不構成任何投資建議。</p>
+      <p>若有任何使用疑問或功能建議，請來信至：<a href="mailto:meweal.studio@gmail.com">meweal.studio@gmail.com</a></p>
+    </section>
+
+    <footer>
+      &copy; 2026 MeWeAl Studio（千本）· <a href="./privacy.html">隱私權政策</a> · <a href="https://chingjen-taipei.github.io/">工作室首頁</a>
+    </footer>
+  </div>
+</body>
+</html>
