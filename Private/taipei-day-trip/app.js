@@ -1,15 +1,18 @@
 /* ==========================================================================
-   Taipei Day Trip Picker — Interactive Selection, Filters, Presets & Reply Flow
+   Josh's Saturday Taipei Picker — Photo Cards, Wait Times, 12 Snacks & Reply
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const DATA = window.TAIPEI_DATA;
-  const STORAGE_KEY = "taipei_day_trip_picks_v1";
+  const FRIEND_NAME = DATA.friendName || "Josh";
+  const TOUR_DAY_EN = DATA.tourDayEn || "Saturday";
+  const TOUR_DAY_ZH = DATA.tourDayZh || "週六";
+  const STORAGE_KEY = "josh_taipei_saturday_picks_v2";
   const CANONICAL_BASE_URL = "https://chingjen-taipei.github.io/Private/taipei-day-trip/";
 
-  // Build flat lookup map of all candidate items
+  // Build flat lookup map of all 43 candidate items
   const ALL_ITEMS = [];
   const ITEM_MAP = new Map();
 
@@ -20,6 +23,11 @@
     });
   });
 
+  DATA.sections.snacks.forEach((item) => {
+    ALL_ITEMS.push(item);
+    ITEM_MAP.set(item.id, item);
+  });
+
   DATA.sections.guidedBlocks.forEach((block) => {
     block.items.forEach((item) => {
       ALL_ITEMS.push(item);
@@ -27,13 +35,11 @@
     });
   });
 
-  // Application State
+  // Application State (Personal to Josh + Saturday!)
   const state = {
     selected: new Set(["gd-npm"]), // Pre-check National Palace Museum anchor
     starred: new Set(["gd-npm"]),
     filter: "all",
-    name: "",
-    date: "",
     pace: "balanced",
     transport: "mix",
     rain: "indoor",
@@ -42,7 +48,6 @@
     isReplayMode: false
   };
 
-  // Safe HTML escaping
   function esc(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -55,8 +60,6 @@
   // UTF-8 safe Base64URL encode/decode for Replay Link
   function encodeStateToParam() {
     const payload = {
-      n: state.name.trim(),
-      d: state.date.trim(),
       p: state.pace,
       t: state.transport,
       r: state.rain,
@@ -87,13 +90,10 @@
       const obj = JSON.parse(json);
       if (!obj || typeof obj !== "object") return false;
 
-      state.name = typeof obj.n === "string" ? obj.n : "";
-      state.date = typeof obj.d === "string" ? obj.d : "";
       state.pace = typeof obj.p === "string" ? obj.p : "balanced";
       state.transport = typeof obj.t === "string" ? obj.t : "mix";
       state.rain = typeof obj.r === "string" ? obj.r : "indoor";
       state.notes = typeof obj.m === "string" ? obj.m : "";
-
       state.dietary = new Set(Array.isArray(obj.f) && obj.f.length ? obj.f : ["none"]);
       state.selected = new Set(
         (Array.isArray(obj.s) ? obj.s : []).filter((id) => ITEM_MAP.has(id))
@@ -115,13 +115,10 @@
     return `${base}?r=${encodeStateToParam()}`;
   }
 
-  // LocalStorage persistence
   function saveToLocalStorage() {
     if (state.isReplayMode) return;
     try {
       const payload = {
-        name: state.name,
-        date: state.date,
         pace: state.pace,
         transport: state.transport,
         rain: state.rain,
@@ -132,7 +129,7 @@
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch (e) {
-      // Ignore storage quota / private mode errors
+      // Ignore storage errors
     }
   }
 
@@ -149,8 +146,6 @@
       if (!raw) return;
       const saved = JSON.parse(raw);
       if (!saved || typeof saved !== "object") return;
-      if (typeof saved.name === "string") state.name = saved.name;
-      if (typeof saved.date === "string") state.date = saved.date;
       if (typeof saved.pace === "string") state.pace = saved.pace;
       if (typeof saved.transport === "string") state.transport = saved.transport;
       if (typeof saved.rain === "string") state.rain = saved.rain;
@@ -169,7 +164,6 @@
     }
   }
 
-  // Toast helper
   let toastTimer = null;
   function showToast(enText, zhText) {
     const el = document.getElementById("toast");
@@ -182,19 +176,18 @@
     }, 3200);
   }
 
-  // Render a single Candidate Card
+  // Render a single Photo Candidate Card
   function renderCardHTML(item) {
     const isSelected = state.selected.has(item.id);
     const isStarred = state.starred.has(item.id);
 
-    const weatherBadgeClass =
-      item.weather === "indoor"
-        ? "badge-rain"
-        : item.weather === "semi"
-        ? "badge-semi"
-        : "badge-sunny";
     const weatherIcon =
       item.weather === "indoor" ? "☔" : item.weather === "semi" ? "🌂" : "☀️";
+    const isNoWait = item.waitShort && item.waitShort.toLowerCase().includes("no wait");
+    const isFood =
+      item.category === "restaurant" ||
+      item.category === "snack" ||
+      item.category === "dessert";
 
     const sentencesHtml = item.sentences
       .map(
@@ -212,79 +205,105 @@
 
     return `
       <article class="card ${item.anchor ? "is-anchor" : ""} ${isSelected ? "is-selected" : ""}" data-id="${esc(item.id)}" data-weather="${esc(item.weather)}" data-category="${esc(item.category)}">
-        <div class="card-top">
-          <div class="badge-row">
+        <div class="card-media">
+          <img src="${esc(item.image)}" alt="${esc(item.name)} (${esc(item.nameZh)})" loading="lazy" decoding="async" />
+          <div class="media-badges">
+            <span class="media-pill">${weatherIcon} ${esc(item.weatherLabel)} · ${esc(item.weatherLabelZh)}</span>
             ${
               item.anchor
-                ? `<span class="badge badge-anchor">🏛️ Core Anchor · 核心必排</span>`
-                : ""
+                ? `<span class="media-pill pill-anchor">🏛️ Core Anchor · 核心必排</span>`
+                : `<span class="media-pill ${isNoWait ? "pill-nowait" : "pill-wait"}">⏳ ${esc(item.waitShort)} · ${esc(item.waitShortZh)}</span>`
             }
-            <span class="badge ${weatherBadgeClass}">${weatherIcon} ${esc(item.weatherLabel)} · ${esc(item.weatherLabelZh)}</span>
-            <span class="badge badge-cat">${esc(item.categoryLabel)} · ${esc(item.categoryLabelZh)}</span>
           </div>
         </div>
 
-        <div class="card-title-block">
-          <h3>
-            ${esc(item.name)}
-            <span class="zh">${esc(item.nameZh)}</span>
-          </h3>
-        </div>
-
-        <div class="card-desc">
-          ${sentencesHtml}
-        </div>
-
-        <div class="card-meta">
-          <div class="meta-item">
-            <span class="meta-icon" aria-hidden="true">📍</span>
-            <div class="meta-text">
-              <span class="en">${esc(item.transport.en)}</span>
-              <span class="zh">${esc(item.transport.zh)}</span>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="badge-row">
+              <span class="badge badge-cat">${esc(item.categoryLabel)} · ${esc(item.categoryLabelZh)}</span>
+              ${
+                item.anchor
+                  ? `<span class="badge badge-wait">⏳ ${esc(item.waitShort)} · ${esc(item.waitShortZh)}</span>`
+                  : ""
+              }
             </div>
           </div>
-          <div class="meta-item">
-            <span class="meta-icon" aria-hidden="true">💵</span>
-            <div class="meta-text">
-              <span class="en">${esc(item.budget.en)}</span>
-              <span class="zh">${esc(item.budget.zh)}</span>
+
+          <div class="card-title-block">
+            <h3>
+              ${esc(item.name)}
+              <span class="zh">${esc(item.nameZh)}</span>
+            </h3>
+          </div>
+
+          <div class="card-desc">
+            ${sentencesHtml}
+          </div>
+
+          <div class="card-meta">
+            <div class="meta-item">
+              <span class="meta-icon" aria-hidden="true">🕒</span>
+              <div class="meta-text">
+                <span class="en">${esc(item.hours.en)}</span>
+                <span class="zh">${esc(item.hours.zh)}</span>
+              </div>
+            </div>
+            <div class="meta-item ${isFood ? "meta-wait" : ""}">
+              <span class="meta-icon" aria-hidden="true">⏳</span>
+              <div class="meta-text">
+                <span class="en">${esc(item.wait.en)}</span>
+                <span class="zh">${esc(item.wait.zh)}</span>
+              </div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-icon" aria-hidden="true">📍</span>
+              <div class="meta-text">
+                <span class="en">${esc(item.transport.en)}</span>
+                <span class="zh">${esc(item.transport.zh)}</span>
+              </div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-icon" aria-hidden="true">💵</span>
+              <div class="meta-text">
+                <span class="en">${esc(item.budget.en)}</span>
+                <span class="zh">${esc(item.budget.zh)}</span>
+              </div>
+            </div>
+            <div class="meta-item meta-tip">
+              <span class="meta-icon" aria-hidden="true">💡</span>
+              <div class="meta-text">
+                <span class="en">${esc(item.tip.en)}</span>
+                <span class="zh">${esc(item.tip.zh)}</span>
+              </div>
             </div>
           </div>
-          <div class="meta-item meta-tip">
-            <span class="meta-icon" aria-hidden="true">💡</span>
-            <div class="meta-text">
-              <span class="en">${esc(item.tip.en)}</span>
-              <span class="zh">${esc(item.tip.zh)}</span>
-            </div>
+
+          <div class="card-actions">
+            <button type="button" class="pick-btn ${isSelected ? "selected" : ""}" data-action="toggle-pick" data-id="${esc(item.id)}" aria-pressed="${isSelected ? "true" : "false"}">
+              <span class="pick-check" aria-hidden="true">${isSelected ? "✓" : "+"}</span>
+              <span class="pick-btn-text">
+                <span class="en-label">${isSelected ? "Added to My Picks" : "Add to My Picks"}</span>
+                <span class="zh">${isSelected ? "已加入我的清單" : "勾選加入候選清單"}</span>
+              </span>
+            </button>
+
+            <button type="button" class="star-btn ${isStarred ? "starred" : ""}" data-action="toggle-star" data-id="${esc(item.id)}" aria-pressed="${isStarred ? "true" : "false"}" title="Mark as Top Must-Do">
+              <span>${isStarred ? "★" : "☆"}</span>
+              <span>
+                Must-Do
+                <span class="zh">${isStarred ? "必去首選" : "標記必去"}</span>
+              </span>
+            </button>
+
+            <a class="map-link" href="${mapsUrl}" target="_blank" rel="noopener noreferrer" title="View on Google Maps">
+              <span>🗺️ Map<span class="zh" style="font-size:9.5px;margin-top:0;">地圖</span></span>
+            </a>
           </div>
-        </div>
-
-        <div class="card-actions">
-          <button type="button" class="pick-btn ${isSelected ? "selected" : ""}" data-action="toggle-pick" data-id="${esc(item.id)}" aria-pressed="${isSelected ? "true" : "false"}">
-            <span class="pick-check" aria-hidden="true">${isSelected ? "✓" : "+"}</span>
-            <span class="pick-btn-text">
-              <span class="en-label">${isSelected ? "Added to My Picks" : "Add to My Picks"}</span>
-              <span class="zh">${isSelected ? "已加入我的清單" : "勾選加入候選清單"}</span>
-            </span>
-          </button>
-
-          <button type="button" class="star-btn ${isStarred ? "starred" : ""}" data-action="toggle-star" data-id="${esc(item.id)}" aria-pressed="${isStarred ? "true" : "false"}" title="Mark as Top Must-Do">
-            <span>${isStarred ? "★" : "☆"}</span>
-            <span>
-              Must-Do
-              <span class="zh">${isStarred ? "必去首選" : "標記必去"}</span>
-            </span>
-          </button>
-
-          <a class="map-link" href="${mapsUrl}" target="_blank" rel="noopener noreferrer" title="View on Google Maps">
-            <span>🗺️ Map<span class="zh" style="font-size:9.5px;margin-top:0;">地圖</span></span>
-          </a>
         </div>
       </article>
     `;
   }
 
-  // Render Ximending Section
   function renderXimenSection() {
     const container = document.getElementById("ximen-container");
     if (!container) return;
@@ -326,7 +345,18 @@
       .join("");
   }
 
-  // Render Guided Day-Trip Section
+  function renderSnacksSection() {
+    const container = document.getElementById("snacks-container");
+    if (!container) return;
+    container.innerHTML = `
+      <div class="subsection-block" data-block-wrap="tw-snacks-12">
+        <div class="cards-grid">
+          ${DATA.sections.snacks.map(renderCardHTML).join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function renderGuidedSection() {
     const container = document.getElementById("guided-container");
     if (!container) return;
@@ -365,7 +395,6 @@
       .join("");
   }
 
-  // Render Preference Option Pills
   function renderPreferencePills() {
     const renderGroup = (containerId, options, type) => {
       const container = document.getElementById(containerId);
@@ -390,7 +419,6 @@
     renderGroup("rain-options", DATA.preferenceOptions.rain, "rain");
   }
 
-  // Update visual state of a single card without full re-render
   function syncCardUI(id) {
     const card = document.querySelector(`.card[data-id="${id}"]`);
     if (!card) return;
@@ -421,7 +449,6 @@
     }
   }
 
-  // Apply active category/weather/selected filter across all cards
   function applyFilter() {
     const f = state.filter;
     document.querySelectorAll("#filter-chips .chip").forEach((chip) => {
@@ -449,14 +476,13 @@
       card.classList.toggle("is-hidden", !visible);
     });
 
-    // Dim or hide subsection blocks that have zero matching cards
     document.querySelectorAll(".subsection-block").forEach((wrap) => {
       const visibleCards = wrap.querySelectorAll(".card:not(.is-hidden)").length;
       wrap.style.display = visibleCards === 0 ? "none" : "";
     });
   }
 
-  // Build human-readable Reply Letter Text (English + Chinese place names for easy reading!)
+  // Build personalized Reply Letter from Josh for Saturday
   function buildReplyText(includeLink = true) {
     const findLabel = (arr, id) => {
       const match = arr.find((o) => o.id === id);
@@ -468,26 +494,23 @@
     );
 
     const lines = [];
-    const who = state.name.trim() || "Your Friend";
-    lines.push(`HI! HERE ARE MY TAIPEI ONE-DAY TRIP PICKS (${who.toUpperCase()})`);
+    lines.push(`${FRIEND_NAME.toUpperCase()}'S ${TOUR_DAY_EN.toUpperCase()} TAIPEI ONE-DAY TRIP PICKS!`);
     lines.push("====================================================");
-    if (state.date.trim()) {
-      lines.push(`Target Date: ${state.date.trim()}`);
-    }
+    lines.push(`Guest: ${FRIEND_NAME} · Tour Day: ${TOUR_DAY_EN} (${TOUR_DAY_ZH})`);
     lines.push(`Base Hotel: Near MRT Ximen Station (捷運西門站)`);
     lines.push(`Preferred Pace: ${findLabel(DATA.preferenceOptions.pace, state.pace)}`);
     lines.push(
       `Transport Style: ${findLabel(DATA.preferenceOptions.transport, state.transport)}`
     );
-    lines.push(`If It Rains: ${findLabel(DATA.preferenceOptions.rain, state.rain)}`);
+    lines.push(`If Saturday Rains: ${findLabel(DATA.preferenceOptions.rain, state.rain)}`);
     lines.push(`Food & Dietary: ${dietaryList.join(" · ")}`);
     if (state.notes.trim()) {
-      lines.push(`Extra Notes: ${state.notes.trim()}`);
+      lines.push(`Josh's Note: ${state.notes.trim()}`);
     }
     lines.push("");
 
-    // Part II: Guided Day Trip grouped by time block
-    lines.push("--- OUR HOSTED TAIPEI DAY TRIP PICKS (我陪你逛一天) ---");
+    // Guided Saturday Day Trip
+    lines.push("--- OUR HOSTED SATURDAY DAY TRIP PICKS (週六我陪你逛一天) ---");
     let guidedCount = 0;
     DATA.sections.guidedBlocks.forEach((block) => {
       const pickedInBlock = block.items.filter((i) => state.selected.has(i.id));
@@ -496,17 +519,31 @@
         pickedInBlock.forEach((item) => {
           guidedCount++;
           const star = state.starred.has(item.id) ? "★ MUST-DO: " : "• ";
-          lines.push(`  ${star}${item.name} (${item.nameZh})`);
+          lines.push(`  ${star}${item.name} (${item.nameZh}) [Wait: ${item.waitShort}]`);
         });
       }
     });
     if (guidedCount === 0) {
-      lines.push("  (No hosted day-trip candidates checked yet — surprise me!)");
+      lines.push("  (No Saturday day-trip items checked yet — surprise me!)");
     }
 
     lines.push("");
 
-    // Part I: Ximending Solo Picks
+    // 12 Taiwanese Street Snacks
+    lines.push("--- TAIWANESE STREET-SNACK BUCKET LIST PICKS (想打卡的台灣小吃) ---");
+    const pickedSnacks = DATA.sections.snacks.filter((i) => state.selected.has(i.id));
+    if (pickedSnacks.length > 0) {
+      pickedSnacks.forEach((item) => {
+        const star = state.starred.has(item.id) ? "★ MUST-TRY: " : "• ";
+        lines.push(`  ${star}${item.name} (${item.nameZh}) — ${item.hours.en}`);
+      });
+    } else {
+      lines.push("  (No street snacks checked yet)");
+    }
+
+    lines.push("");
+
+    // Ximending Solo Picks
     lines.push("--- XIMENDING SOLO PICKS FOR PINS & TIPS (西門町自逛吃喝) ---");
     let ximenCount = 0;
     DATA.sections.ximen.forEach((sub) => {
@@ -526,14 +563,13 @@
 
     if (includeLink) {
       lines.push("");
-      lines.push("--- VIEW MY EXACT SELECTIONS ON THE WEB PAGE ---");
+      lines.push("--- VIEW JOSH'S EXACT SELECTIONS ON THE WEB PAGE ---");
       lines.push(buildReplayUrl());
     }
 
     return lines.join("\n");
   }
 
-  // Update floating dock, live preview box, and badge counts
   function updateSummaryUI() {
     const total = state.selected.size;
     const starCount = Array.from(state.starred).filter((id) =>
@@ -550,13 +586,13 @@
     if (dockLabel) {
       dockLabel.textContent =
         total === 1
-          ? `1 candidate picked${starCount ? ` (${starCount} ★)` : ""}`
-          : `${total} candidates picked${starCount ? ` (${starCount} ★)` : ""}`;
+          ? `1 pick selected${starCount ? ` (${starCount} ★)` : ""}`
+          : `${total} picks selected${starCount ? ` (${starCount} ★)` : ""}`;
     }
     if (dockSub) {
       dockSub.textContent = `已勾選 ${total} 個候選項目${
         starCount ? `（含 ${starCount} 個必去星號）` : ""
-      } — 點右側確認並傳送回函`;
+      } — 點右側傳回給我`;
     }
     if (previewBadge) {
       previewBadge.textContent = `${total} selected · 已選 ${total} 項`;
@@ -568,18 +604,12 @@
     saveToLocalStorage();
   }
 
-  // Sync input values from state
   function syncFormInputsFromState() {
-    const nameEl = document.getElementById("pref-name");
-    const dateEl = document.getElementById("pref-date");
     const notesEl = document.getElementById("pref-notes");
-    if (nameEl) nameEl.value = state.name;
-    if (dateEl) dateEl.value = state.date;
     if (notesEl) notesEl.value = state.notes;
     renderPreferencePills();
   }
 
-  // Copy text cleanly with fallback
   async function copyToClipboard(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       try {
@@ -605,13 +635,15 @@
     }
   }
 
-  // Populate & open Host Quick-View Modal (for Replay Mode)
   function populateHostModal() {
     const body = document.getElementById("host-modal-body");
     if (!body) return;
 
     const pickedGuided = ALL_ITEMS.filter(
       (i) => i.group === "guided" && state.selected.has(i.id)
+    );
+    const pickedSnacks = ALL_ITEMS.filter(
+      (i) => i.group === "snacks" && state.selected.has(i.id)
     );
     const pickedXimen = ALL_ITEMS.filter(
       (i) => i.group === "ximen" && state.selected.has(i.id)
@@ -624,11 +656,8 @@
 
     let html = `
       <div class="modal-item">
-        <strong>Friend &amp; Preferences · 好友與行程偏好</strong>
+        <strong>${esc(FRIEND_NAME)}'s ${esc(TOUR_DAY_EN)} Preferences · ${esc(FRIEND_NAME)} 的${esc(TOUR_DAY_ZH)}行程偏好</strong>
         <span class="zh">
-          Name: ${esc(state.name || "Friend")} ${
-      state.date ? `· Date: ${esc(state.date)}` : ""
-    }<br/>
           Pace: ${esc(findOpt(DATA.preferenceOptions.pace, state.pace))}<br/>
           Transport: ${esc(findOpt(DATA.preferenceOptions.transport, state.transport))}<br/>
           Rain Plan: ${esc(findOpt(DATA.preferenceOptions.rain, state.rain))}<br/>
@@ -637,21 +666,36 @@
               .map((id) => findOpt(DATA.preferenceOptions.dietary, id))
               .join(" · ")
           )}
-          ${state.notes ? `<br/>Notes: ${esc(state.notes)}` : ""}
+          ${state.notes ? `<br/>Josh's Note: ${esc(state.notes)}` : ""}
         </span>
       </div>
     `;
 
-    html += `<div style="font-weight:700;margin-top:6px;color:var(--jade-dark);">Hosted Taipei Day Trip (${pickedGuided.length}) · 我陪你逛一天</div>`;
+    html += `<div style="font-weight:700;margin-top:6px;color:var(--jade-dark);">Hosted Saturday Day Trip (${pickedGuided.length}) · 週六我陪你逛一天</div>`;
     if (pickedGuided.length === 0) {
-      html += `<div class="modal-item">No hosted items selected.<span class="zh">尚未勾選一日遊項目。</span></div>`;
+      html += `<div class="modal-item">No hosted items selected.<span class="zh">尚未勾選週六一日遊項目。</span></div>`;
     } else {
       pickedGuided.forEach((item) => {
         const star = state.starred.has(item.id) ? "★ " : "";
         html += `
           <div class="modal-item">
             <strong>${star}[${esc(item.blockLabel)}] ${esc(item.name)}</strong>
-            <span class="zh">${esc(item.blockLabelZh)} · ${esc(item.nameZh)} — ${esc(item.transport.zh)}</span>
+            <span class="zh">${esc(item.nameZh)} · 🕒 ${esc(item.hours.zh)} · ⏳ ${esc(item.waitShortZh)}</span>
+          </div>
+        `;
+      });
+    }
+
+    html += `<div style="font-weight:700;margin-top:6px;color:#9A5B13;">Taiwanese Street-Snack Bucket List (${pickedSnacks.length}) · 想吃的台灣特色小吃</div>`;
+    if (pickedSnacks.length === 0) {
+      html += `<div class="modal-item">No snacks checked.<span class="zh">尚未勾選台灣特色小吃。</span></div>`;
+    } else {
+      pickedSnacks.forEach((item) => {
+        const star = state.starred.has(item.id) ? "★ " : "";
+        html += `
+          <div class="modal-item">
+            <strong>${star}${esc(item.name)}</strong>
+            <span class="zh">${esc(item.nameZh)} · 🕒 ${esc(item.hours.zh)} · ⏳ ${esc(item.waitShortZh)}</span>
           </div>
         `;
       });
@@ -666,7 +710,7 @@
         html += `
           <div class="modal-item">
             <strong>${star}${esc(item.name)}</strong>
-            <span class="zh">${esc(item.nameZh)} — ${esc(item.transport.zh)}</span>
+            <span class="zh">${esc(item.nameZh)} · 🕒 ${esc(item.hours.zh)} · ⏳ ${esc(item.waitShortZh)}</span>
           </div>
         `;
       });
@@ -682,21 +726,17 @@
     const sub = document.getElementById("replay-subtitle");
     if (!banner) return;
 
-    const friendName = state.name.trim() || "Your Friend";
     if (title) {
-      title.innerHTML = `📬 Viewing ${esc(friendName)}'s Taipei Picks (${state.selected.size} selected)<span class="zh">正在檢視 ${esc(friendName)} 傳來的台北一日遊勾選回函（共 ${state.selected.size} 項）</span>`;
+      title.innerHTML = `📬 Viewing ${esc(FRIEND_NAME)}'s ${esc(TOUR_DAY_EN)} Taipei Picks (${state.selected.size} selected)<span class="zh">正在檢視 ${esc(FRIEND_NAME)} 傳來的${esc(TOUR_DAY_ZH)}台北一日遊回函（共 ${state.selected.size} 項）</span>`;
     }
     if (sub) {
-      sub.innerHTML =
-        `All of their chosen spots, Must-Do stars, and food preferences are highlighted below. Click "Open Clean Summary" for a quick host checklist!<span class="zh" style="color:rgba(255,253,248,0.82);margin-top:2px;">下方已標亮好友勾選的所有地點、必去星號與飲食偏好；點右側「開啟整理好的行程清單」可一覽完整動線！</span>`;
+      sub.innerHTML = `All of ${esc(FRIEND_NAME)}'s chosen spots, snacks, Must-Do stars, and food preferences are highlighted below. Click "Open Clean Summary" for a quick host checklist!<span class="zh" style="color:rgba(255,253,248,0.82);margin-top:2px;">下方已標亮 ${esc(FRIEND_NAME)} 勾選的所有景點、台灣小吃、必去星號與飲食偏好；點右側「開啟整理好的行程清單」可一覽完整動線與排隊時間！</span>`;
     }
     banner.classList.add("active");
     populateHostModal();
   }
 
-  // Event Wiring
   function bindEvents() {
-    // Card toggle pick & toggle star via delegation
     document.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-action]");
       if (!btn) return;
@@ -726,7 +766,6 @@
       }
     });
 
-    // Filter chips
     const filterWrap = document.getElementById("filter-chips");
     if (filterWrap) {
       filterWrap.addEventListener("click", (e) => {
@@ -737,7 +776,6 @@
       });
     }
 
-    // One-click presets
     document.querySelectorAll("[data-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.preset;
@@ -750,13 +788,12 @@
         if (state.filter === "selected") applyFilter();
         updateSummaryUI();
         showToast(
-          `Loaded "${preset.name}" (${preset.ids.length} picks) — feel free to customize!`,
-          `已套用「${preset.nameZh}」（共 ${preset.ids.length} 項），歡迎隨時微調增減！`
+          `Loaded "${preset.name}" (${preset.ids.length} picks) — tweak anything you like, ${FRIEND_NAME}!`,
+          `已套用「${preset.nameZh}」（共 ${preset.ids.length} 項），歡迎自由微調增減！`
         );
       });
     });
 
-    // Reset button
     const resetBtn = document.getElementById("reset-picks-btn");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
@@ -774,7 +811,6 @@
       });
     }
 
-    // Preference pill toggles
     document.addEventListener("click", (e) => {
       const pill = e.target.closest(".opt-pill");
       if (!pill) return;
@@ -802,20 +838,14 @@
       updateSummaryUI();
     });
 
-    // Text inputs
-    const bindInput = (id, key) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.addEventListener("input", () => {
-        state[key] = el.value;
+    const notesEl = document.getElementById("pref-notes");
+    if (notesEl) {
+      notesEl.addEventListener("input", () => {
+        state.notes = notesEl.value;
         updateSummaryUI();
       });
-    };
-    bindInput("pref-name", "name");
-    bindInput("pref-date", "date");
-    bindInput("pref-notes", "notes");
+    }
 
-    // Chinese subtitle contrast toggle
     const zhToggle = document.getElementById("zh-toggle-btn");
     const zhLabel = document.getElementById("zh-toggle-label");
     if (zhToggle) {
@@ -828,7 +858,6 @@
       });
     }
 
-    // Floating dock jump button
     const jumpBtn = document.getElementById("jump-reply-btn");
     if (jumpBtn) {
       jumpBtn.addEventListener("click", () => {
@@ -837,25 +866,22 @@
       });
     }
 
-    // Send Reply via Email (mailto:)
     const emailBtn = document.getElementById("send-email-btn");
     if (emailBtn) {
       emailBtn.addEventListener("click", () => {
-        const friend = state.name.trim() || "Your Friend";
-        const subject = `My Taipei Day Trip Picks! — ${friend}`;
+        const subject = `${FRIEND_NAME}'s ${TOUR_DAY_EN} Taipei Picks!`;
         const body = buildReplyText(true);
         const mailto = `mailto:${encodeURIComponent(
           DATA.hostEmail
         )}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         window.location.href = mailto;
         showToast(
-          "Opening your email app with your Taipei picks pre-filled!",
+          "Opening your email app with your Saturday Taipei picks pre-filled!",
           "正在開啟信箱並自動帶入完整回函內容（若無預設信箱，也可點紅色按鈕一鍵複製）！"
         );
       });
     }
 
-    // Copy full reply for iMessage / WhatsApp / LINE
     const copyReplyBtn = document.getElementById("copy-reply-btn");
     if (copyReplyBtn) {
       copyReplyBtn.addEventListener("click", async () => {
@@ -874,14 +900,13 @@
       });
     }
 
-    // Native mobile share (when supported)
     const shareBtn = document.getElementById("native-share-btn");
     if (shareBtn && navigator.share) {
       shareBtn.style.display = "inline-flex";
       shareBtn.addEventListener("click", async () => {
         try {
           await navigator.share({
-            title: "My Taipei Day Trip Picks",
+            title: `${FRIEND_NAME}'s ${TOUR_DAY_EN} Taipei Picks`,
             text: buildReplyText(false),
             url: buildReplayUrl()
           });
@@ -891,21 +916,19 @@
       });
     }
 
-    // Copy Replay Link only
     const copyLinkBtn = document.getElementById("copy-link-btn");
     if (copyLinkBtn) {
       copyLinkBtn.addEventListener("click", async () => {
         const ok = await copyToClipboard(buildReplayUrl());
         if (ok) {
           showToast(
-            "Interactive Replay Link copied! Send it to me so I can open all your picks.",
+            "Interactive Replay Link copied! Send it to me so I can open all your Saturday picks.",
             "專屬互動重播連結已複製！傳給我點開就能直接看到你勾選的所有選項。"
           );
         }
       });
     }
 
-    // Download .txt backup
     const dlBtn = document.getElementById("download-txt-btn");
     if (dlBtn) {
       dlBtn.addEventListener("click", () => {
@@ -915,19 +938,18 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "my-taipei-day-trip-picks.txt";
+        a.download = "josh-saturday-taipei-picks.txt";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
         showToast(
-          "Saved my-taipei-day-trip-picks.txt!",
-          "已下載行程回函文字檔（my-taipei-day-trip-picks.txt）！"
+          "Saved josh-saturday-taipei-picks.txt!",
+          "已下載週六行程回函文字檔（josh-saturday-taipei-picks.txt）！"
         );
       });
     }
 
-    // Replay banner modal controls
     const modal = document.getElementById("host-modal");
     const openModalBtn = document.getElementById("open-host-modal-btn");
     const closeModalBtn = document.getElementById("close-host-modal-btn");
@@ -973,6 +995,7 @@
   // Boot
   loadInitialState();
   renderXimenSection();
+  renderSnacksSection();
   renderGuidedSection();
   syncFormInputsFromState();
   applyFilter();
