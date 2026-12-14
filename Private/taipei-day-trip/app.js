@@ -937,6 +937,8 @@
       openModalBtn.addEventListener("click", () => {
         populateHostModal();
         modal.classList.add("open");
+        const modalBody = document.getElementById("host-modal-body");
+        if (modalBody) modalBody.scrollTop = 0;
       });
     }
     if (closeModalBtn && modal) {
@@ -947,6 +949,11 @@
     if (modal) {
       modal.addEventListener("click", (e) => {
         if (e.target === modal) modal.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) {
+          modal.classList.remove("open");
+        }
       });
     }
     if (dismissReplayBtn) {

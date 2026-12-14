@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D6A5B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFDF8' font-family='serif' font-size='34' font-weight='700'%3E%E5%8C%97%3C/text%3E%3C/svg%3E" />
   <title>Taipei One-Day Tour Picker — Ximen Base &amp; Guided Day Trip</title>
   <meta name="description" content="Interactive English + Traditional Chinese Taipei one-day itinerary builder for a friend staying near MRT Ximen Station, featuring the National Palace Museum, local eats, MRT/Uber options, and rainy-day plans." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -374,57 +375,57 @@
             </thead>
             <tbody>
               <tr>
-                <td>
+                <td data-label="Time Block · 時段">
                   <strong>Morning</strong>
                   <span class="zh">上午（09:00–12:00）</span>
                 </td>
-                <td>
+                <td data-label="☀️ Sunny Plan · 晴天原本規劃">
                   National Palace Museum + Zhishan Garden stroll.
                   <span class="zh">國立故宮博物院 ＋ 戶外至善園散步。</span>
                 </td>
-                <td>
+                <td data-label="☔ Rainy-Day Plan B · 雨天無縫替換備案">
                   <strong>Already 100% Indoor!</strong> Skip outdoor garden; enjoy extra galleries &amp; museum design shop.
                   <span class="zh"><strong>故宮本來就是 100% 室內！</strong>略過戶外庭園，多逛特展與故宮文創禮品店。</span>
                 </td>
               </tr>
               <tr>
-                <td>
+                <td data-label="Time Block · 時段">
                   <strong>Lunch</strong>
                   <span class="zh">午餐（12:15–13:45）</span>
                 </td>
-                <td>
+                <td data-label="☀️ Sunny Plan · 晴天原本規劃">
                   Cisheng Temple open-air food courtyard or Yongkang area.
                   <span class="zh">大稻埕慈聖宮廟口露天小吃或永康街區。</span>
                 </td>
-                <td>
+                <td data-label="☔ Rainy-Day Plan B · 雨天無縫替換備案">
                   <strong>Silks Palace</strong> (2-min covered walk from museum!) or door-to-door Uber to <strong>Din Tai Fung</strong> / indoor <strong>Yongle Market</strong>.
                   <span class="zh"><strong>故宮晶華</strong>（走遮雨通道 2 分鐘直達！）或搭 Uber 門到門直奔<strong>鼎泰豐</strong>／室內<strong>永樂市場</strong>。</span>
                 </td>
               </tr>
               <tr>
-                <td>
+                <td data-label="Time Block · 時段">
                   <strong>Afternoon</strong>
                   <span class="zh">下午（14:00–17:30）</span>
                 </td>
-                <td>
+                <td data-label="☀️ Sunny Plan · 晴天原本規劃">
                   Dihua Old Street / CKS Memorial Plaza / Yongkang stroll.
                   <span class="zh">迪化街散策／中正紀念堂廣場／永康街散步。</span>
                 </td>
-                <td>
+                <td data-label="☔ Rainy-Day Plan B · 雨天無縫替換備案">
                   <strong>Songshan Cultural Park + Eslite Spectrum</strong> (indoor crafts, 24h bookstore &amp; tea salon) OR <strong>Taipei 101 + Covered Xinyi Skywalks</strong>. Dihua Street also has covered arcades (qi lou)!
                   <span class="zh"><strong>松菸文創＋誠品生活</strong>（室內設計選物、書店與茶沙龍）或<strong>台北 101＋信義區遮雨空中步道</strong>。迪化街本身也有連貫騎樓可避雨！</span>
                 </td>
               </tr>
               <tr>
-                <td>
+                <td data-label="Time Block · 時段">
                   <strong>Dinner &amp; Night</strong>
                   <span class="zh">晚餐與夜間（18:00+）</span>
                 </td>
-                <td>
+                <td data-label="☀️ Sunny Plan · 晴天原本規劃">
                   Ningxia or Raohe Night Market + Dadaocheng Wharf drinks.
                   <span class="zh">寧夏夜市或饒河夜市 ＋ 大稻埕碼頭河畔小酌。</span>
                 </td>
-                <td>
+                <td data-label="☔ Rainy-Day Plan B · 雨天無縫替換備案">
                   <strong>Taiwanese Re-Chao Stir-Fry Tavern</strong> or <strong>Shin Yeh Taiwanese Cuisine</strong>, followed by <strong>Craft Beer / Speakeasy</strong> or <strong>Foot Massage</strong> near Ximen!
                   <span class="zh"><strong>台式熱炒配 18 天生啤</strong>或<strong>欣葉台菜</strong>，續攤改去<strong>室內精釀啤酒吧／調酒吧</strong>或回西門做<strong>台式腳底按摩</strong>！</span>
                 </td>
@@ -481,35 +482,35 @@
           </div>
 
           <div class="field full">
-            <label>
+            <div class="field-label" id="lbl-pace">
               Preferred Walking &amp; Sightseeing Pace
               <span class="zh">喜歡的行程節奏與步行強度</span>
-            </label>
-            <div id="pace-options" class="option-pills"></div>
+            </div>
+            <div id="pace-options" class="option-pills" role="group" aria-labelledby="lbl-pace"></div>
           </div>
 
           <div class="field full">
-            <label>
+            <div class="field-label" id="lbl-transport">
               Preferred Way to Get Around Taipei
               <span class="zh">偏好的台北交通方式</span>
-            </label>
-            <div id="transport-options" class="option-pills"></div>
+            </div>
+            <div id="transport-options" class="option-pills" role="group" aria-labelledby="lbl-transport"></div>
           </div>
 
           <div class="field full">
-            <label>
+            <div class="field-label" id="lbl-dietary">
               Food Style, Spice &amp; Dietary Notes (Select all that apply)
               <span class="zh">飲食習慣、辣度與忌口（可複選）</span>
-            </label>
-            <div id="dietary-options" class="option-pills"></div>
+            </div>
+            <div id="dietary-options" class="option-pills" role="group" aria-labelledby="lbl-dietary"></div>
           </div>
 
           <div class="field full">
-            <label>
+            <div class="field-label" id="lbl-rain">
               If It Rains on Our Tour Day...
               <span class="zh">如果當天台北下雨，你比較傾向……</span>
-            </label>
-            <div id="rain-options" class="option-pills"></div>
+            </div>
+            <div id="rain-options" class="option-pills" role="group" aria-labelledby="lbl-rain"></div>
           </div>
 
           <div class="field full">
