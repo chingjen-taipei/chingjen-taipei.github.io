@@ -517,6 +517,7 @@
       position: relative;
       width: 108px;
       height: 192px;
+      align-self: center;
       border-radius: 12px;
       overflow: hidden;
       border: 1.5px solid var(--bh-ink);
@@ -614,13 +615,14 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 2px 14px 2px 0;
+      padding: 2px 4px 2px 0;
     }
 
     .hero-video-title {
       margin: 2px 0 6px;
+      padding-right: 22px;
       font-family: var(--bh-font-cjk-title);
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.25px;
@@ -630,9 +632,38 @@
     .hero-video-desc {
       margin: 0;
       font-family: var(--bh-font-cjk-body);
-      font-size: 12px;
-      line-height: 1.48;
-      color: var(--bh-secondary);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--bh-warm-ink);
+    }
+
+    .hero-desc-red {
+      color: #D92D20;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hero-desc-bold {
+      color: var(--bh-ink);
+      font-weight: 800;
+      text-shadow: 0.35px 0 0 currentColor;
+      white-space: nowrap;
+    }
+
+    .hero-desc-blue {
+      color: #1D5FD6;
+      font-weight: 800;
+      text-shadow: 0.35px 0 0 currentColor;
+      white-space: nowrap;
+    }
+
+    :root[data-theme="dark"] .hero-desc-red {
+      color: #FF6B6B;
+    }
+
+    :root[data-theme="dark"] .hero-desc-blue {
+      color: #60A5FA;
     }
 
     .hero-video-actions {
@@ -1354,13 +1385,14 @@
         height: 178px;
       }
       .hero-video-info {
-        padding-right: 8px;
+        padding-right: 2px;
       }
       .hero-video-title {
-        font-size: 16.5px;
+        font-size: 18.5px;
       }
       .hero-video-desc {
-        font-size: 11.5px;
+        font-size: 15px;
+        line-height: 1.5;
       }
       .hoops-canvas {
         height: 92px;
@@ -1480,7 +1512,7 @@
         <div class="hero-video-info">
           <div>
             <h2 class="hero-video-title">敲醒 WakeMotto</h2>
-            <p class="hero-video-desc">2027 新年新希望：拒絕內耗！電力只剩 1% 時，鎖屏與動態島一句敲醒。</p>
+            <p class="hero-video-desc">🎉🎆 2027 <span class="hero-desc-red">新年新希望</span>🧧✨：💪<strong class="hero-desc-bold">拒絕內耗</strong>🔥！🪫電力只剩 1% ⚡時，📱<strong class="hero-desc-blue">鎖屏</strong>🔒與🏝️<strong class="hero-desc-blue">動態島</strong>✨一句敲醒🔔💥。</p>
           </div>
 
           <div class="hero-video-actions">
