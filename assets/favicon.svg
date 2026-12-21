@@ -1,9 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none">
-  <rect width="44" height="44" rx="10" fill="#F0EAD8"/>
-  <circle cx="24" cy="23.5" r="16.5" fill="#F8E098"/>
-  <circle cx="21" cy="21" r="17" stroke="#222322" stroke-width="1.6"/>
-  <path d="M14.5 26.5c1.5-5.5 6.5-10.5 13-12-1 6.5-5.8 11.2-11.2 12.6l-1.8-.6Z" fill="#F7F5EC" stroke="#222322" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M14.5 26.5 22 19" stroke="#222322" stroke-width="1.4" stroke-linecap="round"/>
-  <circle cx="21.5" cy="19.5" r="1.35" fill="#222322"/>
-  <path d="M13 28.5h15.5" stroke="#222322" stroke-width="1.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Warm sunset peach tile with soft meadow ground -->
+  <rect width="64" height="64" rx="15" fill="#FDE3CC"/>
+  <path d="M0 51 Q 18 45 34 49 T 64 48 L 64 64 L 0 64 Z" fill="#7CB361"/>
+  <path d="M0 55 Q 24 50 48 54 T 64 53 L 64 64 L 0 64 Z" fill="#479362"/>
+  <!-- Red propeller on top -->
+  <path d="M32 15V9.5" stroke="#3A261E" stroke-width="2.6" stroke-linecap="round"/>
+  <ellipse cx="23.5" cy="10" rx="8.2" ry="3.1" transform="rotate(-7 23.5 10)" fill="#D14A26" stroke="#3A261E" stroke-width="2"/>
+  <ellipse cx="40.5" cy="10" rx="8.2" ry="3.1" transform="rotate(7 40.5 10)" fill="#D14A26" stroke="#3A261E" stroke-width="2"/>
+  <!-- Cute smiling dome head with clean eye/smile spacing -->
+  <path d="M19.5 29a12.5 12.5 0 0 1 25 0H19.5Z" fill="#FFFDF7" stroke="#3A261E" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="26.4" cy="21.5" r="1.65" fill="#3A261E"/>
+  <circle cx="37.6" cy="21.5" r="1.65" fill="#3A261E"/>
+  <circle cx="23.8" cy="24.8" r="1.7" fill="#F4A278" opacity="0.88"/>
+  <circle cx="40.2" cy="24.8" r="1.7" fill="#F4A278" opacity="0.88"/>
+  <path d="M28.6 24.4c1.9 2 4.9 2 6.8 0" stroke="#3A261E" stroke-width="1.95" stroke-linecap="round"/>
+  <!-- Golden bell giant body with soft inner rim drawn beneath stroke -->
+  <path d="M12 55c1.8-15.5 7-26 20-26s18.2 10.5 20 26H12Z" fill="#F7C67E"/>
+  <path d="M14.2 50c6 2.2 29.6 2.2 35.6 0" stroke="#ECB363" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M12 55c1.8-15.5 7-26 20-26s18.2 10.5 20 26H12Z" stroke="#3A261E" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="23.5" cy="36.8" r="2.5" fill="#FFFDF7" stroke="#3A261E" stroke-width="1.8"/>
+  <circle cx="32" cy="38.5" r="2.5" fill="#FFFDF7" stroke="#3A261E" stroke-width="1.8"/>
+  <circle cx="40.5" cy="36.8" r="2.5" fill="#FFFDF7" stroke="#3A261E" stroke-width="1.8"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" stroke="#3A261E" stroke-width="2.5"/>
 </svg>
