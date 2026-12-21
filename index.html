@@ -554,12 +554,6 @@
       box-shadow: 2.5px 2.5px 0 var(--ti-ink);
     }
 
-    .tab-count {
-      font-family: var(--ti-font-mono);
-      font-size: 10px;
-      opacity: 0.82;
-    }
-
     /* Section Head */
     .section-head {
       display: flex;
@@ -1138,21 +1132,21 @@
 
       <!-- 3. Filter Bookmark Strip -->
       <nav class="filter-strip" aria-label="應用程式分類篩選">
-        <button class="tab-btn" type="button" data-filter="all" aria-pressed="true">全部 <span class="tab-count">7</span></button>
-        <button class="tab-btn" type="button" data-filter="onethought" aria-pressed="false">敲醒 <span class="tab-count">1</span></button>
-        <button class="tab-btn" type="button" data-filter="lightsout" aria-pressed="false">守護睡眠 <span class="tab-count">1</span></button>
-        <button class="tab-btn" type="button" data-filter="threadsbar" aria-pressed="false">脆爆 <span class="tab-count">1</span></button>
-        <button class="tab-btn" type="button" data-filter="fiftyfifty" aria-pressed="false">五十分五十步 <span class="tab-count">1</span></button>
-        <button class="tab-btn" type="button" data-filter="cubeview3d" aria-pressed="false">國一三視圖 <span class="tab-count">1</span></button>
-        <button class="tab-btn" type="button" data-filter="poseframe" aria-pressed="false">框拍 <span class="tab-count">1</span></button>
-        <button class="tab-btn" type="button" data-filter="savefolio" aria-pressed="false">存股記帳 <span class="tab-count">1</span></button>
+        <button class="tab-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="tab-btn" type="button" data-filter="onethought" aria-pressed="false">敲醒</button>
+        <button class="tab-btn" type="button" data-filter="lightsout" aria-pressed="false">守護睡眠</button>
+        <button class="tab-btn" type="button" data-filter="threadsbar" aria-pressed="false">脆爆</button>
+        <button class="tab-btn" type="button" data-filter="fiftyfifty" aria-pressed="false">五十分五十步</button>
+        <button class="tab-btn" type="button" data-filter="cubeview3d" aria-pressed="false">國一三視圖</button>
+        <button class="tab-btn" type="button" data-filter="poseframe" aria-pressed="false">框拍</button>
+        <button class="tab-btn" type="button" data-filter="savefolio" aria-pressed="false">存股記帳</button>
       </nav>
 
       <!-- 4. Storybook App Collection -->
       <section id="shelf" aria-label="App Store 作品下載">
         <div class="section-head">
           <h2 class="section-title"><span class="sun-dot" aria-hidden="true"></span>App下載</h2>
-          <span class="status-chip"><span class="live-dot" aria-hidden="true"></span><span id="shelfSummary">07 款作品 &middot; App Store</span></span>
+          <span class="status-chip"><span class="live-dot" aria-hidden="true"></span><span id="shelfSummary">7款作品 &middot; App Store</span></span>
         </div>
 
         <div class="app-list" id="shelfGrid" style="margin-top:12px;">
@@ -1644,7 +1638,7 @@
         buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === filter ? 'true' : 'false'); });
         let vis = 0;
         items.forEach(function (it) { const ok = filter === 'all' || it.getAttribute('data-app') === filter; it.hidden = !ok; if (ok) vis += 1; });
-        if (summary) summary.textContent = '0' + vis + ' 款作品 \u00B7 App Store';
+        if (summary) summary.textContent = vis + '款作品 \u00B7 App Store';
       }
       buttons.forEach(function (b) { b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); }); });
       const alias = { wakemotto: 'onethought', onethought: 'onethought', sleepproof: 'lightsout', lightsout: 'lightsout', threadsbar: 'threadsbar', fiftyfifty: 'fiftyfifty', cubeview3d: 'cubeview3d', poseframe: 'poseframe', savefolio: 'savefolio' };
