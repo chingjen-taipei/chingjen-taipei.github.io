@@ -849,52 +849,52 @@
     :root[data-theme="dark"] .postcard-label { color: #FF9478; }
 
     .postcard-text {
-      margin: 7px 40px 10px 0;
-      font-size: 14.5px;
-      font-weight: 700;
-      line-height: 1.56;
+      margin: 7px 40px 12px 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.5;
       color: var(--ti-ink);
     }
 
     .postcard-links {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
     }
 
-    .postcard-mail {
+    .postcard-icon-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      border: 2px solid var(--ti-ink);
+      box-shadow: 3px 3px 0 rgba(58, 38, 30, 0.35);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--ti-card);
-      border: 1.8px solid var(--ti-ink);
-      color: var(--ti-ink);
-      font-family: var(--ti-font-mono);
-      font-size: 12px;
-      font-weight: 700;
+      justify-content: center;
       text-decoration: none;
+      transition: transform 110ms ease, box-shadow 110ms ease;
     }
 
-    .postcard-yt {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
+    .postcard-icon-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 rgba(58, 38, 30, 0.35);
+    }
+
+    .postcard-icon-btn svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .postcard-icon-btn--yt {
       background: var(--ti-sun-red);
-      border: 1.8px solid var(--ti-ink);
-      box-shadow: 2px 2px 0 rgba(58, 38, 30, 0.35);
       color: #FFFDF7;
-      font-family: var(--ti-font-mono);
-      font-size: 12px;
-      font-weight: 800;
-      text-decoration: none;
     }
 
-    .postcard-yt svg { width: 14px; height: 14px; display: block; flex-shrink: 0; }
+    .postcard-icon-btn--gmail {
+      background: var(--ti-card);
+      color: var(--ti-ink);
+    }
 
     /* 7. Footer */
     .studio-footer {
@@ -1316,16 +1316,21 @@
       <section class="postcard-note" aria-label="工作室手記">
         <span class="postcard-stamp" aria-hidden="true">千本</span>
         <div class="postcard-label">STUDIO POSTCARD &middot; 工作室手記</div>
-        <p class="postcard-text">只寫自己每天都會打開的 iPhone 與 Apple Watch 小工具——如果有任何想法或建議，歡迎寫信給我。</p>
+        <p class="postcard-text">開發自己愛不釋手的Apps</p>
         <div class="postcard-links">
-          <a class="postcard-yt" href="https://www.youtube.com/@MeWeAlStudio" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2.5" y="5" width="19" height="14" rx="4.5"/>
-              <path d="M10 9.2 15.2 12 10 14.8V9.2Z" fill="currentColor" stroke="none"/>
+          <a class="postcard-icon-btn postcard-icon-btn--yt" href="https://www.youtube.com/@MeWeAlStudio" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 頻道" title="YouTube">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="23" height="17" rx="5.2" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M11.6 10.4 18.2 14l-6.6 3.6v-7.2Z" fill="currentColor"/>
             </svg>
-            <span>YouTube @MeWeAlStudio &rsaquo;</span>
           </a>
-          <a class="postcard-mail" href="mailto:meweal.studio@gmail.com">meweal.studio@gmail.com &rsaquo;</a>
+          <a class="postcard-icon-btn postcard-icon-btn--gmail" href="mailto:meweal.studio@gmail.com" aria-label="寄信聯絡（Gmail）" title="Gmail">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="3" y="6" width="22" height="16" rx="3.4" fill="var(--ti-card)" stroke="currentColor" stroke-width="2.1"/>
+              <path d="M4.2 8.2 14 15.6l9.8-7.4" stroke="#D14A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6.2 21.2V11.2M21.8 21.2V11.2" stroke="#D14A26" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </a>
         </div>
       </section>
 
