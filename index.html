@@ -210,13 +210,13 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .story-icon-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
       background: var(--ti-card);
       border: 2px solid var(--ti-ink);
@@ -228,6 +228,14 @@
       text-decoration: none;
       cursor: pointer;
       padding: 0;
+    }
+
+    .story-icon-btn--yt {
+      color: var(--ti-sun-red);
+    }
+
+    :root[data-theme="dark"] .story-icon-btn--yt {
+      color: #FF7A66;
     }
 
     .story-icon-btn:active { transform: translate(1.5px, 1.5px); }
@@ -795,6 +803,13 @@
       color: var(--ti-ink);
     }
 
+    .postcard-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
     .postcard-mail {
       display: inline-flex;
       align-items: center;
@@ -809,6 +824,24 @@
       font-weight: 700;
       text-decoration: none;
     }
+
+    .postcard-yt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--ti-sun-red);
+      border: 1.8px solid var(--ti-ink);
+      box-shadow: 2px 2px 0 rgba(58, 38, 30, 0.35);
+      color: #FFFDF7;
+      font-family: var(--ti-font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .postcard-yt svg { width: 14px; height: 14px; display: block; flex-shrink: 0; }
 
     /* 7. Footer */
     .studio-footer {
@@ -844,25 +877,26 @@
       max-width: 484px;
       background: var(--ti-peach);
       border-top: 2.5px solid var(--ti-ink);
-      padding: 7px 14px calc(7px + env(safe-area-inset-bottom, 0px));
+      padding: 7px 12px calc(7px + env(safe-area-inset-bottom, 0px));
       z-index: 30;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
     .tab-bar-link {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 8px 10px;
+      gap: 6px;
+      padding: 8px 6px;
       border-radius: 999px;
       text-decoration: none;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--ti-ink);
       border: 1.8px solid transparent;
+      white-space: nowrap;
     }
 
     .tab-bar-link.is-active {
@@ -929,6 +963,8 @@
     .video-lightbox-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     @media (max-width: 390px) {
+      .story-icon-btn { width: 34px; height: 34px; }
+      .header-actions { gap: 5px; }
       .hero-video-frame { width: 98px; height: 174px; }
       .hero-video-desc { font-size: 14.5px; }
     }
@@ -982,6 +1018,12 @@
         </div>
 
         <div class="header-actions">
+          <a class="story-icon-btn story-icon-btn--yt" href="https://www.youtube.com/@MeWeAlStudio" target="_blank" rel="noopener noreferrer" aria-label="前往 MeWeAl Studio YouTube 頻道" title="YouTube @MeWeAlStudio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="5" width="19" height="14" rx="4.5"/>
+              <path d="M10 9.2 15.2 12 10 14.8V9.2Z" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
           <a class="story-icon-btn" href="mailto:meweal.studio@gmail.com" aria-label="聯絡 MeWeAl Studio" title="聯絡 MeWeAl Studio">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3.5 5.8 10 10.7l6.5-4.9"/></svg>
           </a>
@@ -1221,7 +1263,16 @@
         <span class="postcard-stamp" aria-hidden="true">千本</span>
         <div class="postcard-label">STUDIO POSTCARD &middot; 工作室手記</div>
         <p class="postcard-text">只寫自己每天都會打開的 iPhone 與 Apple Watch 小工具——如果有任何想法或建議，歡迎寫信給我。</p>
-        <a class="postcard-mail" href="mailto:meweal.studio@gmail.com">meweal.studio@gmail.com &rsaquo;</a>
+        <div class="postcard-links">
+          <a class="postcard-yt" href="https://www.youtube.com/@MeWeAlStudio" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="5" width="19" height="14" rx="4.5"/>
+              <path d="M10 9.2 15.2 12 10 14.8V9.2Z" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>YouTube @MeWeAlStudio &rsaquo;</span>
+          </a>
+          <a class="postcard-mail" href="mailto:meweal.studio@gmail.com">meweal.studio@gmail.com &rsaquo;</a>
+        </div>
       </section>
 
       <!-- 7. Footer -->
@@ -1240,6 +1291,10 @@
       <a class="tab-bar-link is-active" href="#top" data-nav="shelf">
         <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="14" height="15" rx="2.5"/><path d="M8 3.5v15M11.5 8.5h3.5M11.5 12h2.5"/></svg>
         <span>下載 App</span>
+      </a>
+      <a class="tab-bar-link" href="https://www.youtube.com/@MeWeAlStudio" target="_blank" rel="noopener noreferrer" data-nav="youtube">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="M10 9.2 15.2 12 10 14.8V9.2Z" fill="currentColor" stroke="none"/></svg>
+        <span>YouTube</span>
       </a>
       <a class="tab-bar-link" href="mailto:meweal.studio@gmail.com" data-nav="contact">
         <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5.2" width="15.6" height="11.6" rx="2.5"/><path d="M4.2 6.5 11 11.8l6.8-5.3"/></svg>
