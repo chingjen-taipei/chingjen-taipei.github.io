@@ -519,30 +519,27 @@
 
     .secondary-pill svg { width: 11px; height: 11px; display: block; }
 
-    /* 3. Storybook Bookmark Filter Strip */
+    /* 3. Storybook Bookmark Filter Strip (2 clean wrapped rows, zero right-edge clipping) */
     .filter-strip {
       width: 100%;
       max-width: 100%;
       min-width: 0;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 2px 1px 4px;
+      gap: 6px;
+      padding: 2px 2px 4px;
     }
-
-    .filter-strip::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       flex-shrink: 0;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: var(--ti-card);
       border: 1.8px solid var(--ti-ink);
       color: var(--ti-ink);
       font-family: var(--ti-font-body);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
