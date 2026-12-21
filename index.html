@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>MeWeAl Studio — iPhone 與 Apple Watch 日常小工具</title>
-  <meta name="description" content="MeWeAl Studio 家庭工作室 — 7 款 iPhone、iPad 與 Apple Watch 日常工具，點開即可前往 App Store 下載或查看說明。" />
+  <meta name="description" content="MeWeAl Studio 家庭工作室 — 打開創意皮箱，抽出 7款 iPhone、iPad 與 Apple Watch 原創日常小工具，點開即可前往 App Store 下載或查看說明。" />
   <meta property="og:site_name" content="MeWeAl Studio" />
   <meta property="og:title" content="MeWeAl Studio｜家庭工作室 iOS 日常工具" />
-  <meta property="og:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具，7 款原生作品點開即可下載或了解詳情。" />
+  <meta property="og:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具，7款原生作品收進創意皮箱，點開即可下載或了解詳情。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://chingjen-taipei.github.io/" />
   <meta property="og:locale" content="zh_TW" />
@@ -19,51 +19,63 @@
   <meta property="og:image:alt" content="MeWeAl Studio（千本）家庭工作室 iOS 日常工具" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="MeWeAl Studio｜家庭工作室 iOS 日常工具" />
-  <meta name="twitter:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具，7 款原生作品點開即可下載或了解詳情。" />
+  <meta name="twitter:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具，7款原生作品收進創意皮箱，點開即可下載或了解詳情。" />
   <meta name="twitter:image" content="https://chingjen-taipei.github.io/assets/og-cover.png" />
   <meta name="twitter:image:alt" content="MeWeAl Studio（千本）家庭工作室 iOS 日常工具" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=2027c" />
   <link rel="icon" type="image/png" sizes="512x512" href="./assets/studio-icon.png?v=2027c" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=2027c" />
-  <meta name="theme-color" content="#FDE3CC" id="themeColorMeta" />
+  <meta name="theme-color" content="#D7D0C5" id="themeColorMeta" />
   <style>
     :root {
-      --ti-ink: #3A261E;
-      --ti-ink-strong: #241712;
-      --ti-muted: #765D4E;
-      --ti-faint: #A48F7E;
-      --ti-peach: #FDE3CC;
-      --ti-apricot: #F4C69B;
-      --ti-sunset: #EEB37E;
-      --ti-taupe: #BEB195;
-      --ti-taupe-light: #D9CAB3;
-      --ti-paper: #FFF8EE;
-      --ti-card: #FFFDF7;
-      --ti-gold: #F7C67E;
-      --ti-ochre: #ECB363;
-      --ti-butter: #F5EC9C;
-      --ti-sun-red: #D14A26;
-      --ti-cape-red: #C84B2F;
-      --ti-meadow: #479362;
-      --ti-sprout: #7CB361;
-      --ti-sky: #3C82B3;
-      --ti-navy: #274765;
-      --ti-font-body: "PingFang TC", "Noto Sans TC", "Hiragino Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
-      --ti-font-mono: ui-monospace, "SF Mono", "Menlo", "PingFang TC", monospace;
+      /* Unified Retro Zine & Creator Suitcase Palette (from reference banners) */
+      --zs-stone: #D7D0C5;
+      --zs-stone-deep: #C5BDB0;
+      --zs-paper: #EFEAE0;
+      --zs-card: #FAF8F3;
+      --zs-ink: #443E37;
+      --zs-ink-strong: #342F29;
+      --zs-muted: #766D62;
+      --zs-faint: #9E9589;
+      --zs-pill-dark: #4E4840;
+
+      /* Retro Pastel-Pop Swatch Accents */
+      --zs-pistachio: #A8C868;
+      --zs-honey: #F4CB78;
+      --zs-amber: #E5AE52;
+      --zs-terracotta: #C86042;
+      --zs-coral: #E07148;
+      --zs-teal: #6FBAB0;
+      --zs-sky: #68AED4;
+      --zs-navy: #2D4A68;
+
+      /* Vintage Leather Suitcase Tones */
+      --zs-leather: #946446;
+      --zs-leather-dark: #744C34;
+      --zs-leather-edge: #A87656;
+      --zs-leather-slot: #583826;
+      --zs-brass: #E6DDD0;
+
+      --zs-font-body: "PingFang TC", "Noto Sans TC", "Hiragino Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --zs-font-serif: "Georgia", "Times New Roman", "PingFang TC", serif;
+      --zs-font-mono: ui-monospace, "SF Mono", "Menlo", "PingFang TC", monospace;
     }
 
     :root[data-theme="dark"] {
-      --ti-ink: #F8ECD8;
-      --ti-ink-strong: #FFF5E5;
-      --ti-muted: #C7B49E;
-      --ti-faint: #968371;
-      --ti-peach: #3B2720;
-      --ti-apricot: #4E3228;
-      --ti-sunset: #663E2F;
-      --ti-taupe: #2C2520;
-      --ti-taupe-light: #3C322B;
-      --ti-paper: #231C18;
-      --ti-card: #2D241F;
+      --zs-stone: #1F1D1A;
+      --zs-stone-deep: #171513;
+      --zs-paper: #26231F;
+      --zs-card: #2F2B26;
+      --zs-ink: #F2EBE0;
+      --zs-ink-strong: #FFFBF4;
+      --zs-muted: #B9B0A2;
+      --zs-faint: #8A8175;
+      --zs-pill-dark: #453F38;
+      --zs-leather: #6E4932;
+      --zs-leather-dark: #4E3221;
+      --zs-leather-edge: #80573D;
+      --zs-leather-slot: #2C1B12;
+      --zs-brass: #C9BFA9;
     }
 
     *, *::before, *::after {
@@ -73,74 +85,58 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--ti-taupe);
+      background-color: var(--zs-stone);
     }
 
     body {
       margin: 0;
       min-height: 100dvh;
-      font-family: var(--ti-font-body);
-      color: var(--ti-ink);
+      font-family: var(--zs-font-body);
+      color: var(--zs-ink);
       -webkit-font-smoothing: antialiased;
       display: flex;
       justify-content: center;
-      /* Image 1 warm taupe architectural framing on wider screens */
-      background-color: var(--ti-taupe);
+      background-color: var(--zs-stone);
       background-image:
-        radial-gradient(circle at 18% 12%, rgba(253, 227, 204, 0.4) 0%, transparent 45%),
-        linear-gradient(180deg, var(--ti-taupe-light) 0%, var(--ti-taupe) 100%);
+        radial-gradient(circle at 50% 18%, rgba(250, 248, 243, 0.34) 0%, transparent 55%),
+        radial-gradient(rgba(68, 62, 55, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 14px 14px;
     }
 
-    .storybook-shell {
+    .studio-shell {
       width: 100%;
-      max-width: min(100%, 484px);
-      min-width: 0;
+      max-width: 500px;
       min-height: 100dvh;
-      background: var(--ti-paper);
+      background: var(--zs-paper);
       position: relative;
       display: flex;
       flex-direction: column;
       overflow-x: clip;
     }
 
-    /* Subtle right taupe architectural spine stripe echoing Image 1's right sidebar */
-    .storybook-shell::after {
-      content: "";
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 10px;
-      right: max(0px, calc(50% - 242px));
-      background: linear-gradient(180deg, var(--ti-taupe-light) 0%, var(--ti-taupe) 100%);
-      border-left: 1.5px solid rgba(58, 38, 30, 0.22);
-      pointer-events: none;
-      z-index: 15;
+    @media (min-width: 540px) {
+      body { padding: 18px 14px 28px; }
+      .studio-shell {
+        min-height: calc(100dvh - 46px);
+        border: 3px solid var(--zs-ink);
+        border-radius: 26px;
+        box-shadow: 8px 8px 0 rgba(68, 62, 55, 0.24);
+      }
+      .zine-header {
+        border-radius: 23px 23px 0 0;
+      }
     }
 
-    @media (min-width: 530px) {
-      body { padding: 16px 14px 24px; }
-      .storybook-shell {
-        min-height: calc(100dvh - 40px);
-        border: 2.5px solid var(--ti-ink);
-        border-radius: 24px;
-        box-shadow: 7px 7px 0 rgba(58, 38, 30, 0.28);
-      }
-      .sunset-banner {
-        border-radius: 21.5px 21.5px 0 0;
-      }
-      .storybook-shell::after { display: none; }
-    }
-
-    /* 1. Sunset Peach Sky Banner + Giant Golden Robot + Meadow Hills (Image 1 Homage) */
-    .sunset-banner {
+    /* 1. Retro Stone & Taipei Rainbow Header with White Die-Cut Ribbon */
+    .zine-header {
       position: relative;
-      padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 34px;
-      background: linear-gradient(180deg, var(--ti-peach) 0%, var(--ti-apricot) 85%, var(--ti-sunset) 100%);
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 24px;
+      background: linear-gradient(180deg, var(--zs-stone) 0%, var(--zs-paper) 100%);
       overflow: hidden;
+      border-bottom: 2.5px solid var(--zs-ink);
     }
 
-    /* Painted sunset clouds & red sun */
-    .sunset-decor {
+    .header-backdrop-svg {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -148,9 +144,68 @@
       pointer-events: none;
     }
 
-    .sunset-header-row {
+    .ghost-stamp-row {
+      position: absolute;
+      top: 6px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      font-family: var(--zs-font-serif);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      color: var(--zs-ink);
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* White Die-Cut Sticker Capsule Ribbon inside Header */
+    .ribbon-wrapper {
       position: relative;
       z-index: 2;
+      margin-top: 16px;
+    }
+
+    .ribbon-popout {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 16px;
+      margin-bottom: -4px;
+      padding: 3px 14px 5px;
+      background: var(--zs-card);
+      border: 2.5px solid var(--zs-ink);
+      border-bottom: none;
+      border-radius: 13px 13px 0 0;
+      font-family: var(--zs-font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--zs-ink-strong);
+      z-index: 3;
+    }
+
+    .ribbon-popout::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 6px;
+      background: var(--zs-card);
+    }
+
+    .ribbon-bar {
+      position: relative;
+      z-index: 2;
+      background: var(--zs-card);
+      border: 2.5px solid var(--zs-ink);
+      border-radius: 18px;
+      box-shadow: 4px 4px 0 rgba(68, 62, 55, 0.22);
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -160,19 +215,19 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
       flex: 1;
     }
 
+    /* Animated Smiling Golden Propeller Robot Logo */
     .giant-robot-avatar {
       width: 48px;
       height: 48px;
       flex-shrink: 0;
-      filter: drop-shadow(0 2px 0 rgba(58, 38, 30, 0.22));
+      filter: drop-shadow(0 2px 0 rgba(68, 62, 55, 0.2));
       transform-origin: 50% 88%;
-      animation: robotRock 2.8s ease-in-out infinite;
-      will-change: transform;
+      animation: robotRock 2.9s ease-in-out infinite;
     }
 
     .robot-propeller {
@@ -181,21 +236,15 @@
       animation: propellerWiggle 1.4s ease-in-out infinite;
     }
 
-    .sunset-sun-wiggle {
+    .sun-wiggle {
       transform-box: fill-box;
       transform-origin: 50% 60%;
       animation: sunRock 3.4s ease-in-out infinite;
     }
 
-    .sunset-cloud-drift {
-      transform-box: fill-box;
-      transform-origin: 50% 50%;
-      animation: cloudFloat 5.6s ease-in-out infinite;
-    }
-
     @keyframes robotRock {
-      0%, 100% { transform: rotate(-6deg) translateY(0px); }
-      50% { transform: rotate(6deg) translateY(-1.6px); }
+      0%, 100% { transform: rotate(-5.5deg) translateY(0px); }
+      50% { transform: rotate(5.5deg) translateY(-1.6px); }
     }
 
     @keyframes propellerWiggle {
@@ -204,22 +253,8 @@
     }
 
     @keyframes sunRock {
-      0%, 100% { transform: rotate(-9deg) translateY(0px); }
-      50% { transform: rotate(9deg) translateY(-2.4px); }
-    }
-
-    @keyframes cloudFloat {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(3px); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .giant-robot-avatar,
-      .robot-propeller,
-      .sunset-sun-wiggle,
-      .sunset-cloud-drift {
-        animation: none;
-      }
+      0%, 100% { transform: rotate(-8deg) translateY(0px); }
+      50% { transform: rotate(8deg) translateY(-2px); }
     }
 
     .brand-copy {
@@ -227,37 +262,39 @@
       flex: 1;
     }
 
-    .brand-kicker {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(255, 253, 247, 0.84);
-      border: 1.5px solid var(--ti-ink);
-      font-family: var(--ti-font-mono);
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--ti-ink);
-      margin-bottom: 3px;
-    }
-
-    :root[data-theme="dark"] .brand-kicker {
-      background: rgba(35, 28, 24, 0.78);
-    }
-
     .brand-title {
       margin: 0;
-      font-size: clamp(19px, 5vw, 22px);
+      font-size: clamp(18px, 4.8vw, 21px);
       font-weight: 900;
       line-height: 1.15;
-      color: var(--ti-ink-strong);
+      color: var(--zs-ink-strong);
       letter-spacing: -0.02em;
     }
 
-    .brand-tagline {
-      margin: 2px 0 0;
-      font-size: 12px;
+    .brand-sub-row {
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .espresso-chip {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--zs-pill-dark);
+      color: #FAF8F3;
+      font-size: 10px;
       font-weight: 700;
-      color: var(--ti-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .brand-tagline {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--zs-muted);
     }
 
     .header-actions {
@@ -267,108 +304,98 @@
       flex-shrink: 0;
     }
 
-    .story-icon-btn {
+    .icon-btn {
       width: 36px;
       height: 36px;
       border-radius: 999px;
-      background: var(--ti-card);
-      border: 2px solid var(--ti-ink);
-      box-shadow: 2px 2px 0 rgba(58, 38, 30, 0.35);
-      color: var(--ti-ink);
+      background: var(--zs-paper);
+      border: 2px solid var(--zs-ink);
+      box-shadow: 2px 2px 0 rgba(68, 62, 55, 0.25);
+      color: var(--zs-ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       cursor: pointer;
       padding: 0;
+      transition: transform 110ms ease;
     }
 
-    .story-icon-btn--yt {
-      color: var(--ti-sun-red);
-    }
+    .icon-btn:active { transform: translate(1.5px, 1.5px); }
+    .icon-btn--yt { color: var(--zs-terracotta); }
+    :root[data-theme="dark"] .icon-btn--yt { color: #FF8266; }
+    .icon-btn svg { width: 16px; height: 16px; display: block; }
 
-    :root[data-theme="dark"] .story-icon-btn--yt {
-      color: #FF7A66;
-    }
-
-    .story-icon-btn:active { transform: translate(1.5px, 1.5px); }
-    .story-icon-btn svg { width: 16px; height: 16px; display: block; }
-
-    /* Rolling Emerald Meadow Hills Transition */
-    .meadow-hills {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      width: 100%;
-      height: 28px;
-      display: block;
+    /* Retro 3-color micro bar tucked under ribbon */
+    .rainbow-micro-strip {
+      position: relative;
       z-index: 2;
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 0 4px;
     }
 
-    /* Main Content */
-    .story-main {
+    .rainbow-micro-strip span {
+      height: 6px;
+      border-radius: 999px;
+      display: block;
+      border: 1px solid rgba(68, 62, 55, 0.35);
+    }
+
+    /* Main Content Container */
+    .studio-main {
       flex: 1;
       width: 100%;
       min-width: 0;
-      padding: 14px 18px calc(86px + env(safe-area-inset-bottom, 0px)) 14px;
+      padding: 14px 15px calc(88px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
     }
 
-    /* 2. Storybook WakeMotto Promo Card */
-    .hero-story-card {
+    /* 2. Featured WakeMotto Bento Swatch Promo Card */
+    .bento-hero {
       position: relative;
-      background: var(--ti-card);
-      border: 2px solid var(--ti-ink);
+      background: var(--zs-card);
+      border: 2.5px solid var(--zs-ink);
       border-radius: 20px;
-      box-shadow: 4px 4px 0 var(--ti-taupe);
-      padding: 12px;
+      box-shadow: 5px 5px 0 rgba(68, 62, 55, 0.22);
+      padding: 12px 12px 12px 10px;
       display: flex;
       align-items: stretch;
-      gap: 13px;
+      gap: 11px;
     }
 
-    :root[data-theme="dark"] .hero-story-card {
-      box-shadow: 4px 4px 0 #140F0D;
+    /* Left 5-square retro swatch rail from Image 1 */
+    .swatch-rail {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 2px 8px 2px 0;
+      border-right: 1.5px solid rgba(68, 62, 55, 0.18);
+      flex-shrink: 0;
     }
 
-    /* Red-and-white striped circus awning bookmark tab (Image 1 bottom motif) */
-    .circus-ribbon {
-      position: absolute;
-      top: -9px;
-      right: 16px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: repeating-linear-gradient(135deg, var(--ti-sun-red) 0 8px, #FFFDF7 8px 15px);
-      border: 2px solid var(--ti-ink);
-      box-shadow: 2px 2px 0 rgba(58, 38, 30, 0.35);
-      z-index: 3;
-    }
-
-    .circus-ribbon span {
-      display: inline-block;
-      background: var(--ti-sun-red);
-      color: #FFFDF7;
-      padding: 0 5px;
+    .swatch-sq {
+      width: 14px;
+      height: 14px;
       border-radius: 4px;
-      font-family: var(--ti-font-mono);
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      border: 1.5px solid var(--zs-ink);
     }
 
     .hero-video-frame {
       position: relative;
-      width: 100px;
-      height: 178px;
+      width: 96px;
+      height: 170px;
       align-self: center;
-      border-radius: 14px;
+      border-radius: 13px;
       overflow: hidden;
-      border: 2.2px solid var(--ti-ink);
-      box-shadow: 3px 3px 0 var(--ti-gold);
-      background: #241712 url('./assets/wakemotto-promo-poster.jpg?v=2027') center / cover no-repeat;
+      border: 2.2px solid var(--zs-ink);
+      box-shadow: 3px 3px 0 var(--zs-honey);
+      background: #221D19 url('./assets/wakemotto-promo-poster.jpg?v=2027') center / cover no-repeat;
       flex-shrink: 0;
       cursor: pointer;
     }
@@ -380,9 +407,9 @@
       top: 6px; left: 6px;
       padding: 2px 6px;
       border-radius: 999px;
-      background: rgba(58, 38, 30, 0.84);
-      color: #FFFDF7;
-      font-family: var(--ti-font-mono);
+      background: rgba(52, 47, 41, 0.85);
+      color: #FAF8F3;
+      font-family: var(--zs-font-mono);
       font-size: 9px;
       font-weight: 700;
       display: inline-flex;
@@ -391,16 +418,16 @@
       pointer-events: none;
     }
 
-    .rec-dot { width: 5.5px; height: 5.5px; border-radius: 999px; background: var(--ti-gold); }
+    .rec-dot { width: 5.5px; height: 5.5px; border-radius: 999px; background: var(--zs-honey); }
 
     .hero-video-mute {
       position: absolute;
       right: 6px; bottom: 8px;
       width: 26px; height: 26px;
       border-radius: 999px;
-      background: rgba(58, 38, 30, 0.82);
-      border: 1.5px solid #FFFDF7;
-      color: #FFFDF7;
+      background: rgba(52, 47, 41, 0.84);
+      border: 1.5px solid #FAF8F3;
+      color: #FAF8F3;
       padding: 0;
       display: inline-flex;
       align-items: center;
@@ -416,13 +443,13 @@
       position: absolute;
       left: 0; right: 0; bottom: 0;
       height: 3.5px;
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.24);
     }
 
     .hero-video-progress-bar {
       width: 0%;
       height: 100%;
-      background: var(--ti-gold);
+      background: var(--zs-honey);
       transition: width 120ms linear;
     }
 
@@ -432,153 +459,130 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 4px 2px 2px 0;
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .pick-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--zs-terracotta);
+      color: #FAF8F3;
+      font-family: var(--zs-font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      border: 1.5px solid var(--zs-ink);
     }
 
     .hero-video-title {
-      margin: 0 0 6px;
-      font-size: 19px;
+      margin: 0 0 5px;
+      font-size: 18px;
       font-weight: 900;
       line-height: 1.2;
-      color: var(--ti-ink-strong);
+      color: var(--zs-ink-strong);
     }
 
     .hero-video-desc {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 500;
       line-height: 1.5;
-      color: var(--ti-ink);
+      color: var(--zs-ink);
     }
 
-    .hero-desc-red {
-      color: var(--ti-sun-red);
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
+    .hero-desc-red { color: var(--zs-terracotta); font-weight: 800; white-space: nowrap; }
     .hero-desc-bold {
-      color: var(--ti-ink-strong);
+      color: var(--zs-ink-strong);
       font-weight: 900;
-      text-decoration: underline wavy var(--ti-ochre);
-      text-underline-offset: 3px;
+      background: rgba(244, 203, 120, 0.55);
+      padding: 0 3px;
+      border-radius: 4px;
       white-space: nowrap;
     }
+    .hero-desc-blue { color: #2D679B; font-weight: 800; white-space: nowrap; }
+    :root[data-theme="dark"] .hero-desc-red { color: #FF8A6C; }
+    :root[data-theme="dark"] .hero-desc-bold { background: rgba(244, 203, 120, 0.24); }
+    :root[data-theme="dark"] .hero-desc-blue { color: #82C9FF; }
 
-    .hero-desc-blue {
-      color: #2568A6;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    :root[data-theme="dark"] .hero-desc-red { color: #FF876A; }
-    :root[data-theme="dark"] .hero-desc-blue { color: #7CC5FF; }
-
-    .hero-video-actions {
+    .hero-actions {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 9px;
     }
 
-    .cta-honey {
+    .btn-honey {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 999px;
-      background: linear-gradient(180deg, var(--ti-butter) 0%, var(--ti-gold) 100%);
-      border: 2px solid var(--ti-ink);
-      box-shadow: 2.5px 2.5px 0 var(--ti-ink);
-      color: #241712;
+      background: linear-gradient(180deg, #F8DB8F 0%, var(--zs-honey) 100%);
+      border: 2px solid var(--zs-ink);
+      box-shadow: 2.5px 2.5px 0 var(--zs-ink);
+      color: #342F29;
       font-size: 12px;
       font-weight: 800;
       text-decoration: none;
       white-space: nowrap;
+      transition: transform 110ms ease, box-shadow 110ms ease;
     }
 
-    .cta-honey:active { transform: translate(1.5px, 1.5px); box-shadow: 1px 1px 0 var(--ti-ink); }
-    .cta-honey svg { width: 11px; height: 11px; display: block; }
+    .btn-honey:active { transform: translate(1.5px, 1.5px); box-shadow: 1px 1px 0 var(--zs-ink); }
+    .btn-honey svg { width: 11px; height: 11px; display: block; }
 
-    .secondary-pill {
+    .btn-ghost {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: var(--ti-peach);
-      border: 1.6px solid var(--ti-ink);
-      color: var(--ti-ink);
-      font-family: var(--ti-font-body);
+      background: var(--zs-paper);
+      border: 1.6px solid var(--zs-ink);
+      color: var(--zs-ink);
+      font-family: var(--zs-font-body);
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .secondary-pill svg { width: 11px; height: 11px; display: block; }
+    .btn-ghost svg { width: 11px; height: 11px; display: block; }
 
-    /* 3. Storybook Bookmark Filter Strip (2 clean wrapped rows, zero right-edge clipping) */
-    .filter-strip {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      padding: 2px 2px 4px;
-    }
-
-    .tab-btn {
-      flex-shrink: 0;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--ti-card);
-      border: 1.8px solid var(--ti-ink);
-      color: var(--ti-ink);
-      font-family: var(--ti-font-body);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .tab-btn[aria-pressed="true"] {
-      background: var(--ti-meadow);
-      color: #FFFDF7;
-      border-color: var(--ti-ink);
-      box-shadow: 2.5px 2.5px 0 var(--ti-ink);
-    }
-
-    /* Section Head */
+    /* =========================================================================
+       3. THE STAR FEATURE — INTERACTIVE CREATOR'S SUITCASE (7 APPS PULL-OUT!)
+       ========================================================================= */
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin: 2px 0 -4px;
+      margin-bottom: 10px;
     }
 
     .section-title {
       margin: 0;
       font-size: 18px;
       font-weight: 900;
-      color: var(--ti-ink-strong);
+      color: var(--zs-ink-strong);
       display: inline-flex;
       align-items: center;
       gap: 7px;
     }
 
-    .sun-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
-      background: var(--ti-sun-red);
-      border: 1.8px solid var(--ti-ink);
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background: var(--zs-terracotta);
+      border: 1.8px solid var(--zs-ink);
       display: inline-block;
     }
 
@@ -588,263 +592,736 @@
       gap: 5px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: var(--ti-card);
-      border: 1.6px solid var(--ti-ink);
-      font-family: var(--ti-font-mono);
+      background: var(--zs-card);
+      border: 1.8px solid var(--zs-ink);
+      font-family: var(--zs-font-mono);
       font-size: 10px;
-      font-weight: 700;
-      color: var(--ti-meadow);
+      font-weight: 800;
+      color: var(--zs-ink);
     }
-
-    :root[data-theme="dark"] .status-chip { color: #8FE088; }
 
     .live-dot {
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: var(--ti-sprout);
-      border: 1.2px solid var(--ti-ink);
+      background: var(--zs-pistachio);
+      border: 1.3px solid var(--zs-ink);
     }
 
-    /* 4. Storybook App Cards */
-    .app-list {
+    /* Suitcase Assembly */
+    .suitcase-scene {
+      position: relative;
+      padding-top: 10px;
+    }
+
+    /* Top miniature hanging studio spotlight lamp */
+    .suitcase-lamp {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      width: 46px;
+      height: 24px;
+      pointer-events: none;
+    }
+
+    /* Upper Open Suitcase Lid — Pistachio Green Stage + Spotlight Beam */
+    .suitcase-lid {
+      position: relative;
+      background: var(--zs-leather);
+      border: 3px solid var(--zs-ink);
+      border-bottom-width: 2px;
+      border-radius: 20px 20px 8px 8px;
+      padding: 12px 12px 10px;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.14);
+      z-index: 3;
+    }
+
+    .suitcase-lid-inner {
+      position: relative;
+      min-height: 214px;
+      border-radius: 12px;
+      border: 2.2px solid var(--zs-ink);
+      background: linear-gradient(180deg, #9AC05A 0%, var(--zs-pistachio) 74%, #B5D27B 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      transition: background 260ms ease;
+    }
+
+    :root[data-theme="dark"] .suitcase-lid-inner {
+      background: linear-gradient(180deg, #577130 0%, #6B883C 75%, #779447 100%);
+    }
+
+    /* Overhead cone spotlight beam inside lid */
+    .suitcase-spotlight {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 82%;
+      height: 112%;
+      background: linear-gradient(180deg, rgba(255, 250, 218, 0.56) 0%, rgba(255, 250, 218, 0.18) 55%, rgba(255, 250, 218, 0) 100%);
+      clip-path: polygon(41% 0%, 59% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 260ms ease, transform 260ms ease;
+    }
+
+    .suitcase-scene.has-pulled .suitcase-spotlight {
+      opacity: 0.92;
+      transform: translateX(-50%) scaleX(1.12);
+    }
+
+    /* Idle Stage inside Lid (Moon, Stars, Rolling Cream Hills & Waving Mascots) */
+    .lid-idle-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      transition: opacity 220ms ease, transform 260ms ease;
     }
 
-    .app-card {
-      background: var(--ti-card);
-      border: 2px solid var(--ti-ink);
-      border-radius: 18px;
-      box-shadow: 3.5px 3.5px 0 var(--ti-taupe);
-      padding: 10px 11px;
+    .suitcase-scene.has-pulled .lid-idle-stage {
+      opacity: 0;
+      transform: scale(0.92) translateY(-10px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .lid-mascots-svg {
+      width: 100%;
+      max-width: 310px;
+      height: 126px;
+      display: block;
+    }
+
+    .lid-prompt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(250, 248, 243, 0.95);
+      border: 2px solid #443E37;
+      box-shadow: 2px 2px 0 rgba(68, 62, 55, 0.28);
+      color: #342F29;
+      font-size: 12px;
+      font-weight: 800;
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    /* THE PULLED-OUT APP COLLECTOR CARD (Physically draws UP out of the suitcase seam!) */
+    .pulled-card-stage {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      display: none;
+    }
+
+    .suitcase-scene.has-pulled .pulled-card-stage {
+      display: block;
+    }
+
+    .pulled-card {
+      position: relative;
+      background: var(--zs-card);
+      border: 2.5px solid #443E37;
+      border-radius: 16px;
+      box-shadow: 0 12px 22px rgba(52, 47, 41, 0.28), 4px 4px 0 #443E37;
+      padding: 11px 12px 12px;
+      color: var(--zs-ink);
+      transform-origin: 50% 100%;
+    }
+
+    /* Spring pull-out animation from inside the suitcase hinge! */
+    .pulled-card.is-drawing {
+      animation: drawFromSuitcase 480ms cubic-bezier(0.22, 1.24, 0.36, 1) forwards;
+    }
+
+    @keyframes drawFromSuitcase {
+      0% {
+        opacity: 0;
+        transform: translateY(96px) scale(0.76) rotate(-3deg);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(-7px) scale(1.02) rotate(0.8deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    /* Little pull-tab notch at top of collector card (like a physical file/cartridge tab!) */
+    .pulled-tab-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pulled-serial-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--zs-pill-dark);
+      color: #FAF8F3;
+      font-family: var(--zs-font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .pulled-serial-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--zs-honey);
+    }
+
+    .pulled-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pulled-mini-btn {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--zs-paper);
+      border: 1.6px solid var(--zs-ink);
+      color: var(--zs-ink);
+      font-family: var(--zs-font-body);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pulled-mini-btn:hover { background: var(--zs-honey); color: #342F29; }
+
+    .pulled-body {
       display: flex;
       align-items: center;
       gap: 11px;
-      transition: transform 110ms ease;
     }
 
-    :root[data-theme="dark"] .app-card {
-      box-shadow: 3.5px 3.5px 0 #140F0D;
-    }
-
-    .app-card[hidden] { display: none; }
-    .app-card:hover { transform: translate(-1px, -1px); }
-
-    .app-card-main {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .story-plate {
-      width: 50px;
-      height: 58px;
-      border-radius: 13px;
-      border: 2px solid var(--ti-ink);
+    .pulled-plate {
+      width: 76px;
+      height: 94px;
+      border-radius: 12px;
+      border: 2.2px solid #342F29;
+      box-shadow: 3px 3px 0 rgba(52, 47, 41, 0.25);
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 4px 5px;
-      flex-shrink: 0;
+      padding: 7px 6px 9px;
       position: relative;
+      transition: background-color 220ms ease;
     }
 
-    .story-plate::after {
+    .pulled-plate::after {
       content: "";
       position: absolute;
-      inset: 3px;
-      border-radius: 9px;
-      border: 1px dashed rgba(58, 38, 30, 0.28);
+      inset: 4px;
+      border-radius: 8px;
+      border: 1.2px dashed rgba(52, 47, 41, 0.28);
       pointer-events: none;
     }
 
-    .story-plate--gold { background: var(--ti-gold); color: #241712; }
-    .story-plate--navy { background: var(--ti-navy); color: var(--ti-butter); }
-    .story-plate--apricot { background: #F4A278; color: #241712; }
-    .story-plate--sprout { background: var(--ti-sprout); color: #241712; }
-    .story-plate--sky { background: #5CA4D1; color: #FFFDF7; }
-    .story-plate--espresso { background: #3A261E; color: var(--ti-gold); }
-    .story-plate--butter { background: var(--ti-butter); color: #241712; }
-
-    .story-serial {
-      font-family: var(--ti-font-mono);
-      font-size: 9px;
+    .pulled-plate-num {
+      font-family: var(--zs-font-mono);
+      font-size: 9.5px;
       font-weight: 800;
       line-height: 1;
+      opacity: 0.85;
     }
 
-    .story-icon { width: 30px; height: 30px; }
-    .story-icon svg { width: 100%; height: 100%; display: block; }
+    .pulled-plate-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-    .app-info {
+    .pulled-plate-icon svg { width: 100%; height: 100%; display: block; }
+
+    .pulled-copy {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
     }
 
-    .app-name {
+    .pulled-name {
       margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ti-ink-strong);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--zs-ink-strong);
     }
 
-    .app-pitch {
+    .pulled-pitch {
       margin: 0;
-      font-size: 12px;
-      color: var(--ti-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--zs-muted);
     }
 
-    .app-devices {
-      font-family: var(--ti-font-mono);
+    .pulled-devices {
+      font-family: var(--zs-font-mono);
       font-size: 10px;
-      color: var(--ti-faint);
+      font-weight: 700;
+      color: var(--zs-faint);
     }
 
-    .app-actions {
+    .pulled-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .pulled-doc-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--zs-paper);
+      border: 1.6px solid var(--zs-ink);
+      color: var(--zs-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Suitcase Hinge Seam (between open lid & lower 8-compartment tray) */
+    .suitcase-hinge {
+      height: 10px;
+      background: linear-gradient(180deg, #4B301F 0%, #6A442E 50%, #3E2618 100%);
+      border-left: 3px solid var(--zs-ink);
+      border-right: 3px solid var(--zs-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 38px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .hinge-rivet {
+      width: 28px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--zs-brass);
+      border: 1.5px solid var(--zs-ink);
+    }
+
+    /* Lower Open Leather Tray — Holds All 7 Apps + 1 Shuffle Slot in a 4×2 Fitted Velvet Grid */
+    .suitcase-tray {
+      position: relative;
+      background: linear-gradient(180deg, var(--zs-leather-dark) 0%, var(--zs-leather) 100%);
+      border: 3px solid var(--zs-ink);
+      border-top: none;
+      border-radius: 0 0 18px 18px;
+      padding: 12px 10px 14px;
+      box-shadow: 0 8px 0 rgba(68, 62, 55, 0.20);
+      z-index: 4;
+    }
+
+    .tray-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    /* Each Recessed Compartment in the Suitcase */
+    .tray-well {
+      background: var(--zs-leather-slot);
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.38);
+      position: relative;
+    }
+
+    .tray-well::after {
+      content: "已抽出";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      text-align: center;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: rgba(244, 203, 120, 0.72);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tray-well--shuffle::after {
+      content: "";
+    }
+
+    /* The Physical App Cartridge Tile sitting inside the well */
+    .app-tile {
+      width: 100%;
+      border: 2px solid #342F29;
+      border-radius: 9px;
+      padding: 7px 4px 6px;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
+      align-items: center;
+      justify-content: center;
       gap: 4px;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+      font-family: var(--zs-font-body);
+      color: #342F29;
+      box-shadow: 0 3px 0 rgba(34, 24, 18, 0.55);
+      transition: transform 280ms cubic-bezier(0.22, 1.32, 0.36, 1), box-shadow 240ms ease, filter 200ms ease;
+    }
+
+    .app-tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 7px 0 rgba(34, 24, 18, 0.45);
+    }
+
+    .app-tile:active {
+      transform: translateY(-1px) scale(0.97);
+    }
+
+    /* PULLED-OUT STATE for the selected slot in the suitcase! */
+    .app-tile.is-pulled {
+      transform: translateY(-12px) scale(1.06) rotate(-2deg);
+      box-shadow: 0 12px 14px rgba(34, 24, 18, 0.48), 0 0 0 3px #FAF8F3;
+      z-index: 6;
+    }
+
+    .app-tile-num {
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      font-family: var(--zs-font-mono);
+      font-size: 8px;
+      font-weight: 800;
+      opacity: 0.72;
+    }
+
+    .app-tile-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .app-tile-icon svg { width: 100%; height: 100%; display: block; }
+
+    .app-tile-label {
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* 7 Distinct Retro Swatch Colors + 1 Mystery Shuffle Slot */
+    .tile--honey { background: var(--zs-honey); color: #342F29; }
+    .tile--navy { background: var(--zs-navy); color: #FAF8F3; }
+    .tile--coral { background: var(--zs-coral); color: #FAF8F3; }
+    .tile--pistachio { background: var(--zs-pistachio); color: #342F29; }
+    .tile--sky { background: var(--zs-sky); color: #FAF8F3; }
+    .tile--espresso { background: #3A352F; color: var(--zs-honey); }
+    .tile--teal { background: var(--zs-teal); color: #342F29; }
+    .tile--shuffle {
+      background: repeating-linear-gradient(135deg, #FAF8F3 0 8px, #EFEAE0 8px 16px);
+      color: #443E37;
+    }
+
+    /* Suitcase Front Leather Edge, Twin Brass Clasps & Bottom Handle */
+    .suitcase-front-lip {
+      position: relative;
+      height: 18px;
+      margin: -3px 6px 0;
+      background: var(--zs-leather-edge);
+      border: 2.5px solid var(--zs-ink);
+      border-radius: 0 0 11px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 54px;
+      z-index: 3;
+    }
+
+    .brass-clasp {
+      width: 20px;
+      height: 14px;
+      border-radius: 4px;
+      background: var(--zs-brass);
+      border: 2px solid var(--zs-ink);
+      margin-top: -4px;
+    }
+
+    .suitcase-handle {
+      width: 78px;
+      height: 20px;
+      margin: -2px auto 0;
+      border: 5px solid var(--zs-ink);
+      border-top: none;
+      border-radius: 0 0 24px 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Collapsible Quick All-7 List Below Suitcase (Collapsed by default!) */
+    .quick-accordion-toggle {
+      width: 100%;
+      background: var(--zs-card);
+      border: 2.2px solid var(--zs-ink);
+      border-radius: 16px;
+      box-shadow: 3.5px 3.5px 0 rgba(68, 62, 55, 0.18);
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--zs-ink-strong);
+      font-family: var(--zs-font-body);
+      transition: transform 110ms ease, background-color 140ms ease;
+    }
+
+    .quick-accordion-toggle:active {
+      transform: translate(1.5px, 1.5px);
+    }
+
+    .quick-accordion-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15.5px;
+      font-weight: 900;
+    }
+
+    .quick-accordion-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--zs-paper);
+      border: 1.6px solid var(--zs-ink);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--zs-ink);
+      white-space: nowrap;
+    }
+
+    .quick-accordion-chevron {
+      display: inline-block;
+      transition: transform 200ms ease;
+    }
+
+    .quick-accordion-toggle[aria-expanded="true"] .quick-accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .quick-app-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quick-app-list[hidden] {
+      display: none;
+    }
+
+    .quick-row {
+      background: var(--zs-card);
+      border: 2px solid var(--zs-ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 rgba(68, 62, 55, 0.18);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 110ms ease, border-color 150ms ease;
+    }
+
+    .quick-row.is-active {
+      border-color: var(--zs-terracotta);
+      box-shadow: 3px 3px 0 var(--zs-terracotta);
+    }
+
+    .quick-row-trigger {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .quick-swatch {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid #342F29;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    .app-dl-btn {
+    .quick-swatch svg { width: 22px; height: 22px; display: block; }
+
+    .quick-info { flex: 1; min-width: 0; }
+    .quick-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--zs-ink-strong);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quick-pitch {
+      margin: 1px 0 0;
+      font-size: 11.5px;
+      color: var(--zs-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quick-dl {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 6px 10px;
+      gap: 3px;
+      padding: 5px 9px;
       border-radius: 999px;
-      background: linear-gradient(180deg, var(--ti-butter) 0%, var(--ti-gold) 100%);
-      border: 1.8px solid var(--ti-ink);
-      box-shadow: 2px 2px 0 var(--ti-ink);
-      color: #241712;
-      font-size: 11px;
+      background: var(--zs-honey);
+      border: 1.8px solid #342F29;
+      box-shadow: 1.5px 1.5px 0 #342F29;
+      color: #342F29;
+      font-size: 10.5px;
       font-weight: 800;
       text-decoration: none;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .app-dl-btn svg { width: 10px; height: 10px; display: block; }
-
-    .app-doc-link {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--ti-meadow);
-      text-decoration: none;
-    }
-
-    :root[data-theme="dark"] .app-doc-link { color: #8FE088; }
-    .app-doc-link:hover { text-decoration: underline; }
-
-    /* 5. Meadow Hoops Mini-Game */
+    /* 4. Hoops Mini-Game */
     .hoops-card {
-      background: var(--ti-card);
-      border: 2px solid var(--ti-ink);
+      background: var(--zs-card);
+      border: 2.2px solid var(--zs-ink);
       border-radius: 18px;
-      box-shadow: 3.5px 3.5px 0 var(--ti-taupe);
+      box-shadow: 4px 4px 0 rgba(68, 62, 55, 0.2);
       overflow: hidden;
     }
 
-    :root[data-theme="dark"] .hoops-card { box-shadow: 3.5px 3.5px 0 #140F0D; }
-
     .hoops-bar {
-      background: linear-gradient(90deg, var(--ti-peach) 0%, var(--ti-apricot) 100%);
-      border-bottom: 1.8px solid var(--ti-ink);
+      background: var(--zs-stone);
+      border-bottom: 2px solid var(--zs-ink);
       padding: 7px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: var(--ti-font-mono);
+      font-family: var(--zs-font-mono);
       font-size: 10.5px;
       font-weight: 800;
-      color: var(--ti-ink);
+      color: var(--zs-ink);
     }
 
     .hoops-score {
       padding: 2px 9px;
       border-radius: 999px;
-      background: var(--ti-meadow);
-      color: #FFFDF7;
-      border: 1.6px solid var(--ti-ink);
+      background: var(--zs-pistachio);
+      color: #342F29;
+      border: 1.6px solid var(--zs-ink);
       font-size: 11px;
-      transition: transform 140ms ease;
+      font-weight: 900;
     }
 
-    .hoops-score.is-pop { transform: scale(1.14); }
     .hoops-best[hidden] { display: none; }
+    .hoops-canvas { display: block; width: 100%; height: 100px; touch-action: none; cursor: crosshair; outline: none; }
 
-    .hoops-canvas {
-      display: block;
-      width: 100%;
-      height: 102px;
-      touch-action: none;
-      cursor: crosshair;
-      outline: none;
-    }
-
-    /* 6. Illustrated Storybook Postcard Note */
+    /* 5. Simplified Studio Postcard Note (Large YouTube & Gmail Icon Buttons) */
     .postcard-note {
       position: relative;
-      background: linear-gradient(145deg, var(--ti-peach) 0%, var(--ti-card) 60%);
-      border: 2px solid var(--ti-ink);
+      background: var(--zs-card);
+      border: 2.2px solid var(--zs-ink);
       border-radius: 18px;
-      box-shadow: 4px 4px 0 var(--ti-taupe);
+      box-shadow: 4px 4px 0 rgba(68, 62, 55, 0.2);
       padding: 15px 16px;
     }
 
-    :root[data-theme="dark"] .postcard-note { box-shadow: 4px 4px 0 #140F0D; }
-
     .postcard-stamp {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 34px;
-      height: 34px;
+      top: 12px; right: 12px;
+      width: 34px; height: 34px;
       border-radius: 999px;
-      background: var(--ti-sun-red);
-      border: 2px solid var(--ti-ink);
-      color: #FFFDF7;
+      background: var(--zs-terracotta);
+      border: 2px solid var(--zs-ink);
+      color: #FAF8F3;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--ti-font-mono);
+      font-family: var(--zs-font-mono);
       font-size: 9px;
       font-weight: 900;
       transform: rotate(10deg);
     }
 
     .postcard-label {
-      font-family: var(--ti-font-mono);
+      font-family: var(--zs-font-mono);
       font-size: 10px;
       font-weight: 800;
-      color: var(--ti-sun-red);
+      color: var(--zs-terracotta);
       letter-spacing: 0.06em;
     }
-
-    :root[data-theme="dark"] .postcard-label { color: #FF9478; }
 
     .postcard-text {
       margin: 7px 40px 12px 0;
       font-size: 16px;
       font-weight: 800;
       line-height: 1.5;
-      color: var(--ti-ink);
+      color: var(--zs-ink-strong);
     }
 
     .postcard-links {
@@ -857,70 +1334,53 @@
       width: 52px;
       height: 52px;
       border-radius: 15px;
-      border: 2px solid var(--ti-ink);
-      box-shadow: 3px 3px 0 rgba(58, 38, 30, 0.35);
+      border: 2px solid var(--zs-ink);
+      box-shadow: 3px 3px 0 rgba(68, 62, 55, 0.28);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      transition: transform 110ms ease, box-shadow 110ms ease;
+      transition: transform 110ms ease;
     }
 
-    .postcard-icon-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 rgba(58, 38, 30, 0.35);
-    }
+    .postcard-icon-btn:active { transform: translate(2px, 2px); }
+    .postcard-icon-btn svg { width: 30px; height: 30px; display: block; }
+    .postcard-icon-btn--yt { background: var(--zs-terracotta); color: #FAF8F3; }
+    .postcard-icon-btn--gmail { background: var(--zs-paper); color: var(--zs-ink); }
 
-    .postcard-icon-btn svg {
-      width: 30px;
-      height: 30px;
-      display: block;
-    }
-
-    .postcard-icon-btn--yt {
-      background: var(--ti-sun-red);
-      color: #FFFDF7;
-    }
-
-    .postcard-icon-btn--gmail {
-      background: var(--ti-card);
-      color: var(--ti-ink);
-    }
-
-    /* 7. Footer */
+    /* 6. Footer & Bottom Bar */
     .studio-footer {
       text-align: center;
-      padding: 6px 4px;
+      padding: 4px 4px 8px;
       font-size: 12px;
-      color: var(--ti-muted);
+      color: var(--zs-muted);
     }
 
     .footer-ads-bar {
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 9px 12px;
-      border-radius: 13px;
-      background: var(--ti-card);
-      border: 1.8px solid var(--ti-ink);
+      border-radius: 12px;
+      background: var(--zs-card);
+      border: 1.8px solid var(--zs-ink);
       display: flex;
       align-items: center;
       justify-content: space-between;
       text-decoration: none;
-      color: var(--ti-ink);
-      font-family: var(--ti-font-mono);
+      color: var(--zs-ink);
+      font-family: var(--zs-font-mono);
       font-size: 11px;
       font-weight: 700;
     }
 
-    /* 8. Bottom Nav Bar */
     .tab-bar {
       position: fixed;
       left: 50%;
       bottom: 0;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 484px;
-      background: var(--ti-peach);
-      border-top: 2.5px solid var(--ti-ink);
+      max-width: 500px;
+      background: var(--zs-stone);
+      border-top: 2.5px solid var(--zs-ink);
       padding: 7px 12px calc(7px + env(safe-area-inset-bottom, 0px));
       z-index: 30;
       display: grid;
@@ -938,25 +1398,25 @@
       text-decoration: none;
       font-size: 12px;
       font-weight: 800;
-      color: var(--ti-ink);
+      color: var(--zs-ink);
       border: 1.8px solid transparent;
       white-space: nowrap;
     }
 
     .tab-bar-link.is-active {
-      background: var(--ti-card);
-      border-color: var(--ti-ink);
-      box-shadow: 2px 2px 0 var(--ti-ink);
+      background: var(--zs-card);
+      border-color: var(--zs-ink);
+      box-shadow: 2px 2px 0 rgba(68, 62, 55, 0.25);
     }
 
     .tab-bar-link svg { width: 17px; height: 17px; display: block; }
 
-    /* Video Lightbox */
+    /* Lightbox */
     .video-lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(36, 23, 18, 0.85);
+      background: rgba(34, 30, 26, 0.86);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -968,10 +1428,9 @@
     .video-lightbox-sheet {
       width: 100%;
       max-width: 360px;
-      background: var(--ti-paper);
-      border: 2.5px solid var(--ti-ink);
+      background: var(--zs-paper);
+      border: 2.5px solid var(--zs-ink);
       border-radius: 22px;
-      box-shadow: 6px 6px 0 rgba(36, 23, 18, 0.45);
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -979,130 +1438,134 @@
     }
 
     .video-lightbox-bar { display: flex; align-items: center; justify-content: space-between; }
-
     .video-lightbox-close {
-      width: 32px; height: 32px;
-      border-radius: 999px;
-      background: var(--ti-sun-red);
-      border: 2px solid var(--ti-ink);
-      color: #FFFDF7;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 32px; height: 32px; border-radius: 999px;
+      background: var(--zs-terracotta); border: 2px solid var(--zs-ink); color: #FAF8F3;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
-
     .video-lightbox-stage {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      max-height: min(68dvh, 560px);
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid var(--ti-ink);
-      background: #140F0D;
+      width: 100%; aspect-ratio: 9 / 16; max-height: min(68dvh, 560px);
+      border-radius: 14px; overflow: hidden; border: 2px solid var(--zs-ink); background: #141210;
     }
-
     .video-lightbox-player { width: 100%; height: 100%; object-fit: contain; display: block; }
-
     .video-lightbox-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     @media (max-width: 390px) {
-      .story-icon-btn { width: 34px; height: 34px; }
-      .header-actions { gap: 5px; }
-      .hero-video-frame { width: 98px; height: 174px; }
-      .hero-video-desc { font-size: 14.5px; }
+      .swatch-rail { display: none; }
+      .tray-grid { gap: 6px; }
+      .app-tile { padding: 6px 2px 5px; }
+      .app-tile-label { font-size: 9.5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .giant-robot-avatar, .robot-propeller, .sun-wiggle, .lid-prompt-pill, .pulled-card.is-drawing {
+        animation: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="storybook-shell">
-    <!-- 1. Sunset Peach Sky Banner + Meadow Hills -->
-    <header class="sunset-banner" id="top">
-      <!-- Sunset Smiling Red Sun & Apricot Cloud Ribbons SVG -->
-      <svg class="sunset-decor" viewBox="0 0 484 130" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <path d="M0 32 Q 70 18 145 34 T 300 28 T 484 36 L 484 52 Q 390 42 300 48 T 140 50 T 0 44 Z" fill="rgba(238, 179, 126, 0.48)"/>
-        <g transform="translate(-72 2)">
-          <g class="sunset-sun-wiggle">
-            <circle cx="418" cy="23" r="14" fill="#D14A26" stroke="#3A261E" stroke-width="1.8"/>
-            <circle cx="413.5" cy="21" r="1.25" fill="#FFFDF7"/>
-            <circle cx="422.5" cy="21" r="1.25" fill="#FFFDF7"/>
-            <path d="M414.5 25c1.7 1.8 5.3 1.8 7 0" stroke="#FFFDF7" stroke-width="1.4" stroke-linecap="round"/>
+  <div class="studio-shell">
+    <!-- 1. Retro Stone + Taipei Rainbow + White Die-Cut Ribbon Header -->
+    <header class="zine-header" id="top">
+      <div class="ghost-stamp-row" aria-hidden="true">
+        <span>iOS APPS</span>
+        <span>TAIPEI</span>
+        <span>FAMILY LAB</span>
+        <span>SHORTS</span>
+      </div>
+
+      <!-- Subtle Taipei 101 silhouette + 3-band muted retro rainbow + smiling sun -->
+      <svg class="header-backdrop-svg" viewBox="0 0 500 165" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <!-- Soft 3-band retro rainbow rising on right -->
+        <path d="M312 165 A 106 106 0 0 1 524 165" stroke="#A8C868" stroke-width="18" opacity="0.65"/>
+        <path d="M330 165 A 88 88 0 0 1 506 165" stroke="#F4CB78" stroke-width="18" opacity="0.65"/>
+        <path d="M348 165 A 70 70 0 0 1 488 165" stroke="#B86542" stroke-width="18" opacity="0.65"/>
+        <!-- Tone-on-tone Taipei 101 silhouette -->
+        <g fill="#B9B0A2" opacity="0.55">
+          <rect x="414" y="102" width="22" height="63"/>
+          <polygon points="417,102 414,88 436,88 433,102"/>
+          <polygon points="417,88 414,74 436,74 433,88"/>
+          <rect x="423" y="54" width="4" height="20"/>
+          <rect x="372" y="128" width="32" height="37"/>
+          <polygon points="367,128 388,113 409,128"/>
+        </g>
+        <!-- Smiling sunset sun peeking above ribbon (nested <g> so CSS rock preserves position!) -->
+        <g transform="translate(342 12)">
+          <g class="sun-wiggle">
+            <circle cx="16" cy="16" r="12" fill="#C86042" stroke="#443E37" stroke-width="1.8"/>
+            <circle cx="12.2" cy="14.5" r="1.2" fill="#FAF8F3"/>
+            <circle cx="19.8" cy="14.5" r="1.2" fill="#FAF8F3"/>
+            <path d="M13 18.2c1.5 1.6 4.5 1.6 6 0" stroke="#FAF8F3" stroke-width="1.35" stroke-linecap="round"/>
           </g>
-          <path class="sunset-cloud-drift" d="M376 36c0-5 5-9 11-9 2 0 4 .5 5.5 1.5C395 24 400 21 406 21c7 0 13 4.5 14 10.5 4 .5 7 3.5 7 7.5 0 4.2-3.5 7.5-8 7.5h-35c-4.5 0-8-3-8-7.5Z" fill="#FFFDF7" stroke="#3A261E" stroke-width="1.8" stroke-linejoin="round"/>
         </g>
       </svg>
 
-      <div class="sunset-header-row">
-        <div class="brand-group">
-          <!-- Smiling Golden Propeller Giant Robot Avatar (Image 1 Homage) -->
-          <svg class="giant-robot-avatar" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Red propeller on top -->
-            <g class="robot-propeller">
-              <path d="M32 14V8" stroke="#3A261E" stroke-width="2.4" stroke-linecap="round"/>
-              <ellipse cx="23.5" cy="8.5" rx="8.2" ry="3.1" transform="rotate(-7 23.5 8.5)" fill="#D14A26" stroke="#3A261E" stroke-width="1.9"/>
-              <ellipse cx="40.5" cy="8.5" rx="8.2" ry="3.1" transform="rotate(7 40.5 8.5)" fill="#D14A26" stroke="#3A261E" stroke-width="1.9"/>
-            </g>
-            <!-- Clear smiling dome head -->
-            <path d="M19.5 28.5a12.5 12.5 0 0 1 25 0H19.5Z" fill="#FFFDF7" stroke="#3A261E" stroke-width="2.3" stroke-linejoin="round"/>
-            <circle cx="26.4" cy="21" r="1.65" fill="#3A261E"/>
-            <circle cx="37.6" cy="21" r="1.65" fill="#3A261E"/>
-            <circle cx="23.8" cy="24.3" r="1.7" fill="#F4A278" opacity="0.88"/>
-            <circle cx="40.2" cy="24.3" r="1.7" fill="#F4A278" opacity="0.88"/>
-            <path d="M28.6 23.9c1.9 2 4.9 2 6.8 0" stroke="#3A261E" stroke-width="1.95" stroke-linecap="round"/>
-            <!-- Golden bell-shaped giant body with cheerful smiling-arc chest lights -->
-            <path d="M12 56c1.8-16.5 7-27.5 20-27.5s18.2 11 20 27.5H12Z" fill="#F7C67E"/>
-            <path d="M14.2 50.8c6 2.2 29.6 2.2 35.6 0" stroke="#ECB363" stroke-width="3.6" stroke-linecap="round"/>
-            <path d="M12 56c1.8-16.5 7-27.5 20-27.5s18.2 11 20 27.5H12Z" stroke="#3A261E" stroke-width="2.4" stroke-linejoin="round"/>
-            <circle cx="23.5" cy="36.8" r="2.5" fill="#FFFDF7" stroke="#3A261E" stroke-width="1.75"/>
-            <circle cx="32" cy="38.5" r="2.5" fill="#FFFDF7" stroke="#3A261E" stroke-width="1.75"/>
-            <circle cx="40.5" cy="36.8" r="2.5" fill="#FFFDF7" stroke="#3A261E" stroke-width="1.75"/>
-          </svg>
+      <div class="ribbon-wrapper">
+        <div class="ribbon-popout">MeWeAl!</div>
+        <div class="ribbon-bar">
+          <div class="brand-group">
+            <!-- Smiling Golden Propeller Robot -->
+            <svg class="giant-robot-avatar" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <g class="robot-propeller">
+                <path d="M32 14V8" stroke="#443E37" stroke-width="2.4" stroke-linecap="round"/>
+                <ellipse cx="23.5" cy="8.5" rx="8.2" ry="3.1" transform="rotate(-7 23.5 8.5)" fill="#C86042" stroke="#443E37" stroke-width="1.9"/>
+                <ellipse cx="40.5" cy="8.5" rx="8.2" ry="3.1" transform="rotate(7 40.5 8.5)" fill="#C86042" stroke="#443E37" stroke-width="1.9"/>
+              </g>
+              <path d="M19.5 28.5a12.5 12.5 0 0 1 25 0H19.5Z" fill="#FAF8F3" stroke="#443E37" stroke-width="2.3" stroke-linejoin="round"/>
+              <circle cx="26.4" cy="21" r="1.65" fill="#443E37"/>
+              <circle cx="37.6" cy="21" r="1.65" fill="#443E37"/>
+              <circle cx="23.8" cy="24.3" r="1.7" fill="#E89B78" opacity="0.88"/>
+              <circle cx="40.2" cy="24.3" r="1.7" fill="#E89B78" opacity="0.88"/>
+              <path d="M28.6 23.9c1.9 2 4.9 2 6.8 0" stroke="#443E37" stroke-width="1.95" stroke-linecap="round"/>
+              <path d="M12 56c1.8-16.5 7-27.5 20-27.5s18.2 11 20 27.5H12Z" fill="#F4CB78"/>
+              <path d="M14.2 50.8c6 2.2 29.6 2.2 35.6 0" stroke="#E5AE52" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M12 56c1.8-16.5 7-27.5 20-27.5s18.2 11 20 27.5H12Z" stroke="#443E37" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="23.5" cy="36.8" r="2.5" fill="#FAF8F3" stroke="#443E37" stroke-width="1.75"/>
+              <circle cx="32" cy="38.5" r="2.5" fill="#FAF8F3" stroke="#443E37" stroke-width="1.75"/>
+              <circle cx="40.5" cy="36.8" r="2.5" fill="#FAF8F3" stroke="#443E37" stroke-width="1.75"/>
+            </svg>
 
-          <div class="brand-copy">
-            <span class="brand-kicker">@ 2026 家庭工作室 (千本Team)</span>
-            <h1 class="brand-title">MeWeAl Studio</h1>
-            <p class="brand-tagline">開發日常被啟發的app</p>
+            <div class="brand-copy">
+              <h1 class="brand-title">MeWeAl Studio · 千本</h1>
+              <div class="brand-sub-row">
+                <span class="espresso-chip">家庭工作室</span>
+                <p class="brand-tagline">開發日常被啟發的app</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <a class="icon-btn icon-btn--yt" href="https://www.youtube.com/@MeWeAlStudio" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 頻道" title="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="M10 9.2 15.2 12 10 14.8V9.2Z" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="切換淺色或深色模式" title="切換淺色或深色模式">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 12.6A5.8 5.8 0 0 1 7.4 5.2a6 6 0 1 0 7.4 7.4Z"/><path d="M14.5 4.2v2.4M13.3 5.4h2.4"/></svg>
+            </button>
           </div>
         </div>
 
-        <div class="header-actions">
-          <a class="story-icon-btn story-icon-btn--yt" href="https://www.youtube.com/@MeWeAlStudio" target="_blank" rel="noopener noreferrer" aria-label="前往 MeWeAl Studio YouTube 頻道" title="YouTube @MeWeAlStudio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2.5" y="5" width="19" height="14" rx="4.5"/>
-              <path d="M10 9.2 15.2 12 10 14.8V9.2Z" fill="currentColor" stroke="none"/>
-            </svg>
-          </a>
-          <button class="story-icon-btn" id="themeToggle" type="button" aria-label="切換淺色或深色模式" title="切換淺色或深色模式">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 12.6A5.8 5.8 0 0 1 7.4 5.2a6 6 0 1 0 7.4 7.4Z"/><path d="M14.5 4.2v2.4M13.3 5.4h2.4"/></svg>
-          </button>
+        <div class="rainbow-micro-strip" aria-hidden="true">
+          <span style="background:var(--zs-pistachio);"></span>
+          <span style="background:var(--zs-honey);"></span>
+          <span style="background:var(--zs-terracotta);"></span>
         </div>
       </div>
-
-      <!-- Layered Emerald Meadow Hills Divider (Image 1) -->
-      <svg class="meadow-hills" viewBox="0 0 484 32" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <path d="M0 18 Q 75 4 150 15 T 310 12 T 484 16 L 484 32 L 0 32 Z" fill="#479362" stroke="#3A261E" stroke-width="1.8"/>
-        <path d="M0 24 Q 90 12 185 22 T 360 19 T 484 24 L 484 32 L 0 32 Z" fill="#7CB361" stroke="#3A261E" stroke-width="1.6"/>
-        <path d="M0 29 Q 120 22 242 28 T 484 27 L 484 32 L 0 32 Z" fill="var(--ti-paper)"/>
-      </svg>
     </header>
 
-    <main class="story-main">
-      <!-- 2. Storybook WakeMotto Promo Card -->
-      <section class="hero-story-card" aria-label="敲醒 WakeMotto 主打文宣影片">
-        <div class="circus-ribbon" aria-hidden="true"><span>2027 PICK</span></div>
+    <main class="studio-main">
+      <!-- 2. Featured WakeMotto 2027 Bento Swatch Promo Card -->
+      <section class="bento-hero" aria-label="敲醒 WakeMotto 主打文宣影片">
+        <div class="swatch-rail" aria-hidden="true">
+          <span class="swatch-sq" style="background:var(--zs-pistachio);"></span>
+          <span class="swatch-sq" style="background:var(--zs-honey);"></span>
+          <span class="swatch-sq" style="background:var(--zs-coral);"></span>
+          <span class="swatch-sq" style="background:var(--zs-teal);"></span>
+          <span class="swatch-sq" style="background:var(--zs-pill-dark);"></span>
+        </div>
 
         <div class="hero-video-frame" id="heroVideoTrigger" role="button" tabindex="0" aria-label="點擊放大觀看敲醒 WakeMotto 完整影片">
-          <video
-            class="hero-video-el"
-            id="heroPromoVideo"
-            src="./assets/wakemotto-promo.mp4?v=2027"
-            poster="./assets/wakemotto-promo-poster.jpg?v=2027"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-          ></video>
+          <video class="hero-video-el" id="heroPromoVideo" src="./assets/wakemotto-promo.mp4?v=2027" poster="./assets/wakemotto-promo-poster.jpg?v=2027" autoplay muted loop playsinline preload="auto"></video>
           <span class="hero-video-pill" aria-hidden="true"><span class="rec-dot"></span><span>0:08</span></span>
           <button class="hero-video-mute" id="heroMuteToggle" type="button" aria-label="開啟影片聲音" aria-pressed="false">
             <svg id="heroMuteIconOff" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 4.8 6.5 8H3.8v4h2.7l4 3.2V4.8Z"/><path d="m14 8 3.2 4M17.2 8 14 12"/></svg>
@@ -1113,16 +1576,19 @@
 
         <div class="hero-video-info">
           <div>
-            <h2 class="hero-video-title">敲醒 WakeMotto</h2>
+            <div class="hero-kicker-row">
+              <h2 class="hero-video-title">敲醒 WakeMotto</h2>
+              <span class="pick-tag">2027 PICK</span>
+            </div>
             <p class="hero-video-desc">🎆 2027 <span class="hero-desc-red">新年新氣象</span>🧧<strong class="hero-desc-bold">拒絕內耗</strong>🔥<br />用App<strong class="hero-desc-blue">鎖屏</strong>🔒與🏝️<strong class="hero-desc-blue">動態島</strong> 時時振奮自己💪</p>
           </div>
 
-          <div class="hero-video-actions">
-            <a class="cta-honey" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">
+          <div class="hero-actions">
+            <a class="btn-honey" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">
               <span>App Store 下載</span>
               <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
             </a>
-            <button class="secondary-pill" id="heroVideoExpandBtn" type="button">
+            <button class="btn-ghost" id="heroVideoExpandBtn" type="button">
               <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5h3v3M5.5 11.5h-3v-3M11.5 2.5 7.8 6.2M2.5 11.5l3.7-3.7"/></svg>
               <span>放大看完整影片</span>
             </button>
@@ -1130,170 +1596,239 @@
         </div>
       </section>
 
-      <!-- 3. Filter Bookmark Strip -->
-      <nav class="filter-strip" aria-label="應用程式分類篩選">
-        <button class="tab-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
-        <button class="tab-btn" type="button" data-filter="onethought" aria-pressed="false">敲醒</button>
-        <button class="tab-btn" type="button" data-filter="lightsout" aria-pressed="false">守護睡眠</button>
-        <button class="tab-btn" type="button" data-filter="threadsbar" aria-pressed="false">脆爆</button>
-        <button class="tab-btn" type="button" data-filter="fiftyfifty" aria-pressed="false">五十分五十步</button>
-        <button class="tab-btn" type="button" data-filter="cubeview3d" aria-pressed="false">國一三視圖</button>
-        <button class="tab-btn" type="button" data-filter="poseframe" aria-pressed="false">框拍</button>
-        <button class="tab-btn" type="button" data-filter="savefolio" aria-pressed="false">存股記帳</button>
-      </nav>
-
-      <!-- 4. Storybook App Collection -->
-      <section id="shelf" aria-label="App Store 作品下載">
+      <!-- 3. INTERACTIVE CREATOR'S SUITCASE — 7 Apps Inside, Pull Out on Click! -->
+      <section id="suitcaseSection" aria-label="MeWeAl 創意皮箱：7 款 App 互動展示">
         <div class="section-head">
-          <h2 class="section-title"><span class="sun-dot" aria-hidden="true"></span>App下載</h2>
-          <span class="status-chip"><span class="live-dot" aria-hidden="true"></span><span id="shelfSummary">7款作品 &middot; App Store</span></span>
+          <h2 class="section-title"><span class="swatch-dot" aria-hidden="true"></span>創意皮箱 · App 收藏盒</h2>
+          <span class="status-chip"><span class="live-dot" aria-hidden="true"></span><span>7款原生作品</span></span>
         </div>
 
-        <div class="app-list" id="shelfGrid" style="margin-top:12px;">
-          <!-- 01 -->
-          <article class="app-card shelf-item" data-app="onethought">
-            <a class="app-card-main" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">
-              <div class="story-plate story-plate--gold" aria-hidden="true">
-                <span class="story-serial">01</span>
-                <div class="story-icon"><svg viewBox="0 0 36 36" fill="none"><path d="M18 6c-6 0-10 4.5-10 11v5.5L5.5 26h25L28 22.5V17c0-6.5-4-11-10-11Z" fill="#FFFDF7" stroke="#3A261E" stroke-width="2.1" stroke-linejoin="round"/><path d="M14.5 26a3.5 3.5 0 0 0 7 0" stroke="#3A261E" stroke-width="2.1" stroke-linecap="round"/><circle cx="18" cy="4.5" r="2" fill="#D14A26" stroke="#3A261E" stroke-width="1.5"/></svg></div>
-              </div>
-              <div class="app-info">
-                <h3 class="app-name">敲醒 WakeMotto</h3>
-                <p class="app-pitch">鎖屏與動態島座右銘・佛系防內耗</p>
-                <span class="app-devices">iPhone &middot; Apple Watch</span>
-              </div>
-            </a>
-            <div class="app-actions">
-              <a class="app-dl-btn" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer"><span>App Store</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-              <a class="app-doc-link" href="https://chingjen-taipei.github.io/OneThought-iOS/">介紹與支援</a>
-            </div>
-          </article>
+        <div class="suitcase-scene" id="suitcaseScene">
+          <!-- Hanging miniature spotlight lamp -->
+          <svg class="suitcase-lamp" viewBox="0 0 48 26" fill="none" aria-hidden="true">
+            <path d="M16 4h16l5 14H11L16 4Z" fill="#443E37" stroke="#342F29" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="24" cy="19" r="5" fill="#F4CB78" stroke="#443E37" stroke-width="1.8"/>
+          </svg>
 
-          <!-- 02 -->
-          <article class="app-card shelf-item" data-app="lightsout">
-            <a class="app-card-main" href="https://apps.apple.com/app/id6840495264" target="_blank" rel="noopener noreferrer">
-              <div class="story-plate story-plate--navy" aria-hidden="true">
-                <span class="story-serial">02</span>
-                <div class="story-icon"><svg viewBox="0 0 36 36" fill="none"><path d="M21 6a11 11 0 1 0 10 15A8.5 8.5 0 1 1 21 6Z" fill="#F5EC9C" stroke="#241712" stroke-width="1.9" stroke-linejoin="round"/><path d="M5 29c3.5-2 7 2 10.5 0s7 2 10.5 0 4.5 1.2 5.5.5" stroke="#F5EC9C" stroke-width="2" stroke-linecap="round"/></svg></div>
-              </div>
-              <div class="app-info">
-                <h3 class="app-name">守護睡眠 SleepProof</h3>
-                <p class="app-pitch">抬手即見深睡與睡眠恢復數據</p>
-                <span class="app-devices">iPhone &middot; Apple Watch</span>
-              </div>
-            </a>
-            <div class="app-actions">
-              <a class="app-dl-btn" href="https://apps.apple.com/app/id6840495264" target="_blank" rel="noopener noreferrer"><span>App Store</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-              <a class="app-doc-link" href="https://chingjen-taipei.github.io/lightsout-docs/">介紹與支援</a>
-            </div>
-          </article>
+          <!-- Upper Open Suitcase Lid (Display Stage + Pulled-Out Collector Card) -->
+          <div class="suitcase-lid">
+            <div class="suitcase-lid-inner">
+              <div class="suitcase-spotlight" aria-hidden="true"></div>
 
-          <!-- 03 -->
-          <article class="app-card shelf-item" data-app="threadsbar">
-            <a class="app-card-main" href="https://apps.apple.com/tw/app/id6839511903" target="_blank" rel="noopener noreferrer">
-              <div class="story-plate story-plate--apricot" aria-hidden="true">
-                <span class="story-serial">03</span>
-                <div class="story-icon"><svg viewBox="0 0 36 36" fill="none"><rect x="4" y="6" width="28" height="7" rx="2.5" fill="#3A261E"/><path d="M8 9.5h11" stroke="#FFFDF7" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="9.5" r="1.8" fill="#F5EC9C"/><rect x="4" y="16" width="28" height="6.5" rx="2.2" fill="#FFFDF7" stroke="#3A261E" stroke-width="1.8"/><rect x="4" y="25" width="28" height="6.5" rx="2.2" fill="#FDE3CC" stroke="#3A261E" stroke-width="1.8"/></svg></div>
+              <!-- Idle Welcome Stage (before pulling an app) -->
+              <div class="lid-idle-stage" id="lidIdleStage">
+                <svg class="lid-mascots-svg" viewBox="0 0 320 130" fill="none" aria-hidden="true">
+                  <!-- Moon & stars -->
+                  <path d="M276 22a11 11 0 1 0 11 14 8.5 8.5 0 1 1-11-14Z" fill="#FAF8F3"/>
+                  <circle cx="42" cy="28" r="2.2" fill="#FAF8F3"/>
+                  <circle cx="94" cy="18" r="1.8" fill="#FAF8F3"/>
+                  <circle cx="222" cy="24" r="2" fill="#FAF8F3"/>
+                  <!-- Soft cream hills -->
+                  <path d="M0 108 Q 76 86 155 104 T 320 96 L 320 130 L 0 130 Z" fill="#FAF8F3" opacity="0.92"/>
+                  <!-- Left: Waving Golden Propeller Bot -->
+                  <g transform="translate(66 36)">
+                    <path d="M8 46 Q -6 36 -8 24" stroke="#443E37" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M48 46 Q 60 36 62 28" stroke="#443E37" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="-8" cy="23" r="4.5" fill="#FAF8F3" stroke="#443E37" stroke-width="2"/>
+                    <circle cx="62" cy="27" r="4.5" fill="#FAF8F3" stroke="#443E37" stroke-width="2"/>
+                    <path d="M6 68 C 8 44, 16 34, 28 34 C 40 34, 48 44, 50 68 Z" fill="#F4CB78" stroke="#443E37" stroke-width="2.6" stroke-linejoin="round"/>
+                    <circle cx="19" cy="48" r="2.8" fill="#FAF8F3" stroke="#443E37" stroke-width="1.8"/>
+                    <circle cx="28" cy="50" r="2.8" fill="#FAF8F3" stroke="#443E37" stroke-width="1.8"/>
+                    <circle cx="37" cy="48" r="2.8" fill="#FAF8F3" stroke="#443E37" stroke-width="1.8"/>
+                    <path d="M14 34 A 14 14 0 0 1 42 34 Z" fill="#FAF8F3" stroke="#443E37" stroke-width="2.4"/>
+                    <circle cx="22" cy="26" r="1.8" fill="#443E37"/>
+                    <circle cx="34" cy="26" r="1.8" fill="#443E37"/>
+                    <path d="M24.5 29.5c2 1.8 5 1.8 7 0" stroke="#443E37" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M28 20V13" stroke="#443E37" stroke-width="2.4" stroke-linecap="round"/>
+                    <ellipse cx="19" cy="13" rx="9" ry="3.2" transform="rotate(-7 19 13)" fill="#C86042" stroke="#443E37" stroke-width="2"/>
+                    <ellipse cx="37" cy="13" rx="9" ry="3.2" transform="rotate(7 37 13)" fill="#C86042" stroke="#443E37" stroke-width="2"/>
+                  </g>
+                  <!-- Right: Smiling Cube Bot -->
+                  <g transform="translate(198 46)">
+                    <path d="M14 14 L 8 4 M 38 14 L 44 4" stroke="#443E37" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="8" cy="3" r="3.4" fill="#E07148" stroke="#443E37" stroke-width="1.8"/>
+                    <circle cx="44" cy="3" r="3.4" fill="#F4CB78" stroke="#443E37" stroke-width="1.8"/>
+                    <path d="M4 34 Q -8 28 -8 20 M 48 34 Q 60 28 60 20" stroke="#443E37" stroke-width="2.6" stroke-linecap="round"/>
+                    <rect x="4" y="14" width="44" height="42" rx="12" fill="#FAF8F3" stroke="#443E37" stroke-width="2.6"/>
+                    <path d="M4 42 H48 V44 A 12 12 0 0 1 36 56 H16 A 12 12 0 0 1 4 44 Z" fill="#E07148" stroke="#443E37" stroke-width="2.4"/>
+                    <circle cx="18" cy="28" r="2.2" fill="#443E37"/>
+                    <circle cx="34" cy="28" r="2.2" fill="#443E37"/>
+                    <circle cx="13" cy="32" r="2.2" fill="#E89B78"/>
+                    <circle cx="39" cy="32" r="2.2" fill="#E89B78"/>
+                    <path d="M22 31.5c2 2 6 2 8 0" stroke="#443E37" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+                </svg>
+                <span class="lid-prompt-pill">👇 點下方皮箱內的 7 款 App 抽出來看看！</span>
               </div>
-              <div class="app-info">
-                <h3 class="app-name">脆爆 ThreadsBar</h3>
-                <p class="app-pitch">看見同溫層外的台灣脆爆熱門文</p>
-                <span class="app-devices">iPhone &middot; Apple Watch</span>
-              </div>
-            </a>
-            <div class="app-actions">
-              <a class="app-dl-btn" href="https://apps.apple.com/tw/app/id6839511903" target="_blank" rel="noopener noreferrer"><span>App Store</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-              <a class="app-doc-link" href="https://chingjen-taipei.github.io/threadsbar-docs/">介紹與支援</a>
-            </div>
-          </article>
 
-          <!-- 04 -->
-          <article class="app-card shelf-item" data-app="fiftyfifty">
-            <a class="app-card-main" href="https://apps.apple.com/app/id6843564212" target="_blank" rel="noopener noreferrer">
-              <div class="story-plate story-plate--sprout" aria-hidden="true">
-                <span class="story-serial">04</span>
-                <div class="story-icon"><svg viewBox="0 0 36 36" fill="none"><path d="M18 11V6M18 6c-3-2.5-6-1.5-7 0 2 2 4.5 2 7 0ZM18 6c3-2.5 6-1.5 7 0-2 2-4.5 2-7 0Z" fill="#FFFDF7" stroke="#3A261E" stroke-width="1.8"/><rect x="7" y="11" width="22" height="18" rx="9" fill="#FFFDF7" stroke="#3A261E" stroke-width="2"/><rect x="9" y="23" width="18" height="6" rx="3" fill="#D14A26" stroke="#3A261E" stroke-width="1.8"/><circle cx="14" cy="18.5" r="1.8" fill="#3A261E"/><circle cx="22" cy="18.5" r="1.8" fill="#3A261E"/></svg></div>
+              <!-- Pulled-Out Collector Card Stage (animates upward from suitcase!) -->
+              <div class="pulled-card-stage" id="pulledCardStage" aria-live="polite">
+                <article class="pulled-card" id="pulledCard">
+                  <div class="pulled-tab-row">
+                    <span class="pulled-serial-badge">
+                      <span class="pulled-serial-dot" id="pulledDot"></span>
+                      <span id="pulledSerial">NO.01 · 已從皮箱抽出</span>
+                    </span>
+                    <div class="pulled-controls">
+                      <button class="pulled-mini-btn" id="pulledNextBtn" type="button">下一款 &rsaquo;</button>
+                      <button class="pulled-mini-btn" id="pulledCloseBtn" type="button">收進皮箱 &times;</button>
+                    </div>
+                  </div>
+                  <div class="pulled-body">
+                    <div class="pulled-plate" id="pulledPlate" style="background:#F4CB78;color:#342F29;">
+                      <span class="pulled-plate-num" id="pulledPlateNum">NO.01</span>
+                      <span class="pulled-plate-icon" id="pulledPlateIcon" aria-hidden="true"></span>
+                    </div>
+                    <div class="pulled-copy">
+                      <h3 class="pulled-name" id="pulledName">敲醒 WakeMotto</h3>
+                      <p class="pulled-pitch" id="pulledPitch">鎖屏與動態島座右銘・佛系防內耗</p>
+                      <span class="pulled-devices" id="pulledDevices">iPhone · Apple Watch</span>
+                      <div class="pulled-actions">
+                        <a class="btn-honey" id="pulledStoreLink" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer">
+                          <span>App Store 下載</span>
+                          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg>
+                        </a>
+                        <a class="pulled-doc-btn" id="pulledDocLink" href="https://chingjen-taipei.github.io/OneThought-iOS/">介紹與支援</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
               </div>
-              <div class="app-info">
-                <h3 class="app-name">五十分五十步</h3>
-                <p class="app-pitch">專注 50 分鐘・起身漫步 50 步防久坐</p>
-                <span class="app-devices">iPhone &middot; Apple Watch</span>
-              </div>
-            </a>
-            <div class="app-actions">
-              <a class="app-dl-btn" href="https://apps.apple.com/app/id6843564212" target="_blank" rel="noopener noreferrer"><span>App Store</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-              <a class="app-doc-link" href="https://chingjen-taipei.github.io/fiftyfifty-docs/">介紹與支援</a>
             </div>
-          </article>
+          </div>
 
-          <!-- 05 -->
-          <article class="app-card shelf-item" data-app="cubeview3d">
-            <a class="app-card-main" href="https://apps.apple.com/tw/app/id6844067696" target="_blank" rel="noopener noreferrer">
-              <div class="story-plate story-plate--sky" aria-hidden="true">
-                <span class="story-serial">05</span>
-                <div class="story-icon"><svg viewBox="0 0 36 36" fill="none"><polygon points="18,5 29,11.5 18,18 7,11.5" fill="#F5EC9C" stroke="#3A261E" stroke-width="1.9" stroke-linejoin="round"/><polygon points="7,11.5 18,18 18,30.5 7,24" fill="#D14A26" stroke="#3A261E" stroke-width="1.9" stroke-linejoin="round"/><polygon points="29,11.5 18,18 18,30.5 29,24" fill="#F7C67E" stroke="#3A261E" stroke-width="1.9" stroke-linejoin="round"/></svg></div>
-              </div>
-              <div class="app-info">
-                <h3 class="app-name">國一三視圖</h3>
-                <p class="app-pitch">互動 3D 立體積木・三視圖一眼看懂</p>
-                <span class="app-devices">iPhone &middot; iPad</span>
-              </div>
-            </a>
-            <div class="app-actions">
-              <a class="app-dl-btn" href="https://apps.apple.com/tw/app/id6844067696" target="_blank" rel="noopener noreferrer"><span>App Store</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-              <a class="app-doc-link" href="https://chingjen-taipei.github.io/cubeview3d-docs/">介紹與支援</a>
-            </div>
-          </article>
+          <!-- Suitcase Metallic Hinge -->
+          <div class="suitcase-hinge" aria-hidden="true">
+            <span class="hinge-rivet"></span>
+            <span class="hinge-rivet"></span>
+          </div>
 
-          <!-- 06 -->
-          <article class="app-card shelf-item" data-app="poseframe">
-            <a class="app-card-main" href="https://apps.apple.com/app/id6844441095" target="_blank" rel="noopener noreferrer">
-              <div class="story-plate story-plate--espresso" aria-hidden="true">
-                <span class="story-serial">06</span>
-                <div class="story-icon"><svg viewBox="0 0 36 36" fill="none"><path d="M6 12V7h5M30 12V7h-5M6 24v5h5M30 24v5h-5" stroke="#F7C67E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="12.5" r="3.2" fill="#241712" stroke="#F7C67E" stroke-width="1.8"/><path d="M13 20c1.6-1.5 8.4-1.5 10 0l2 6M13 20l-2 6M15 21l1 8M21 21l-1 8" stroke="#F7C67E" stroke-width="1.8" stroke-linecap="round"/><circle cx="26.5" cy="10.5" r="2.2" fill="#7CB361"/></svg></div>
+          <!-- Lower Leather Tray Containing All 7 Apps + 1 Mystery Shuffle Slot -->
+          <div class="suitcase-tray">
+            <div class="tray-grid" id="suitcaseTrayGrid">
+              <!-- Slot 01: WakeMotto -->
+              <div class="tray-well">
+                <button class="app-tile tile--honey" type="button" data-app-id="onethought">
+                  <span class="app-tile-num">01</span>
+                  <span class="app-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none"><path d="M18 6c-6 0-10 4.5-10 11v5.5L5.5 26h25L28 22.5V17c0-6.5-4-11-10-11Z" fill="#FAF8F3" stroke="#342F29" stroke-width="2.2" stroke-linejoin="round"/><path d="M14.5 26a3.5 3.5 0 0 0 7 0" stroke="#342F29" stroke-width="2.2" stroke-linecap="round"/><circle cx="18" cy="4.5" r="2" fill="#C86042" stroke="#342F29" stroke-width="1.5"/></svg>
+                  </span>
+                  <span class="app-tile-label">敲醒</span>
+                </button>
               </div>
-              <div class="app-info">
-                <h3 class="app-name">框拍 PoseFrame</h3>
-                <p class="app-pitch">人像構圖線框引導・變綠就按快門</p>
-                <span class="app-devices">iPhone</span>
-              </div>
-            </a>
-            <div class="app-actions">
-              <a class="app-dl-btn" href="https://apps.apple.com/app/id6844441095" target="_blank" rel="noopener noreferrer"><span>App Store</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-              <a class="app-doc-link" href="https://chingjen-taipei.github.io/poseframe-docs/">介紹與支援</a>
-            </div>
-          </article>
 
-          <!-- 07 -->
-          <article class="app-card shelf-item" data-app="savefolio">
-            <a class="app-card-main" href="https://apps.apple.com/tw/app/id6846513319" target="_blank" rel="noopener noreferrer">
-              <div class="story-plate story-plate--butter" aria-hidden="true">
-                <span class="story-serial">07</span>
-                <div class="story-icon"><svg viewBox="0 0 36 36" fill="none"><rect x="6" y="6" width="24" height="24" rx="4" fill="#3A261E" stroke="#3A261E" stroke-width="1.8"/><path d="M10.5 23.5 15.5 18l4 3 6-8.5" stroke="#F7C67E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 12.5h3v3" stroke="#F7C67E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <!-- Slot 02: SleepProof -->
+              <div class="tray-well">
+                <button class="app-tile tile--navy" type="button" data-app-id="lightsout">
+                  <span class="app-tile-num">02</span>
+                  <span class="app-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none"><path d="M21 6a11 11 0 1 0 10 15A8.5 8.5 0 1 1 21 6Z" fill="#F4CB78" stroke="#1A2D42" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 29c3.5-2 7 2 10.5 0s7 2 10.5 0 4.5 1.2 5.5.5" stroke="#F4CB78" stroke-width="2" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="app-tile-label">守護睡眠</span>
+                </button>
               </div>
-              <div class="app-info">
-                <h3 class="app-name">存股記帳 SaveFolio</h3>
-                <p class="app-pitch">極簡股票資產、每日報酬日曆與日週年趨勢</p>
-                <span class="app-devices">iPhone</span>
+
+              <!-- Slot 03: ThreadsBar -->
+              <div class="tray-well">
+                <button class="app-tile tile--coral" type="button" data-app-id="threadsbar">
+                  <span class="app-tile-num">03</span>
+                  <span class="app-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none"><rect x="4" y="6" width="28" height="7" rx="2.5" fill="#342F29"/><path d="M8 9.5h11" stroke="#FAF8F3" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="9.5" r="1.8" fill="#F4CB78"/><rect x="4" y="16" width="28" height="6.5" rx="2.2" fill="#FAF8F3" stroke="#342F29" stroke-width="1.8"/><rect x="4" y="25" width="28" height="6.5" rx="2.2" fill="#F8DB8F" stroke="#342F29" stroke-width="1.8"/></svg>
+                  </span>
+                  <span class="app-tile-label">脆爆</span>
+                </button>
               </div>
-            </a>
-            <div class="app-actions">
-              <a class="app-dl-btn" href="https://apps.apple.com/tw/app/id6846513319" target="_blank" rel="noopener noreferrer"><span>App Store</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4"/></svg></a>
-              <a class="app-doc-link" href="https://chingjen-taipei.github.io/savefolio-docs/">介紹與支援</a>
+
+              <!-- Slot 04: FiftyFifty -->
+              <div class="tray-well">
+                <button class="app-tile tile--pistachio" type="button" data-app-id="fiftyfifty">
+                  <span class="app-tile-num">04</span>
+                  <span class="app-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none"><path d="M18 11V6M18 6c-3-2.5-6-1.5-7 0 2 2 4.5 2 7 0ZM18 6c3-2.5 6-1.5 7 0-2 2-4.5 2-7 0Z" fill="#FAF8F3" stroke="#342F29" stroke-width="1.8"/><rect x="7" y="11" width="22" height="18" rx="9" fill="#FAF8F3" stroke="#342F29" stroke-width="2"/><rect x="9" y="23" width="18" height="6" rx="3" fill="#C86042" stroke="#342F29" stroke-width="1.8"/><circle cx="14" cy="18.5" r="1.8" fill="#342F29"/><circle cx="22" cy="18.5" r="1.8" fill="#342F29"/></svg>
+                  </span>
+                  <span class="app-tile-label">五十步</span>
+                </button>
+              </div>
+
+              <!-- Slot 05: CubeView3D -->
+              <div class="tray-well">
+                <button class="app-tile tile--sky" type="button" data-app-id="cubeview3d">
+                  <span class="app-tile-num">05</span>
+                  <span class="app-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none"><polygon points="18,5 29,11.5 18,18 7,11.5" fill="#F4CB78" stroke="#342F29" stroke-width="1.9" stroke-linejoin="round"/><polygon points="7,11.5 18,18 18,30.5 7,24" fill="#E07148" stroke="#342F29" stroke-width="1.9" stroke-linejoin="round"/><polygon points="29,11.5 18,18 18,30.5 29,24" fill="#FAF8F3" stroke="#342F29" stroke-width="1.9" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="app-tile-label">三視圖</span>
+                </button>
+              </div>
+
+              <!-- Slot 06: PoseFrame -->
+              <div class="tray-well">
+                <button class="app-tile tile--espresso" type="button" data-app-id="poseframe">
+                  <span class="app-tile-num">06</span>
+                  <span class="app-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none"><path d="M6 12V7h5M30 12V7h-5M6 24v5h5M30 24v5h-5" stroke="#F4CB78" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="12.5" r="3.2" fill="#2A2622" stroke="#F4CB78" stroke-width="1.8"/><path d="M13 20c1.6-1.5 8.4-1.5 10 0l2 6M13 20l-2 6M15 21l1 8M21 21l-1 8" stroke="#F4CB78" stroke-width="1.8" stroke-linecap="round"/><circle cx="26.5" cy="10.5" r="2.2" fill="#A8C868"/></svg>
+                  </span>
+                  <span class="app-tile-label">框拍</span>
+                </button>
+              </div>
+
+              <!-- Slot 07: SaveFolio -->
+              <div class="tray-well">
+                <button class="app-tile tile--teal" type="button" data-app-id="savefolio">
+                  <span class="app-tile-num">07</span>
+                  <span class="app-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none"><rect x="6" y="6" width="24" height="24" rx="4" fill="#342F29"/><path d="M10.5 23.5 15.5 18l4 3 6-8.5" stroke="#F4CB78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 12.5h3v3" stroke="#F4CB78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="app-tile-label">存股記帳</span>
+                </button>
+              </div>
+
+              <!-- Slot 08: Random Surprise Pull! -->
+              <div class="tray-well tray-well--shuffle">
+                <button class="app-tile tile--shuffle" type="button" id="shuffleAppBtn" title="隨機從皮箱抽出一款 App">
+                  <span class="app-tile-num">★</span>
+                  <span class="app-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none"><path d="M18 5l3 8.5L29.5 16.5 21 19.5 18 28l-3-8.5L6.5 16.5 15 13.5 18 5Z" fill="#F4CB78" stroke="#342F29" stroke-width="2" stroke-linejoin="round"/><circle cx="28" cy="8" r="2.2" fill="#C86042"/></svg>
+                  </span>
+                  <span class="app-tile-label">隨機抽</span>
+                </button>
+              </div>
             </div>
-          </article>
+          </div>
+
+          <!-- Suitcase Front Lip, Twin Brass Clasps & Handle -->
+          <div class="suitcase-front-lip" aria-hidden="true">
+            <span class="brass-clasp"></span>
+            <span class="brass-clasp"></span>
+          </div>
+          <div class="suitcase-handle" aria-hidden="true"></div>
         </div>
       </section>
 
-      <!-- 5. Meadow Hoops Mini-Game -->
+      <!-- 3.5 Direct Quick List (Collapsed by default; click to expand & synced with Suitcase!) -->
+      <section aria-label="7款 App 快速列表">
+        <button class="quick-accordion-toggle" id="quickAccordionToggle" type="button" aria-expanded="false" aria-controls="quickAppList">
+          <span class="quick-accordion-left">
+            <span class="swatch-dot" style="background:var(--zs-teal);" aria-hidden="true"></span>
+            <span>全部作品一覽</span>
+          </span>
+          <span class="quick-accordion-pill">
+            <span id="quickAccordionLabel">展開 7款</span>
+            <span class="quick-accordion-chevron" aria-hidden="true">▾</span>
+          </span>
+        </button>
+        <div class="quick-app-list" id="quickAppList" hidden></div>
+      </section>
+
+      <!-- 4. Paper Hoops Mini-Game -->
       <section id="hoops" aria-label="紙上小籃球遊戲區">
-        <div class="section-head" style="margin-bottom:10px;">
-          <h2 class="section-title"><span class="sun-dot" style="background:var(--ti-sprout);" aria-hidden="true"></span>休息一下</h2>
-          <span class="status-chip" style="color:var(--ti-muted);">繪本草地小籃球</span>
+        <div class="section-head">
+          <h2 class="section-title"><span class="swatch-dot" style="background:var(--zs-pistachio);" aria-hidden="true"></span>休息一下</h2>
+          <span class="status-chip">工作室彩蛋投籃</span>
         </div>
         <div class="hoops-card">
           <div class="hoops-bar">
-            <span>MEADOW HOOPS &middot; 草地投籃</span>
+            <span>STUDIO HOOPS &middot; 紙上小籃球</span>
             <div style="display:inline-flex;align-items:center;gap:8px;">
               <span class="hoops-best" id="hoopsBest" hidden>BEST 00</span>
               <span class="hoops-score" id="hoopsScore" aria-live="polite">00 球</span>
@@ -1303,50 +1838,43 @@
         </div>
       </section>
 
-      <!-- 6. Postcard Note -->
+      <!-- 5. Studio Postcard Note -->
       <section class="postcard-note" aria-label="工作室手記">
         <span class="postcard-stamp" aria-hidden="true">千本</span>
         <div class="postcard-label">STUDIO POSTCARD &middot; 工作室手記</div>
         <p class="postcard-text">開發自己愛不釋手的Apps</p>
         <div class="postcard-links">
           <a class="postcard-icon-btn postcard-icon-btn--yt" href="https://www.youtube.com/@MeWeAlStudio" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 頻道" title="YouTube">
-            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <rect x="2.5" y="5.5" width="23" height="17" rx="5.2" stroke="currentColor" stroke-width="2.2"/>
-              <path d="M11.6 10.4 18.2 14l-6.6 3.6v-7.2Z" fill="currentColor"/>
-            </svg>
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="23" height="17" rx="5.2" stroke="currentColor" stroke-width="2.2"/><path d="M11.6 10.4 18.2 14l-6.6 3.6v-7.2Z" fill="currentColor"/></svg>
           </a>
           <a class="postcard-icon-btn postcard-icon-btn--gmail" href="mailto:meweal.studio@gmail.com" aria-label="寄信聯絡（Gmail）" title="Gmail">
-            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <rect x="3" y="6" width="22" height="16" rx="3.4" fill="var(--ti-card)" stroke="currentColor" stroke-width="2.1"/>
-              <path d="M4.2 8.2 14 15.6l9.8-7.4" stroke="#D14A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M6.2 21.2V11.2M21.8 21.2V11.2" stroke="#D14A26" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="6" width="22" height="16" rx="3.4" fill="var(--zs-card)" stroke="currentColor" stroke-width="2.1"/><path d="M4.2 8.2 14 15.6l9.8-7.4" stroke="#C86042" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2 21.2V11.2M21.8 21.2V11.2" stroke="#C86042" stroke-width="2.2" stroke-linecap="round"/></svg>
           </a>
         </div>
       </section>
 
-      <!-- 7. Footer -->
+      <!-- 6. Footer -->
       <footer class="studio-footer" id="footer">
-        <div style="font-weight:800;color:var(--ti-ink-strong);margin-bottom:2px;">家庭工作室｜只做自己愛用的日常工具</div>
+        <div style="font-weight:800;color:var(--zs-ink-strong);margin-bottom:2px;">家庭工作室｜只做自己愛用的日常工具</div>
         <div>Crafting apps I genuinely use every day. &copy; 2026 MeWeAl Studio</div>
         <a class="footer-ads-bar" href="https://chingjen-taipei.github.io/app-ads.txt">
           <span style="display:inline-flex;align-items:center;gap:6px;"><span class="live-dot" aria-hidden="true"></span>app-ads.txt</span>
-          <span style="color:var(--ti-meadow);">已認證 100% &middot; 生效中 &rsaquo;</span>
+          <span style="color:#47895A;">已認證 100% &middot; 生效中 &rsaquo;</span>
         </a>
       </footer>
     </main>
 
-    <!-- 8. Bottom Bar -->
+    <!-- Bottom Nav -->
     <nav class="tab-bar" aria-label="快速導覽">
-      <a class="tab-bar-link is-active" href="#top" data-nav="shelf">
-        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="14" height="15" rx="2.5"/><path d="M8 3.5v15M11.5 8.5h3.5M11.5 12h2.5"/></svg>
-        <span>下載 App</span>
+      <a class="tab-bar-link is-active" href="#suitcaseSection">
+        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="16" height="12" rx="2.5"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h3A1.5 1.5 0 0 1 14 4.5V6M3 11h16"/></svg>
+        <span>皮箱 App</span>
       </a>
-      <a class="tab-bar-link" href="https://www.youtube.com/@MeWeAlStudio" target="_blank" rel="noopener noreferrer" data-nav="youtube">
+      <a class="tab-bar-link" href="https://www.youtube.com/@MeWeAlStudio" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="M10 9.2 15.2 12 10 14.8V9.2Z" fill="currentColor" stroke="none"/></svg>
         <span>YouTube</span>
       </a>
-      <a class="tab-bar-link" href="mailto:meweal.studio@gmail.com" data-nav="contact">
+      <a class="tab-bar-link" href="mailto:meweal.studio@gmail.com">
         <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5.2" width="15.6" height="11.6" rx="2.5"/><path d="M4.2 6.5 11 11.8l6.8-5.3"/></svg>
         <span>聯絡我們</span>
       </a>
@@ -1367,10 +1895,10 @@
       </div>
       <div class="video-lightbox-foot">
         <div>
-          <div style="font-weight:800;font-size:14.5px;color:var(--ti-ink-strong);">敲醒 WakeMotto</div>
-          <div style="font-size:11px;color:var(--ti-muted);">鎖屏與動態島座右銘・佛系防內耗</div>
+          <div style="font-weight:800;font-size:14.5px;color:var(--zs-ink-strong);">敲醒 WakeMotto</div>
+          <div style="font-size:11px;color:var(--zs-muted);">鎖屏與動態島座右銘・佛系防內耗</div>
         </div>
-        <a class="cta-honey" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer"><span>App Store</span></a>
+        <a class="btn-honey" href="https://apps.apple.com/app/id6841446059" target="_blank" rel="noopener noreferrer"><span>App Store</span></a>
       </div>
     </div>
   </div>
@@ -1384,7 +1912,7 @@
 
       function applyTheme(mode) {
         root.setAttribute('data-theme', mode);
-        if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#231C18' : '#FDE3CC');
+        if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#1F1D1A' : '#D7D0C5');
         if (typeof hoopsRedraw === 'function') hoopsRedraw();
       }
       const saved = localStorage.getItem('meweal-theme');
@@ -1395,7 +1923,246 @@
         localStorage.setItem('meweal-theme', next);
       });
 
-      /* Promo Video & Lightbox */
+      /* === 7 Apps Suitcase Data === */
+      const APPS = [
+        {
+          id: 'onethought',
+          num: '01',
+          name: '敲醒 WakeMotto',
+          pitch: '鎖屏與動態島座右銘・佛系防內耗',
+          devices: 'iPhone · Apple Watch',
+          storeUrl: 'https://apps.apple.com/app/id6841446059',
+          docUrl: 'https://chingjen-taipei.github.io/OneThought-iOS/',
+          img: './assets/promo-wakemotto.jpg',
+          dot: '#F4CB78',
+          swatchBg: '#F4CB78'
+        },
+        {
+          id: 'lightsout',
+          num: '02',
+          name: '守護睡眠 SleepProof',
+          pitch: '抬手即見深睡與睡眠恢復數據',
+          devices: 'iPhone · Apple Watch',
+          storeUrl: 'https://apps.apple.com/app/id6840495264',
+          docUrl: 'https://chingjen-taipei.github.io/lightsout-docs/',
+          img: './assets/promo-sleepproof.jpg',
+          dot: '#68AED4',
+          swatchBg: '#2D4A68'
+        },
+        {
+          id: 'threadsbar',
+          num: '03',
+          name: '脆爆 ThreadsBar',
+          pitch: '看見同溫層外的台灣脆爆熱門文',
+          devices: 'iPhone · Apple Watch',
+          storeUrl: 'https://apps.apple.com/tw/app/id6839511903',
+          docUrl: 'https://chingjen-taipei.github.io/threadsbar-docs/',
+          img: './assets/promo-threadsbar.jpg',
+          dot: '#E07148',
+          swatchBg: '#E07148'
+        },
+        {
+          id: 'fiftyfifty',
+          num: '04',
+          name: '五十分五十步',
+          pitch: '專注 50 分鐘・起身漫步 50 步防久坐',
+          devices: 'iPhone · Apple Watch',
+          storeUrl: 'https://apps.apple.com/app/id6843564212',
+          docUrl: 'https://chingjen-taipei.github.io/fiftyfifty-docs/',
+          img: './assets/promo-fiftyfifty.jpg',
+          dot: '#A8C868',
+          swatchBg: '#A8C868'
+        },
+        {
+          id: 'cubeview3d',
+          num: '05',
+          name: '國一三視圖',
+          pitch: '互動 3D 立體積木・三視圖一眼看懂',
+          devices: 'iPhone · iPad',
+          storeUrl: 'https://apps.apple.com/tw/app/id6844067696',
+          docUrl: 'https://chingjen-taipei.github.io/cubeview3d-docs/',
+          img: './assets/promo-cubeview3d.jpg',
+          dot: '#68AED4',
+          swatchBg: '#68AED4'
+        },
+        {
+          id: 'poseframe',
+          num: '06',
+          name: '框拍 PoseFrame',
+          pitch: '人像構圖線框引導・變綠就按快門',
+          devices: 'iPhone',
+          storeUrl: 'https://apps.apple.com/app/id6844441095',
+          docUrl: 'https://chingjen-taipei.github.io/poseframe-docs/',
+          img: './assets/promo-poseframe.jpg',
+          dot: '#F4CB78',
+          swatchBg: '#3A352F'
+        },
+        {
+          id: 'savefolio',
+          num: '07',
+          name: '存股記帳 SaveFolio',
+          pitch: '極簡股票資產、每日報酬日曆與日週年趨勢',
+          devices: 'iPhone',
+          storeUrl: 'https://apps.apple.com/tw/app/id6846513319',
+          docUrl: 'https://chingjen-taipei.github.io/savefolio-docs/',
+          img: './assets/promo-savefolio.jpg',
+          dot: '#6FBAB0',
+          swatchBg: '#6FBAB0'
+        }
+      ];
+
+      /* === Suitcase Interactive Pull-Out Engine === */
+      const scene = document.getElementById('suitcaseScene');
+      const pulledCard = document.getElementById('pulledCard');
+      const pulledDot = document.getElementById('pulledDot');
+      const pulledSerial = document.getElementById('pulledSerial');
+      const pulledPlate = document.getElementById('pulledPlate');
+      const pulledPlateNum = document.getElementById('pulledPlateNum');
+      const pulledPlateIcon = document.getElementById('pulledPlateIcon');
+      const pulledName = document.getElementById('pulledName');
+      const pulledPitch = document.getElementById('pulledPitch');
+      const pulledDevices = document.getElementById('pulledDevices');
+      const pulledStoreLink = document.getElementById('pulledStoreLink');
+      const pulledDocLink = document.getElementById('pulledDocLink');
+      const pulledCloseBtn = document.getElementById('pulledCloseBtn');
+      const pulledNextBtn = document.getElementById('pulledNextBtn');
+      const shuffleBtn = document.getElementById('shuffleAppBtn');
+      const tiles = Array.from(document.querySelectorAll('.app-tile[data-app-id]'));
+      const quickListEl = document.getElementById('quickAppList');
+      const quickToggleBtn = document.getElementById('quickAccordionToggle');
+      const quickToggleLabel = document.getElementById('quickAccordionLabel');
+
+      if (quickToggleBtn && quickListEl) {
+        quickToggleBtn.addEventListener('click', function () {
+          const isOpen = quickToggleBtn.getAttribute('aria-expanded') === 'true';
+          const next = !isOpen;
+          quickToggleBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+          quickListEl.hidden = !next;
+          if (quickToggleLabel) quickToggleLabel.textContent = next ? '收合清單' : '展開 7款';
+        });
+      }
+
+      let currentAppId = null;
+
+      /* Render Quick List synced with Suitcase tiles */
+      APPS.forEach(function (app) {
+        const tile = document.querySelector('.app-tile[data-app-id="' + app.id + '"]');
+        const iconHtml = tile ? tile.querySelector('.app-tile-icon').innerHTML : '';
+        const row = document.createElement('div');
+        row.className = 'quick-row';
+        row.setAttribute('data-quick-id', app.id);
+        row.innerHTML =
+          '<button class="quick-row-trigger" type="button">' +
+            '<span class="quick-swatch" style="background:' + app.swatchBg + ';">' + iconHtml + '</span>' +
+            '<span class="quick-info">' +
+              '<span class="quick-name" style="display:block;">' + app.num + ' · ' + app.name + '</span>' +
+              '<span class="quick-pitch" style="display:block;">' + app.pitch + '</span>' +
+            '</span>' +
+          '</button>' +
+          '<a class="quick-dl" href="' + app.storeUrl + '" target="_blank" rel="noopener noreferrer">App Store ↗</a>';
+
+        row.querySelector('.quick-row-trigger').addEventListener('click', function () {
+          pullAppOut(app.id, true);
+        });
+        quickListEl.appendChild(row);
+      });
+
+      function pullAppOut(appId, scrollToSuitcase) {
+        const app = APPS.find(function (a) { return a.id === appId; });
+        if (!app) return;
+
+        // If clicking the already-pulled tile again, tuck it back cleanly!
+        if (currentAppId === appId && !scrollToSuitcase) {
+          closeSuitcaseCard();
+          return;
+        }
+
+        currentAppId = appId;
+        scene.classList.add('has-pulled');
+
+        tiles.forEach(function (t) {
+          const active = t.getAttribute('data-app-id') === appId;
+          t.classList.toggle('is-pulled', active);
+          t.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        Array.from(document.querySelectorAll('.quick-row')).forEach(function (r) {
+          r.classList.toggle('is-active', r.getAttribute('data-quick-id') === appId);
+        });
+
+        // Update collector card contents (crisp retro vector plate + details)
+        const activeTile = document.querySelector('.app-tile[data-app-id="' + appId + '"]');
+        pulledDot.style.background = app.dot;
+        pulledSerial.textContent = 'NO.' + app.num + ' · 已從皮箱抽出';
+        if (pulledPlate) {
+          pulledPlate.style.background = app.swatchBg;
+          pulledPlate.style.color = (app.id === 'lightsout' || app.id === 'threadsbar' || app.id === 'cubeview3d' || app.id === 'poseframe') ? '#FAF8F3' : '#342F29';
+        }
+        if (pulledPlateNum) pulledPlateNum.textContent = 'NO.' + app.num;
+        if (pulledPlateIcon && activeTile) pulledPlateIcon.innerHTML = activeTile.querySelector('.app-tile-icon').innerHTML;
+        pulledName.textContent = app.name;
+        pulledPitch.textContent = app.pitch;
+        pulledDevices.textContent = app.devices;
+        pulledStoreLink.href = app.storeUrl;
+        pulledDocLink.href = app.docUrl;
+
+        // Retrigger physical spring draw-out animation from suitcase seam!
+        pulledCard.classList.remove('is-drawing');
+        void pulledCard.offsetWidth;
+        pulledCard.classList.add('is-drawing');
+
+        if (scrollToSuitcase) {
+          const sec = document.getElementById('suitcaseSection');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      function closeSuitcaseCard() {
+        currentAppId = null;
+        scene.classList.remove('has-pulled');
+        tiles.forEach(function (t) {
+          t.classList.remove('is-pulled');
+          t.setAttribute('aria-pressed', 'false');
+        });
+        Array.from(document.querySelectorAll('.quick-row')).forEach(function (r) {
+          r.classList.remove('is-active');
+        });
+      }
+
+      tiles.forEach(function (tile) {
+        tile.addEventListener('click', function () {
+          pullAppOut(tile.getAttribute('data-app-id'), false);
+        });
+      });
+
+      if (pulledCloseBtn) pulledCloseBtn.addEventListener('click', closeSuitcaseCard);
+
+      if (pulledNextBtn) {
+        pulledNextBtn.addEventListener('click', function () {
+          const idx = APPS.findIndex(function (a) { return a.id === currentAppId; });
+          const next = APPS[(idx + 1) % APPS.length];
+          pullAppOut(next.id, false);
+        });
+      }
+
+      if (shuffleBtn) {
+        shuffleBtn.addEventListener('click', function () {
+          const pool = APPS.filter(function (a) { return a.id !== currentAppId; });
+          const pick = pool[Math.floor(Math.random() * pool.length)] || APPS[0];
+          pullAppOut(pick.id, false);
+        });
+      }
+
+      /* Support deep link ?app=wakemotto to auto-pull that App out of suitcase */
+      const alias = { wakemotto: 'onethought', onethought: 'onethought', sleepproof: 'lightsout', lightsout: 'lightsout', threadsbar: 'threadsbar', fiftyfifty: 'fiftyfifty', cubeview3d: 'cubeview3d', poseframe: 'poseframe', savefolio: 'savefolio' };
+      try {
+        const q = (new URLSearchParams(window.location.search).get('app') || '').toLowerCase();
+        if (q && alias[q]) {
+          pullAppOut(alias[q], false);
+        }
+      } catch (_) {}
+
+      /* === Promo Video & Lightbox === */
       (function () {
         const heroVideo = document.getElementById('heroPromoVideo');
         const heroTrigger = document.getElementById('heroVideoTrigger');
@@ -1464,7 +2231,7 @@
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lightbox && !lightbox.hidden) closeLightbox(); });
       })();
 
-      /* Meadow Hoops Mini-Game */
+      /* === Studio Hoops Mini-Game === */
       (function () {
         const canvas = document.getElementById('hoopsCanvas');
         const scoreEl = document.getElementById('hoopsScore');
@@ -1476,29 +2243,26 @@
         const saveBest = function (v) { try { localStorage.setItem('meweal-paper-hoops-best', String(v)); } catch (_) {} };
         const GRAVITY = 0.30;
         const state = {
-          w: 360, h: 102, score: 0, best: readBest(), streak: 0,
-          ball: { x: 64, y: 86, vx: 0, vy: 0, r: 9, angle: 0, active: false, scored: false, prevY: 86 },
-          hoop: { x: 300, y: 57, rimW: 34, netWave: 0 },
+          w: 360, h: 100, score: 0, best: readBest(), streak: 0,
+          ball: { x: 64, y: 84, vx: 0, vy: 0, r: 9, angle: 0, active: false, scored: false, prevY: 84 },
+          hoop: { x: 300, y: 56, rimW: 34, netWave: 0 },
           drag: { down: false, sx: 0, sy: 0, cx: 0, cy: 0, moved: false },
           pops: [], sparkles: [], idleHint: true, rafId: null
         };
-        function updateUI(pop) {
-          if (scoreEl) {
-            scoreEl.textContent = pad2(state.score) + ' 球';
-            if (pop) { scoreEl.classList.remove('is-pop'); void scoreEl.offsetWidth; scoreEl.classList.add('is-pop'); setTimeout(function () { scoreEl.classList.remove('is-pop'); }, 160); }
-          }
+        function updateUI() {
+          if (scoreEl) scoreEl.textContent = pad2(state.score) + ' 球';
           if (bestEl) { bestEl.hidden = state.best <= 0; bestEl.textContent = 'BEST ' + pad2(state.best); }
         }
-        updateUI(false);
+        updateUI();
         function colors() {
           const dark = root.getAttribute('data-theme') === 'dark';
           return {
-            grass: '#7CB361',
-            ink: dark ? '#F8ECD8' : '#3A261E',
-            muted: dark ? '#C7B49E' : '#765D4E',
-            red: '#D14A26',
-            gold: '#F7C67E',
-            green: '#479362'
+            floor: '#A8C868',
+            ink: dark ? '#F2EBE0' : '#443E37',
+            muted: dark ? '#B9B0A2' : '#766D62',
+            red: '#C86042',
+            honey: '#F4CB78',
+            green: '#6A994E'
           };
         }
         function startX() { return Math.round(Math.max(44, Math.min(96, state.w * 0.22))); }
@@ -1573,7 +2337,7 @@
               h.netWave = 1;
               for (let i = 0; i < 8; i++) { const a = (Math.PI * 2 * i) / 8; state.sparkles.push({ x: h.x, y: h.y + 8, vx: Math.cos(a) * 2.2, vy: Math.sin(a) * 2.2 - 0.8, life: 1 }); }
               state.pops.push({ x: h.x - 10, y: h.y - 8, text: state.streak >= 2 ? 'SWISH ×' + state.streak : '+1', life: 1 });
-              updateUI(true);
+              updateUI();
             }
             const floorY = state.h - 6;
             if (b.y + b.r > floorY) {
@@ -1589,7 +2353,7 @@
         function draw() {
           const c = colors(), w = state.w, h = state.h, floorY = h - 6, hp = state.hoop, b = state.ball;
           ctx.clearRect(0, 0, w, h);
-          ctx.strokeStyle = c.grass; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+          ctx.strokeStyle = c.floor; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
           ctx.beginPath(); ctx.moveTo(14, floorY); ctx.lineTo(w - 14, floorY); ctx.stroke(); ctx.setLineDash([]);
           if (state.idleHint && !state.drag.down) {
             ctx.strokeStyle = c.muted; ctx.lineWidth = 1.2; ctx.setLineDash([3, 4]);
@@ -1606,17 +2370,17 @@
           const boardX = hp.x + hp.rimW * 0.5 + 3;
           ctx.strokeStyle = c.ink; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(boardX + 3, hp.y + 8); ctx.lineTo(boardX + 3, floorY); ctx.stroke();
-          ctx.fillStyle = c.gold; ctx.fillRect(boardX, hp.y - 28, 6, 36); ctx.strokeRect(boardX, hp.y - 28, 6, 36);
+          ctx.fillStyle = c.honey; ctx.fillRect(boardX, hp.y - 28, 6, 36); ctx.strokeRect(boardX, hp.y - 28, 6, 36);
           const sway = Math.sin(Date.now() * 0.025) * hp.netWave * 5;
           ctx.strokeStyle = c.muted; ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.moveTo(hp.x - 15, hp.y); ctx.lineTo(hp.x - 10 + sway, hp.y + 19); ctx.moveTo(hp.x + 15, hp.y); ctx.lineTo(hp.x + 10 + sway, hp.y + 19); ctx.stroke();
           ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.angle);
           ctx.fillStyle = c.red; ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#3A261E'; ctx.lineWidth = 1.9; ctx.stroke();
+          ctx.strokeStyle = '#342F29'; ctx.lineWidth = 1.9; ctx.stroke();
           ctx.beginPath(); ctx.moveTo(-b.r, 0); ctx.lineTo(b.r, 0); ctx.moveTo(0, -b.r); ctx.lineTo(0, b.r); ctx.stroke();
           ctx.restore();
           ctx.strokeStyle = c.red; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(hp.x - 17, hp.y); ctx.lineTo(hp.x + 20, hp.y); ctx.stroke();
-          for (let i = 0; i < state.sparkles.length; i++) { const s = state.sparkles[i]; ctx.fillStyle = c.gold; ctx.strokeStyle = '#3A261E'; ctx.beginPath(); ctx.arc(s.x, s.y, 2.7, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+          for (let i = 0; i < state.sparkles.length; i++) { const s = state.sparkles[i]; ctx.fillStyle = c.honey; ctx.strokeStyle = '#342F29'; ctx.beginPath(); ctx.arc(s.x, s.y, 2.7, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
           for (let i = 0; i < state.pops.length; i++) { const p = state.pops[i]; ctx.fillStyle = c.green; ctx.font = '900 12px "PingFang TC", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(p.text, p.x, p.y); }
         }
         function tick() {
@@ -1629,20 +2393,6 @@
         window.addEventListener('resize', resize);
         requestAnimationFrame(resize);
       })();
-
-      /* Filter Tabs & Deep Link */
-      const buttons = Array.from(document.querySelectorAll('.tab-btn'));
-      const items = Array.from(document.querySelectorAll('.shelf-item'));
-      const summary = document.getElementById('shelfSummary');
-      function applyFilter(filter) {
-        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === filter ? 'true' : 'false'); });
-        let vis = 0;
-        items.forEach(function (it) { const ok = filter === 'all' || it.getAttribute('data-app') === filter; it.hidden = !ok; if (ok) vis += 1; });
-        if (summary) summary.textContent = vis + '款作品 \u00B7 App Store';
-      }
-      buttons.forEach(function (b) { b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); }); });
-      const alias = { wakemotto: 'onethought', onethought: 'onethought', sleepproof: 'lightsout', lightsout: 'lightsout', threadsbar: 'threadsbar', fiftyfifty: 'fiftyfifty', cubeview3d: 'cubeview3d', poseframe: 'poseframe', savefolio: 'savefolio' };
-      try { const q = (new URLSearchParams(window.location.search).get('app') || '').toLowerCase(); if (q && alias[q]) applyFilter(alias[q]); } catch (_) {}
     })();
   </script>
 </body>
