@@ -395,12 +395,26 @@
       overflow: hidden;
       border: 2.2px solid var(--zs-ink);
       box-shadow: 3px 3px 0 var(--zs-honey);
-      background: #221D19 url('./assets/wakemotto-promo-poster.jpg?v=2027') center / cover no-repeat;
+      background: #221D19 url('https://i.ytimg.com/vi/K59ZxY7620o/oar2.jpg') center / cover no-repeat;
       flex-shrink: 0;
       cursor: pointer;
     }
 
     .hero-video-el { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .hero-video-iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 216px;
+      height: 384px;
+      border: 0;
+      transform: translate(-50%, -50%) scale(0.438);
+      transform-origin: center center;
+      pointer-events: none;
+      display: block;
+      background: transparent;
+    }
 
     .hero-video-pill {
       position: absolute;
@@ -416,6 +430,7 @@
       align-items: center;
       gap: 4px;
       pointer-events: none;
+      z-index: 2;
     }
 
     .rec-dot { width: 5.5px; height: 5.5px; border-radius: 999px; background: var(--zs-honey); }
@@ -433,7 +448,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 2;
+      z-index: 3;
     }
 
     .hero-video-mute svg { width: 13px; height: 13px; display: block; }
@@ -444,6 +459,7 @@
       left: 0; right: 0; bottom: 0;
       height: 3.5px;
       background: rgba(255, 255, 255, 0.24);
+      z-index: 2;
     }
 
     .hero-video-progress-bar {
@@ -1485,7 +1501,7 @@
       width: 100%; aspect-ratio: 9 / 16; max-height: min(68dvh, 560px);
       border-radius: 14px; overflow: hidden; border: 2px solid var(--zs-ink); background: #141210;
     }
-    .video-lightbox-player { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .video-lightbox-player { width: 100%; height: 100%; border: 0; display: block; background: #141210; }
     .video-lightbox-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     @media (max-width: 390px) {
@@ -1603,8 +1619,15 @@
         </div>
 
         <div class="hero-video-frame" id="heroVideoTrigger" role="button" tabindex="0" aria-label="點擊放大觀看敲醒 WakeMotto 完整影片">
-          <video class="hero-video-el" id="heroPromoVideo" src="./assets/wakemotto-promo.mp4?v=2027" poster="./assets/wakemotto-promo-poster.jpg?v=2027" autoplay muted loop playsinline preload="auto"></video>
-          <span class="hero-video-pill" aria-hidden="true"><span class="rec-dot"></span><span>0:08</span></span>
+          <iframe
+            class="hero-video-iframe"
+            id="heroPromoVideo"
+            src="https://www.youtube.com/embed/K59ZxY7620o?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=K59ZxY7620o&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;iv_load_policy=3&amp;fs=0&amp;disablekb=1&amp;enablejsapi=1"
+            title="敲醒 WakeMotto 宣傳影片（YouTube Shorts）"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+          <span class="hero-video-pill" aria-hidden="true"><span class="rec-dot"></span><span>0:09</span></span>
           <button class="hero-video-mute" id="heroMuteToggle" type="button" aria-label="開啟影片聲音" aria-pressed="false">
             <svg id="heroMuteIconOff" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 4.8 6.5 8H3.8v4h2.7l4 3.2V4.8Z"/><path d="m14 8 3.2 4M17.2 8 14 12"/></svg>
             <svg id="heroMuteIconOn" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M10.5 4.8 6.5 8H3.8v4h2.7l4 3.2V4.8Z"/><path d="M13.8 7.5a3.5 3.5 0 0 1 0 5M16 5.5a6.3 6.3 0 0 1 0 9"/></svg>
@@ -1937,13 +1960,21 @@
   <div class="video-lightbox" id="videoLightbox" role="dialog" aria-modal="true" aria-label="敲醒 WakeMotto 完整文宣影片" hidden>
     <div class="video-lightbox-sheet">
       <div class="video-lightbox-bar">
-        <span class="status-chip"><span class="live-dot" aria-hidden="true"></span>敲醒 WAKEMOTTO &middot; 0:08</span>
+        <span class="status-chip"><span class="live-dot" aria-hidden="true"></span>敲醒 WAKEMOTTO &middot; 0:09</span>
         <button class="video-lightbox-close" id="videoLightboxClose" type="button" aria-label="關閉影片視窗">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m4 4 8 8M12 4l-8 8"/></svg>
         </button>
       </div>
       <div class="video-lightbox-stage">
-        <video class="video-lightbox-player" id="lightboxPromoVideo" src="./assets/wakemotto-promo.mp4?v=2027" poster="./assets/wakemotto-promo-poster.jpg?v=2027" controls loop playsinline preload="none"></video>
+        <iframe
+          class="video-lightbox-player"
+          id="lightboxPromoVideo"
+          src="about:blank"
+          title="敲醒 WakeMotto 完整影片（YouTube Shorts）"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
       </div>
       <div class="video-lightbox-foot">
         <div>
@@ -2214,9 +2245,10 @@
         }
       } catch (_) {}
 
-      /* === Promo Video & Lightbox === */
+      /* === Promo Video & Lightbox (YouTube Shorts Stream) === */
       (function () {
-        const heroVideo = document.getElementById('heroPromoVideo');
+        const YT_VIDEO_ID = 'K59ZxY7620o';
+        const heroFrame = document.getElementById('heroPromoVideo');
         const heroTrigger = document.getElementById('heroVideoTrigger');
         const muteBtn = document.getElementById('heroMuteToggle');
         const muteOff = document.getElementById('heroMuteIconOff');
@@ -2224,53 +2256,137 @@
         const progressBar = document.getElementById('heroVideoProgress');
         const expandBtn = document.getElementById('heroVideoExpandBtn');
         const lightbox = document.getElementById('videoLightbox');
-        const lightboxVideo = document.getElementById('lightboxPromoVideo');
+        const lightboxFrame = document.getElementById('lightboxPromoVideo');
         const lightboxClose = document.getElementById('videoLightboxClose');
-        if (!heroVideo) return;
+        if (!heroFrame) return;
+
+        let heroPlayer = null;
+        let playerReady = false;
+        let isMuted = true;
+        let progressTimer = null;
+
+        function postYT(frame, func) {
+          if (!frame || !frame.contentWindow) return;
+          try {
+            frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: [] }), '*');
+          } catch (_) {}
+        }
 
         function syncMute() {
-          const m = heroVideo.muted;
-          if (muteBtn) muteBtn.setAttribute('aria-pressed', m ? 'false' : 'true');
-          if (muteOff) muteOff.hidden = !m;
-          if (muteOn) muteOn.hidden = m;
+          if (muteBtn) {
+            muteBtn.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
+            muteBtn.setAttribute('aria-label', isMuted ? '開啟影片聲音' : '關閉影片聲音');
+          }
+          if (muteOff) muteOff.hidden = !isMuted;
+          if (muteOn) muteOn.hidden = isMuted;
         }
         syncMute();
-        const tryPlay = function (v) { if (!v) return; const p = v.play(); if (p && p.catch) p.catch(function () {}); };
-        tryPlay(heroVideo);
 
-        heroVideo.addEventListener('timeupdate', function () {
-          if (!progressBar || !heroVideo.duration || !Number.isFinite(heroVideo.duration)) return;
-          progressBar.style.width = Math.max(0, Math.min(100, (heroVideo.currentTime / heroVideo.duration) * 100)).toFixed(1) + '%';
-        });
+        function startProgressLoop() {
+          if (progressTimer) return;
+          progressTimer = window.setInterval(function () {
+            if (!playerReady || !heroPlayer || (lightbox && !lightbox.hidden)) return;
+            try {
+              const dur = heroPlayer.getDuration ? heroPlayer.getDuration() : 0;
+              const cur = heroPlayer.getCurrentTime ? heroPlayer.getCurrentTime() : 0;
+              if (dur > 0 && Number.isFinite(dur) && Number.isFinite(cur) && progressBar) {
+                progressBar.style.width = Math.max(0, Math.min(100, (cur / dur) * 100)).toFixed(1) + '%';
+              }
+            } catch (_) {}
+          }, 200);
+        }
+
+        function initHeroPlayer() {
+          if (heroPlayer || !window.YT || !window.YT.Player) return;
+          heroPlayer = new window.YT.Player('heroPromoVideo', {
+            events: {
+              onReady: function (e) {
+                playerReady = true;
+                try {
+                  e.target.mute();
+                  e.target.playVideo();
+                } catch (_) {}
+                isMuted = true;
+                syncMute();
+                startProgressLoop();
+              },
+              onStateChange: function (e) {
+                if (window.YT && e.data === window.YT.PlayerState.ENDED) {
+                  try {
+                    e.target.seekTo(0, true);
+                    e.target.playVideo();
+                  } catch (_) {}
+                }
+              }
+            }
+          });
+        }
+
+        const prevYTReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          if (typeof prevYTReady === 'function') prevYTReady();
+          initHeroPlayer();
+        };
+        if (window.YT && window.YT.Player) {
+          initHeroPlayer();
+        } else {
+          const ytScript = document.createElement('script');
+          ytScript.src = 'https://www.youtube.com/iframe_api';
+          ytScript.async = true;
+          document.head.appendChild(ytScript);
+        }
 
         if (muteBtn) {
           muteBtn.addEventListener('click', function (e) {
             e.stopPropagation();
-            heroVideo.muted = !heroVideo.muted;
+            isMuted = !isMuted;
             syncMute();
-            if (heroVideo.paused) tryPlay(heroVideo);
+            if (playerReady && heroPlayer) {
+              try {
+                if (isMuted) {
+                  heroPlayer.mute();
+                } else {
+                  heroPlayer.unMute();
+                  heroPlayer.playVideo();
+                }
+              } catch (_) {}
+            } else {
+              postYT(heroFrame, isMuted ? 'mute' : 'unMute');
+              if (!isMuted) postYT(heroFrame, 'playVideo');
+            }
           });
         }
 
         function openLightbox() {
-          if (!lightbox || !lightboxVideo) return;
-          const t = heroVideo.currentTime || 0;
-          heroVideo.pause();
+          if (!lightbox || !lightboxFrame) return;
+          let startSec = 0;
+          if (playerReady && heroPlayer && heroPlayer.getCurrentTime) {
+            try { startSec = Math.floor(heroPlayer.getCurrentTime() || 0); } catch (_) {}
+          }
+          if (playerReady && heroPlayer && heroPlayer.pauseVideo) {
+            try { heroPlayer.pauseVideo(); } catch (_) {}
+          } else {
+            postYT(heroFrame, 'pauseVideo');
+          }
+          const qs =
+            'autoplay=1&mute=0&loop=1&playlist=' + YT_VIDEO_ID +
+            '&controls=1&playsinline=1&rel=0&modestbranding=1' +
+            (startSec > 0 ? '&start=' + startSec : '');
+          lightboxFrame.src = 'https://www.youtube.com/embed/' + YT_VIDEO_ID + '?' + qs;
           lightbox.hidden = false;
           document.body.style.overflow = 'hidden';
-          try { lightboxVideo.currentTime = t; } catch (_) {}
-          lightboxVideo.muted = false;
-          tryPlay(lightboxVideo);
         }
 
         function closeLightbox() {
           if (!lightbox || lightbox.hidden) return;
-          const t = lightboxVideo ? (lightboxVideo.currentTime || 0) : 0;
-          if (lightboxVideo) lightboxVideo.pause();
+          if (lightboxFrame) lightboxFrame.src = 'about:blank';
           lightbox.hidden = true;
           document.body.style.overflow = '';
-          try { heroVideo.currentTime = t; } catch (_) {}
-          tryPlay(heroVideo);
+          if (playerReady && heroPlayer && heroPlayer.playVideo) {
+            try { heroPlayer.playVideo(); } catch (_) {}
+          } else {
+            postYT(heroFrame, 'playVideo');
+          }
         }
 
         if (heroTrigger) {
