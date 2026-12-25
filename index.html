@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>MeWeAl Studio — iPhone 與 Apple Watch 日常小工具</title>
-  <meta name="description" content="MeWeAl Studio 家庭工作室 — 打開創意皮箱，抽出 7款 iPhone、iPad 與 Apple Watch 原創日常小工具，點開即可前往 App Store 下載或查看說明。" />
+  <title>MeWeAl Studio — iPhone 與 Apple Watch 日常小工具・原創 LINE 貼圖</title>
+  <meta name="description" content="MeWeAl Studio 家庭工作室 — 打開創意皮箱探索 7款 iPhone、iPad 與 Apple Watch 原創日常小工具，以及會隨背景變色的 MeWeAl 原創 LINE 貼圖。" />
   <meta property="og:site_name" content="MeWeAl Studio" />
-  <meta property="og:title" content="MeWeAl Studio｜家庭工作室 iOS 日常工具" />
-  <meta property="og:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具，7款原生作品收進創意皮箱，點開即可下載或了解詳情。" />
+  <meta property="og:title" content="MeWeAl Studio｜家庭工作室 iOS 日常工具與 LINE 貼圖" />
+  <meta property="og:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具與原創 LINE 貼圖，7款原生作品與變色灰藍小鯨魚貼圖一次收藏。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://chingjen-taipei.github.io/" />
   <meta property="og:locale" content="zh_TW" />
@@ -16,10 +16,10 @@
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="MeWeAl Studio（千本）家庭工作室 iOS 日常工具" />
+  <meta property="og:image:alt" content="MeWeAl Studio（千本）家庭工作室 iOS 日常工具與 LINE 貼圖" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="MeWeAl Studio｜家庭工作室 iOS 日常工具" />
-  <meta name="twitter:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具，7款原生作品收進創意皮箱，點開即可下載或了解詳情。" />
+  <meta name="twitter:title" content="MeWeAl Studio｜家庭工作室 iOS 日常工具與 LINE 貼圖" />
+  <meta name="twitter:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具與原創 LINE 貼圖，7款原生作品與變色灰藍小鯨魚貼圖一次收藏。" />
   <meta name="twitter:image" content="https://chingjen-taipei.github.io/assets/og-cover.png" />
   <meta name="twitter:image:alt" content="MeWeAl Studio（千本）家庭工作室 iOS 日常工具" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=2027c" />
@@ -1262,6 +1262,398 @@
       flex-shrink: 0;
     }
 
+    /* 3.8 LINE Original Stickers Showcase (Retro Zine + Live Light/Dark Color-Shift Preview) */
+    .sticker-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .sticker-feature-card {
+      position: relative;
+      background: var(--zs-card);
+      border: 2.5px solid var(--zs-ink);
+      border-radius: 20px;
+      box-shadow: 5px 5px 0 rgba(68, 62, 55, 0.22);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .sticker-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sticker-vol-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #238642;
+      color: #FAF8F3;
+      border: 1.8px solid var(--zs-ink);
+      font-family: var(--zs-font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .sticker-vol-tag--review {
+      background: var(--zs-terracotta);
+      color: #FAF8F3;
+    }
+
+    .sticker-price-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--zs-honey);
+      color: #342F29;
+      border: 1.8px solid var(--zs-ink);
+      font-family: var(--zs-font-mono);
+      font-size: 10.5px;
+      font-weight: 900;
+    }
+
+    .sticker-pack-title {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 900;
+      line-height: 1.28;
+      color: var(--zs-ink-strong);
+    }
+
+    .sticker-pack-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--zs-muted);
+    }
+
+    /* Interactive LINE Chat Room Color-Shift Simulator */
+    .line-chat-stage {
+      position: relative;
+      border: 2.2px solid var(--zs-ink);
+      border-radius: 15px;
+      overflow: hidden;
+      background-color: #93AAD6;
+      transition: background-color 280ms ease;
+    }
+
+    .line-chat-stage[data-chat-bg="dark"] {
+      background-color: #181818;
+    }
+
+    /* Subtle retro glossy arc sheen (DESIGN.md Pillar 2 & 4) */
+    .line-chat-stage::before {
+      content: "";
+      position: absolute;
+      top: -26px;
+      left: -26px;
+      width: 140px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.16) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .line-chat-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: rgba(52, 47, 41, 0.24);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(2px);
+    }
+
+    .line-chat-stage[data-chat-bg="dark"] .line-chat-bar {
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom-color: rgba(255, 255, 255, 0.10);
+    }
+
+    .line-chat-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FAF8F3;
+      text-shadow: 0 1px 1px rgba(24, 24, 24, 0.28);
+      min-width: 0;
+    }
+
+    .line-chat-mode-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #93AAD6;
+      border: 1.5px solid #FAF8F3;
+      flex-shrink: 0;
+      transition: background-color 240ms ease;
+    }
+
+    .line-chat-stage[data-chat-bg="dark"] .line-chat-mode-dot {
+      background: #181818;
+    }
+
+    .line-bg-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(24, 22, 19, 0.34);
+      border: 1.6px solid rgba(250, 248, 243, 0.72);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .line-bg-btn {
+      border: none;
+      background: transparent;
+      color: rgba(250, 248, 243, 0.88);
+      font-family: var(--zs-font-body);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease, transform 110ms ease;
+    }
+
+    .line-bg-btn.is-active {
+      background: #FAF8F3;
+      color: #342F29;
+      box-shadow: 0 1px 2px rgba(24, 22, 19, 0.28);
+    }
+
+    .line-bg-btn:active { transform: scale(0.95); }
+
+    .line-sticker-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 12px 10px 8px;
+    }
+
+    .line-sticker-item {
+      border: none;
+      background: transparent;
+      padding: 4px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 370 / 320;
+      transition: transform 190ms cubic-bezier(0.22, 1.32, 0.36, 1), background-color 160ms ease;
+    }
+
+    @media (hover: hover) {
+      .line-sticker-item:hover {
+        transform: translateY(-3px) scale(1.05);
+        background: rgba(255, 255, 255, 0.10);
+      }
+    }
+
+    .line-sticker-item:active {
+      transform: scale(0.94);
+    }
+
+    .line-sticker-item.is-popped {
+      animation: stickerPop 380ms cubic-bezier(0.22, 1.36, 0.36, 1);
+    }
+
+    @keyframes stickerPop {
+      0% { transform: scale(0.86); }
+      48% { transform: scale(1.14) rotate(-3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .line-sticker-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .line-chat-foot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: rgba(250, 248, 243, 0.92);
+      text-shadow: 0 1px 1px rgba(24, 24, 24, 0.25);
+    }
+
+    .line-chat-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(24, 22, 19, 0.34);
+      border: 1px solid rgba(250, 248, 243, 0.36);
+      font-family: var(--zs-font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .sticker-cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-line-primary {
+      flex: 1 1 168px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #279147 0%, #1E7A3A 100%);
+      border: 2px solid var(--zs-ink);
+      box-shadow: 2.5px 2.5px 0 var(--zs-ink);
+      color: #FAF8F3;
+      font-size: 12.5px;
+      font-weight: 900;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 110ms ease, box-shadow 110ms ease;
+    }
+
+    .btn-line-primary:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1px 1px 0 var(--zs-ink);
+    }
+
+    .btn-line-primary svg { width: 15px; height: 15px; display: block; flex-shrink: 0; }
+
+    .btn-sticker-creator {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: var(--zs-paper);
+      border: 2px solid var(--zs-ink);
+      box-shadow: 2px 2px 0 rgba(68, 62, 55, 0.22);
+      color: var(--zs-ink);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 110ms ease;
+    }
+
+    .btn-sticker-creator:active { transform: translate(1.5px, 1.5px); }
+
+    /* Pack #2 Teaser Card (Under Review — Coming Soon) */
+    .sticker-teaser-card {
+      background: var(--zs-card);
+      border: 2.2px solid var(--zs-ink);
+      border-radius: 18px;
+      box-shadow: 4px 4px 0 rgba(68, 62, 55, 0.18);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sticker-teaser-body {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .teaser-preview-strip {
+      width: 144px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 2px solid var(--zs-ink);
+      background-color: #93AAD6;
+      padding: 7px 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      transition: background-color 280ms ease;
+    }
+
+    .teaser-preview-strip[data-chat-bg="dark"] {
+      background-color: #181818;
+    }
+
+    .teaser-preview-strip img {
+      width: 100%;
+      aspect-ratio: 370 / 320;
+      object-fit: contain;
+      display: block;
+    }
+
+    .teaser-copy {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .teaser-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--zs-ink-strong);
+    }
+
+    .teaser-desc {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--zs-muted);
+    }
+
+    .teaser-follow-link {
+      align-self: flex-start;
+      margin-top: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--zs-paper);
+      border: 1.6px solid var(--zs-ink);
+      color: var(--zs-ink);
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
     /* 4. One-Tap Snake Mini-Game (Style A) */
     .snake-card {
       background: var(--zs-card);
@@ -1399,6 +1791,7 @@
     .postcard-icon-btn:active { transform: translate(2px, 2px); }
     .postcard-icon-btn svg { width: 30px; height: 30px; display: block; }
     .postcard-icon-btn--yt { background: var(--zs-terracotta); color: #FAF8F3; }
+    .postcard-icon-btn--line { background: #238642; color: #FAF8F3; }
     .postcard-icon-btn--gmail { background: var(--zs-paper); color: var(--zs-ink); }
     .postcard-icon-btn--picks { background: var(--zs-honey); color: #342F29; }
 
@@ -1435,23 +1828,25 @@
       max-width: 500px;
       background: var(--zs-stone);
       border-top: 2.5px solid var(--zs-ink);
-      padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
       z-index: 30;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
     }
 
     .tab-bar-link {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 8px 4px;
-      border-radius: 999px;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 14px;
       text-decoration: none;
-      font-size: 11.5px;
+      font-size: 10px;
       font-weight: 800;
+      line-height: 1.1;
       color: var(--zs-ink);
       border: 1.8px solid transparent;
       white-space: nowrap;
@@ -1509,10 +1904,12 @@
       .tray-grid { gap: 6px; }
       .app-tile { padding: 6px 2px 5px; }
       .app-tile-label { font-size: 9.5px; }
+      .sticker-teaser-body { flex-direction: column; align-items: stretch; }
+      .teaser-preview-strip { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .giant-robot-avatar, .robot-propeller, .sun-wiggle, .lid-prompt-pill, .pulled-card.is-drawing {
+      .giant-robot-avatar, .robot-propeller, .sun-wiggle, .lid-prompt-pill, .pulled-card.is-drawing, .line-sticker-item.is-popped {
         animation: none;
       }
     }
@@ -1524,9 +1921,9 @@
     <header class="zine-header" id="top">
       <div class="ghost-stamp-row" aria-hidden="true">
         <span>iOS APPS</span>
+        <span>LINE STICKERS</span>
         <span>TAIPEI</span>
         <span>FAMILY LAB</span>
-        <span>SHORTS</span>
       </div>
 
       <!-- Subtle Taipei 101 silhouette + 3-band muted retro rainbow + smiling sun -->
@@ -1881,6 +2278,99 @@
         <div class="quick-app-list" id="quickAppList" hidden></div>
       </section>
 
+      <!-- 3.8 MeWeAl Original LINE Stickers Showcase (Live Color-Shift Preview + 2-Pack Lineup) -->
+      <section id="lineStickersSection" aria-label="MeWeAl Studio 原創 LINE 貼圖小舖">
+        <div class="section-head">
+          <h2 class="section-title"><span class="swatch-dot" style="background:#238642;" aria-hidden="true"></span>LINE 貼圖小舖</h2>
+          <span class="status-chip"><span class="live-dot" aria-hidden="true"></span><span>2款系列 · 1款上架中</span></span>
+        </div>
+
+        <div class="sticker-stack">
+          <!-- Pack 01: Approved & Live -->
+          <article class="sticker-feature-card">
+            <div class="sticker-card-top">
+              <span class="sticker-vol-tag">VOL.01 · 已上架熱賣</span>
+              <span class="sticker-price-tag">32張 · NT$42</span>
+            </div>
+
+            <div>
+              <h3 class="sticker-pack-title">變色灰藍小鯨魚！超實用32字深淺秒回</h3>
+              <p class="sticker-pack-desc">會隨 LINE 背景自動變色的負空間小鯨魚！淺色藍底變身灰藍小鯨、深色模式秒變酷黑鯨，大字暖金 32 句高頻秒回，支援貼圖拼貼樂。</p>
+            </div>
+
+            <!-- Live Light/Dark LINE Chat Background Simulator -->
+            <div class="line-chat-stage" id="lineChatStage" data-chat-bg="light">
+              <div class="line-chat-bar">
+                <span class="line-chat-status">
+                  <span class="line-chat-mode-dot" aria-hidden="true"></span>
+                  <span id="lineChatModeText">LINE 淺色藍底 · 灰藍小鯨</span>
+                </span>
+                <div class="line-bg-switch" role="group" aria-label="切換 LINE 聊天室淺色或深色背景實測變色效果">
+                  <button class="line-bg-btn is-active" type="button" data-chat-mode="light" aria-pressed="true">☀️ 淺色</button>
+                  <button class="line-bg-btn" type="button" data-chat-mode="dark" aria-pressed="false">🌙 深色</button>
+                </div>
+              </div>
+
+              <div class="line-sticker-grid">
+                <button class="line-sticker-item" type="button" data-sticker-word="OK" aria-label="預覽貼圖：OK">
+                  <img src="./assets/line-stickers/whale-ok.png" alt="變色灰藍小鯨魚貼圖：OK" loading="lazy" />
+                </button>
+                <button class="line-sticker-item" type="button" data-sticker-word="收到" aria-label="預覽貼圖：收到">
+                  <img src="./assets/line-stickers/whale-received.png" alt="變色灰藍小鯨魚貼圖：收到" loading="lazy" />
+                </button>
+                <button class="line-sticker-item" type="button" data-sticker-word="謝謝" aria-label="預覽貼圖：謝謝">
+                  <img src="./assets/line-stickers/whale-thanks.png" alt="變色灰藍小鯨魚貼圖：謝謝" loading="lazy" />
+                </button>
+                <button class="line-sticker-item" type="button" data-sticker-word="水喔" aria-label="預覽貼圖：水喔">
+                  <img src="./assets/line-stickers/whale-nice.png" alt="變色灰藍小鯨魚貼圖：水喔" loading="lazy" />
+                </button>
+                <button class="line-sticker-item" type="button" data-sticker-word="笑死" aria-label="預覽貼圖：笑死">
+                  <img src="./assets/line-stickers/whale-lol.png" alt="變色灰藍小鯨魚貼圖：笑死" loading="lazy" />
+                </button>
+                <button class="line-sticker-item" type="button" data-sticker-word="+1" aria-label="預覽貼圖：+1">
+                  <img src="./assets/line-stickers/whale-plus1.png" alt="變色灰藍小鯨魚貼圖：+1" loading="lazy" />
+                </button>
+              </div>
+
+              <div class="line-chat-foot">
+                <span id="lineChatHint">👆 切換上方「淺色 / 深色」看小鯨魚變色！</span>
+                <span class="line-chat-pill">支援拼貼樂</span>
+              </div>
+            </div>
+
+            <div class="sticker-cta-row">
+              <a class="btn-line-primary" href="https://line.me/S/sticker/39045620" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5c-5.2 0-9.4 3.4-9.4 7.6 0 3.7 3.3 6.8 7.8 7.5.3.1.7.2.8.5.1.3 0 .8 0 1.1 0 0-.1.7-.1.8 0 .2-.1.9.8.5s5-3 6.8-5.1c1.3-1.4 2.7-3.1 2.7-5.3 0-4.2-4.2-7.6-9.4-7.6Z" fill="currentColor"/></svg>
+                <span>LINE 貼圖小舖購買 ↗</span>
+              </a>
+              <a class="btn-sticker-creator" href="https://line.me/S/shop/sticker/author/6924681" target="_blank" rel="noopener noreferrer">創作者主頁 ↗</a>
+            </div>
+          </article>
+
+          <!-- Pack 02: Under Review Teaser -->
+          <article class="sticker-teaser-card">
+            <div class="sticker-card-top">
+              <span class="sticker-vol-tag sticker-vol-tag--review">VOL.02 · LINE 審核中</span>
+              <span class="status-chip">16張 · 即將登場</span>
+            </div>
+
+            <div class="sticker-teaser-body">
+              <div class="teaser-preview-strip" id="lineTeaserStrip" data-chat-bg="light" aria-label="第二款探頭小狗貼圖搶先預覽">
+                <img src="./assets/line-stickers/dog-read.png" alt="探頭小狗貼圖預覽：已讀" loading="lazy" />
+                <img src="./assets/line-stickers/dog-ok.png" alt="探頭小狗貼圖預覽：OK" loading="lazy" />
+                <img src="./assets/line-stickers/dog-received.png" alt="探頭小狗貼圖預覽：收到" loading="lazy" />
+              </div>
+
+              <div class="teaser-copy">
+                <h3 class="teaser-title">探頭小狗！暖橘超大字 16 句秒回</h3>
+                <p class="teaser-desc">第二款 MeWeAl 原創貼圖審核中，過審後將同步上架至創作者主頁。</p>
+                <a class="teaser-follow-link" href="https://line.me/S/shop/sticker/author/6924681" target="_blank" rel="noopener noreferrer">追蹤 MeWeAl 創作者頁 ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- 4. One-Tap Snake Mini-Game -->
       <section id="snake" aria-label="點一下貪食蛇遊戲區">
         <div class="section-head">
@@ -1915,6 +2405,9 @@
           <a class="postcard-icon-btn postcard-icon-btn--yt" href="https://www.youtube.com/@MeWeAlStudio" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 頻道" title="YouTube">
             <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="23" height="17" rx="5.2" stroke="currentColor" stroke-width="2.2"/><path d="M11.6 10.4 18.2 14l-6.6 3.6v-7.2Z" fill="currentColor"/></svg>
           </a>
+          <a class="postcard-icon-btn postcard-icon-btn--line" href="https://line.me/S/shop/sticker/author/6924681" target="_blank" rel="noopener noreferrer" aria-label="前往 MeWeAl LINE 貼圖創作者主頁" title="LINE 貼圖小舖">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4.8c-5.8 0-10.4 3.8-10.4 8.4 0 4.1 3.7 7.6 8.7 8.3.3.1.8.2.9.6.1.3 0 .8 0 1.2 0 0-.1.7-.1.9 0 .3-.1 1 .9.5s5.5-3.3 7.5-5.6c1.4-1.6 2.9-3.4 2.9-5.9 0-4.6-4.6-8.4-10.4-8.4Z" fill="currentColor"/><circle cx="10.2" cy="13.2" r="1.4" fill="#238642"/><circle cx="14" cy="13.2" r="1.4" fill="#238642"/><circle cx="17.8" cy="13.2" r="1.4" fill="#238642"/></svg>
+          </a>
           <a class="postcard-icon-btn postcard-icon-btn--gmail" href="mailto:meweal.studio@gmail.com" aria-label="寄信聯絡（Gmail）" title="Gmail">
             <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="6" width="22" height="16" rx="3.4" fill="var(--zs-card)" stroke="currentColor" stroke-width="2.1"/><path d="M4.2 8.2 14 15.6l9.8-7.4" stroke="#C86042" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2 21.2V11.2M21.8 21.2V11.2" stroke="#C86042" stroke-width="2.2" stroke-linecap="round"/></svg>
           </a>
@@ -1937,9 +2430,13 @@
 
     <!-- Bottom Nav -->
     <nav class="tab-bar" aria-label="快速導覽">
-      <a class="tab-bar-link is-active" href="#suitcaseSection">
+      <a class="tab-bar-link is-active" href="#suitcaseSection" data-nav-target="suitcaseSection">
         <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="16" height="12" rx="2.5"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h3A1.5 1.5 0 0 1 14 4.5V6M3 11h16"/></svg>
         <span>皮箱 App</span>
+      </a>
+      <a class="tab-bar-link" href="#lineStickersSection" data-nav-target="lineStickersSection">
+        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.4c-4.4 0-8 2.9-8 6.5 0 3.2 2.8 5.9 6.6 6.4.4.1.6.3.6.7l-.2 1.7c0 .3.3.5.6.3 2.4-1.3 4.6-2.8 5.9-4.2 1.6-1.4 2.5-3.1 2.5-4.9 0-3.6-3.6-6.5-8-6.5Z"/><circle cx="8.3" cy="9.9" r="0.9" fill="currentColor" stroke="none"/><circle cx="11" cy="9.9" r="0.9" fill="currentColor" stroke="none"/><circle cx="13.7" cy="9.9" r="0.9" fill="currentColor" stroke="none"/></svg>
+        <span>LINE 貼圖</span>
       </a>
       <a class="tab-bar-link" href="https://meweal-picks.pages.dev/" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h12l-1 9.2a1.8 1.8 0 0 1-1.8 1.6H7.8A1.8 1.8 0 0 1 6 17.7L5 8.5Z"/><path d="M8.4 8.5V6.6a2.6 2.6 0 0 1 5.2 0v1.9"/></svg>
@@ -2244,6 +2741,77 @@
           pullAppOut(alias[q], false);
         }
       } catch (_) {}
+
+      /* === LINE Stickers Live Color-Shift Simulator & Nav Highlight === */
+      (function () {
+        const stage = document.getElementById('lineChatStage');
+        const teaser = document.getElementById('lineTeaserStrip');
+        const modeText = document.getElementById('lineChatModeText');
+        const hintEl = document.getElementById('lineChatHint');
+        const modeBtns = Array.from(document.querySelectorAll('.line-bg-btn[data-chat-mode]'));
+        const stickerBtns = Array.from(document.querySelectorAll('.line-sticker-item[data-sticker-word]'));
+
+        function setChatBg(mode) {
+          const isDark = mode === 'dark';
+          if (stage) stage.setAttribute('data-chat-bg', isDark ? 'dark' : 'light');
+          if (teaser) teaser.setAttribute('data-chat-bg', isDark ? 'dark' : 'light');
+          if (modeText) {
+            modeText.textContent = isDark ? 'LINE 深色模式 · 秒變酷黑鯨' : 'LINE 淺色藍底 · 灰藍小鯨';
+          }
+          modeBtns.forEach(function (btn) {
+            const active = btn.getAttribute('data-chat-mode') === (isDark ? 'dark' : 'light');
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        }
+
+        modeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setChatBg(btn.getAttribute('data-chat-mode'));
+          });
+        });
+
+        stickerBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const word = btn.getAttribute('data-sticker-word') || '';
+            btn.classList.remove('is-popped');
+            void btn.offsetWidth;
+            btn.classList.add('is-popped');
+            if (hintEl && word) {
+              const now = new Date();
+              const hh = String(now.getHours()).padStart(2, '0');
+              const mm = String(now.getMinutes()).padStart(2, '0');
+              hintEl.textContent = '已試傳「' + word + '」· 已讀 ' + hh + ':' + mm;
+            }
+          });
+        });
+
+        const navLinks = Array.from(document.querySelectorAll('.tab-bar-link[data-nav-target]'));
+        function setActiveNav(targetId) {
+          navLinks.forEach(function (link) {
+            link.classList.toggle('is-active', link.getAttribute('data-nav-target') === targetId);
+          });
+        }
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            setActiveNav(link.getAttribute('data-nav-target'));
+          });
+        });
+
+        if ('IntersectionObserver' in window) {
+          const observed = ['suitcaseSection', 'lineStickersSection']
+            .map(function (id) { return document.getElementById(id); })
+            .filter(Boolean);
+          if (observed.length) {
+            const io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) setActiveNav(entry.target.id);
+              });
+            }, { rootMargin: '-30% 0px -45% 0px', threshold: 0.1 });
+            observed.forEach(function (el) { io.observe(el); });
+          }
+        }
+      })();
 
       /* === Promo Video & Lightbox (YouTube Shorts Stream) === */
       (function () {
