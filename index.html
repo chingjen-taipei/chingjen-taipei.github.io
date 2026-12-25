@@ -7,7 +7,7 @@
   <meta name="description" content="MeWeAl Studio 家庭工作室 — 打開創意皮箱探索 7款 iPhone、iPad 與 Apple Watch 原創日常小工具，以及會隨背景變色的 MeWeAl 原創 LINE 貼圖。" />
   <meta property="og:site_name" content="MeWeAl Studio" />
   <meta property="og:title" content="MeWeAl Studio｜家庭工作室 iOS 日常工具與 LINE 貼圖" />
-  <meta property="og:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具與原創 LINE 貼圖，7款原生作品與變色灰藍小鯨魚貼圖一次收藏。" />
+  <meta property="og:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具與原創 LINE 貼圖，7款原生作品與小鯨魚高頻秒回貼圖一次收藏。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://chingjen-taipei.github.io/" />
   <meta property="og:locale" content="zh_TW" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="MeWeAl Studio（千本）家庭工作室 iOS 日常工具與 LINE 貼圖" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="MeWeAl Studio｜家庭工作室 iOS 日常工具與 LINE 貼圖" />
-  <meta name="twitter:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具與原創 LINE 貼圖，7款原生作品與變色灰藍小鯨魚貼圖一次收藏。" />
+  <meta name="twitter:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具與原創 LINE 貼圖，7款原生作品與小鯨魚高頻秒回貼圖一次收藏。" />
   <meta name="twitter:image" content="https://chingjen-taipei.github.io/assets/og-cover.png" />
   <meta name="twitter:image:alt" content="MeWeAl Studio（千本）家庭工作室 iOS 日常工具" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=2027c" />
@@ -1304,11 +1304,6 @@
       letter-spacing: 0.03em;
     }
 
-    .sticker-vol-tag--review {
-      background: var(--zs-terracotta);
-      color: #FAF8F3;
-    }
-
     .sticker-price-tag {
       display: inline-flex;
       align-items: center;
@@ -1325,18 +1320,10 @@
 
     .sticker-pack-title {
       margin: 0;
-      font-size: 17.5px;
+      font-size: 18px;
       font-weight: 900;
-      line-height: 1.28;
+      line-height: 1.25;
       color: var(--zs-ink-strong);
-    }
-
-    .sticker-pack-desc {
-      margin: 4px 0 0;
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.5;
-      color: var(--zs-muted);
     }
 
     /* Interactive LINE Chat Room Color-Shift Simulator */
@@ -1572,87 +1559,6 @@
     }
 
     .btn-sticker-creator:active { transform: translate(1.5px, 1.5px); }
-
-    /* Pack #2 Teaser Card (Under Review — Coming Soon) */
-    .sticker-teaser-card {
-      background: var(--zs-card);
-      border: 2.2px solid var(--zs-ink);
-      border-radius: 18px;
-      box-shadow: 4px 4px 0 rgba(68, 62, 55, 0.18);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .sticker-teaser-body {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .teaser-preview-strip {
-      width: 144px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      border: 2px solid var(--zs-ink);
-      background-color: #93AAD6;
-      padding: 7px 6px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 3px;
-      transition: background-color 280ms ease;
-    }
-
-    .teaser-preview-strip[data-chat-bg="dark"] {
-      background-color: #181818;
-    }
-
-    .teaser-preview-strip img {
-      width: 100%;
-      aspect-ratio: 370 / 320;
-      object-fit: contain;
-      display: block;
-    }
-
-    .teaser-copy {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .teaser-title {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 900;
-      line-height: 1.25;
-      color: var(--zs-ink-strong);
-    }
-
-    .teaser-desc {
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--zs-muted);
-    }
-
-    .teaser-follow-link {
-      align-self: flex-start;
-      margin-top: 3px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--zs-paper);
-      border: 1.6px solid var(--zs-ink);
-      color: var(--zs-ink);
-      font-size: 11px;
-      font-weight: 800;
-      text-decoration: none;
-    }
 
     /* 4. One-Tap Snake Mini-Game (Style A) */
     .snake-card {
@@ -1904,8 +1810,6 @@
       .tray-grid { gap: 6px; }
       .app-tile { padding: 6px 2px 5px; }
       .app-tile-label { font-size: 9.5px; }
-      .sticker-teaser-body { flex-direction: column; align-items: stretch; }
-      .teaser-preview-strip { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2278,25 +2182,21 @@
         <div class="quick-app-list" id="quickAppList" hidden></div>
       </section>
 
-      <!-- 3.8 MeWeAl Original LINE Stickers Showcase (Live Color-Shift Preview + 2-Pack Lineup) -->
+      <!-- 3.8 MeWeAl Original LINE Stickers Showcase (Live Color-Shift Preview) -->
       <section id="lineStickersSection" aria-label="MeWeAl Studio 原創 LINE 貼圖小舖">
         <div class="section-head">
           <h2 class="section-title"><span class="swatch-dot" style="background:#238642;" aria-hidden="true"></span>LINE 貼圖小舖</h2>
-          <span class="status-chip"><span class="live-dot" aria-hidden="true"></span><span>2款系列 · 1款上架中</span></span>
+          <span class="status-chip"><span class="live-dot" aria-hidden="true"></span><span>原創貼圖 · 上架中</span></span>
         </div>
 
         <div class="sticker-stack">
-          <!-- Pack 01: Approved & Live -->
           <article class="sticker-feature-card">
             <div class="sticker-card-top">
-              <span class="sticker-vol-tag">VOL.01 · 已上架熱賣</span>
+              <span class="sticker-vol-tag">已上架熱賣</span>
               <span class="sticker-price-tag">32張 · NT$42</span>
             </div>
 
-            <div>
-              <h3 class="sticker-pack-title">變色灰藍小鯨魚！超實用32字深淺秒回</h3>
-              <p class="sticker-pack-desc">會隨 LINE 背景自動變色的負空間小鯨魚！淺色藍底變身灰藍小鯨、深色模式秒變酷黑鯨，大字暖金 32 句高頻秒回，支援貼圖拼貼樂。</p>
-            </div>
+            <h3 class="sticker-pack-title">小鯨魚 高頻秒回</h3>
 
             <!-- Live Light/Dark LINE Chat Background Simulator -->
             <div class="line-chat-stage" id="lineChatStage" data-chat-bg="light">
@@ -2313,22 +2213,22 @@
 
               <div class="line-sticker-grid">
                 <button class="line-sticker-item" type="button" data-sticker-word="OK" aria-label="預覽貼圖：OK">
-                  <img src="./assets/line-stickers/whale-ok.png" alt="變色灰藍小鯨魚貼圖：OK" loading="lazy" />
+                  <img src="./assets/line-stickers/whale-ok.png" alt="小鯨魚高頻秒回貼圖：OK" loading="lazy" />
                 </button>
                 <button class="line-sticker-item" type="button" data-sticker-word="收到" aria-label="預覽貼圖：收到">
-                  <img src="./assets/line-stickers/whale-received.png" alt="變色灰藍小鯨魚貼圖：收到" loading="lazy" />
+                  <img src="./assets/line-stickers/whale-received.png" alt="小鯨魚高頻秒回貼圖：收到" loading="lazy" />
                 </button>
                 <button class="line-sticker-item" type="button" data-sticker-word="謝謝" aria-label="預覽貼圖：謝謝">
-                  <img src="./assets/line-stickers/whale-thanks.png" alt="變色灰藍小鯨魚貼圖：謝謝" loading="lazy" />
+                  <img src="./assets/line-stickers/whale-thanks.png" alt="小鯨魚高頻秒回貼圖：謝謝" loading="lazy" />
                 </button>
                 <button class="line-sticker-item" type="button" data-sticker-word="水喔" aria-label="預覽貼圖：水喔">
-                  <img src="./assets/line-stickers/whale-nice.png" alt="變色灰藍小鯨魚貼圖：水喔" loading="lazy" />
+                  <img src="./assets/line-stickers/whale-nice.png" alt="小鯨魚高頻秒回貼圖：水喔" loading="lazy" />
                 </button>
                 <button class="line-sticker-item" type="button" data-sticker-word="笑死" aria-label="預覽貼圖：笑死">
-                  <img src="./assets/line-stickers/whale-lol.png" alt="變色灰藍小鯨魚貼圖：笑死" loading="lazy" />
+                  <img src="./assets/line-stickers/whale-lol.png" alt="小鯨魚高頻秒回貼圖：笑死" loading="lazy" />
                 </button>
                 <button class="line-sticker-item" type="button" data-sticker-word="+1" aria-label="預覽貼圖：+1">
-                  <img src="./assets/line-stickers/whale-plus1.png" alt="變色灰藍小鯨魚貼圖：+1" loading="lazy" />
+                  <img src="./assets/line-stickers/whale-plus1.png" alt="小鯨魚高頻秒回貼圖：+1" loading="lazy" />
                 </button>
               </div>
 
@@ -2344,28 +2244,6 @@
                 <span>LINE 貼圖小舖購買 ↗</span>
               </a>
               <a class="btn-sticker-creator" href="https://line.me/S/shop/sticker/author/6924681" target="_blank" rel="noopener noreferrer">創作者主頁 ↗</a>
-            </div>
-          </article>
-
-          <!-- Pack 02: Under Review Teaser -->
-          <article class="sticker-teaser-card">
-            <div class="sticker-card-top">
-              <span class="sticker-vol-tag sticker-vol-tag--review">VOL.02 · LINE 審核中</span>
-              <span class="status-chip">16張 · 即將登場</span>
-            </div>
-
-            <div class="sticker-teaser-body">
-              <div class="teaser-preview-strip" id="lineTeaserStrip" data-chat-bg="light" aria-label="第二款探頭小狗貼圖搶先預覽">
-                <img src="./assets/line-stickers/dog-read.png" alt="探頭小狗貼圖預覽：已讀" loading="lazy" />
-                <img src="./assets/line-stickers/dog-ok.png" alt="探頭小狗貼圖預覽：OK" loading="lazy" />
-                <img src="./assets/line-stickers/dog-received.png" alt="探頭小狗貼圖預覽：收到" loading="lazy" />
-              </div>
-
-              <div class="teaser-copy">
-                <h3 class="teaser-title">探頭小狗！暖橘超大字 16 句秒回</h3>
-                <p class="teaser-desc">第二款 MeWeAl 原創貼圖審核中，過審後將同步上架至創作者主頁。</p>
-                <a class="teaser-follow-link" href="https://line.me/S/shop/sticker/author/6924681" target="_blank" rel="noopener noreferrer">追蹤 MeWeAl 創作者頁 ↗</a>
-              </div>
             </div>
           </article>
         </div>
@@ -2745,7 +2623,6 @@
       /* === LINE Stickers Live Color-Shift Simulator & Nav Highlight === */
       (function () {
         const stage = document.getElementById('lineChatStage');
-        const teaser = document.getElementById('lineTeaserStrip');
         const modeText = document.getElementById('lineChatModeText');
         const hintEl = document.getElementById('lineChatHint');
         const modeBtns = Array.from(document.querySelectorAll('.line-bg-btn[data-chat-mode]'));
@@ -2754,7 +2631,6 @@
         function setChatBg(mode) {
           const isDark = mode === 'dark';
           if (stage) stage.setAttribute('data-chat-bg', isDark ? 'dark' : 'light');
-          if (teaser) teaser.setAttribute('data-chat-bg', isDark ? 'dark' : 'light');
           if (modeText) {
             modeText.textContent = isDark ? 'LINE 深色模式 · 秒變酷黑鯨' : 'LINE 淺色藍底 · 灰藍小鯨';
           }
