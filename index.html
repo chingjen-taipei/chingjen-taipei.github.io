@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>MeWeAl Studio — iPhone 與 Apple Watch 日常小工具・原創 LINE 貼圖</title>
-  <meta name="description" content="MeWeAl Studio 家庭工作室 — 打開創意皮箱探索 7款 iPhone、iPad 與 Apple Watch 原創日常小工具，以及會隨背景變色的 MeWeAl 原創 LINE 貼圖。" />
+  <meta name="description" content="MeWeAl Studio 家庭工作室 — 打開創意皮箱探索 8款 iPhone、iPad 與 Apple Watch 原創日常小工具，以及會隨背景變色的 MeWeAl 原創 LINE 貼圖。" />
   <meta property="og:site_name" content="MeWeAl Studio" />
   <meta property="og:title" content="MeWeAl Studio｜家庭工作室 iOS 日常工具與 LINE 貼圖" />
-  <meta property="og:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具與原創 LINE 貼圖，7款原生作品與小鯨魚高頻秒回貼圖一次收藏。" />
+  <meta property="og:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具與原創 LINE 貼圖，8款原生作品與小鯨魚高頻秒回貼圖一次收藏。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://chingjen-taipei.github.io/" />
   <meta property="og:locale" content="zh_TW" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="MeWeAl Studio（千本）家庭工作室 iOS 日常工具與 LINE 貼圖" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="MeWeAl Studio｜家庭工作室 iOS 日常工具與 LINE 貼圖" />
-  <meta name="twitter:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具與原創 LINE 貼圖，7款原生作品與小鯨魚高頻秒回貼圖一次收藏。" />
+  <meta name="twitter:description" content="只做自己每天愛用的 iPhone 與 Apple Watch 小工具與原創 LINE 貼圖，8款原生作品與小鯨魚高頻秒回貼圖一次收藏。" />
   <meta name="twitter:image" content="https://chingjen-taipei.github.io/assets/og-cover.png" />
   <meta name="twitter:image:alt" content="MeWeAl Studio（千本）家庭工作室 iOS 日常工具" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=2027c" />
@@ -1068,7 +1068,7 @@
       max-width: 100%;
     }
 
-    /* 7 Distinct Retro Swatch Colors + 1 Mystery Shuffle Slot */
+    /* 8 Distinct Retro Swatch Colors */
     .tile--honey { background: var(--zs-honey); color: #342F29; }
     .tile--navy { background: var(--zs-navy); color: #FAF8F3; }
     .tile--coral { background: var(--zs-coral); color: #FAF8F3; }
@@ -1076,9 +1076,20 @@
     .tile--sky { background: var(--zs-sky); color: #FAF8F3; }
     .tile--espresso { background: #3A352F; color: var(--zs-honey); }
     .tile--teal { background: var(--zs-teal); color: #342F29; }
-    .tile--shuffle {
-      background: repeating-linear-gradient(135deg, #FAF8F3 0 8px, #EFEAE0 8px 16px);
-      color: #443E37;
+    .tile--aqua { background: #9CE0CE; color: #243832; }
+    .shuffle-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--zs-honey);
+      border: 1.8px solid var(--zs-ink);
+      font-family: var(--zs-font-body);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #342F29;
+      cursor: pointer;
     }
 
     /* Suitcase Front Leather Edge, Twin Brass Clasps & Bottom Handle */
@@ -2071,11 +2082,14 @@
         </div>
       </section>
 
-      <!-- 3. INTERACTIVE CREATOR'S SUITCASE — 7 Apps Inside, Pull Out on Click! -->
-      <section id="suitcaseSection" aria-label="MeWeAl 創意皮箱：7 款 App 互動展示">
+      <!-- 3. INTERACTIVE CREATOR'S SUITCASE — 8 Apps Inside, Pull Out on Click! -->
+      <section id="suitcaseSection" aria-label="MeWeAl 創意皮箱：8 款 App 互動展示">
         <div class="section-head">
           <h2 class="section-title"><span class="swatch-dot" aria-hidden="true"></span>創意皮箱 · App 收藏盒</h2>
-          <span class="status-chip"><span class="live-dot" aria-hidden="true"></span><span>7款原生作品</span></span>
+          <div style="display:inline-flex;align-items:center;gap:6px;">
+            <button class="shuffle-chip-btn" type="button" id="shuffleAppBtn" title="隨機從皮箱抽出一款 App">★ 隨機抽</button>
+            <span class="status-chip"><span class="live-dot" aria-hidden="true"></span><span>8款原生作品</span></span>
+          </div>
         </div>
 
         <div class="suitcase-scene" id="suitcaseScene">
@@ -2133,7 +2147,7 @@
                     <path d="M22 31.5c2 2 6 2 8 0" stroke="#443E37" stroke-width="2" stroke-linecap="round"/>
                   </g>
                 </svg>
-                <span class="lid-prompt-pill">👇 點下方皮箱內的 7 款 App 抽出來看看！</span>
+                <span class="lid-prompt-pill">👇 點下方皮箱內的 8 款 App 抽出來看看！</span>
               </div>
 
               <!-- Pulled-Out Collector Card Stage (animates upward from suitcase!) -->
@@ -2258,14 +2272,14 @@
                 </button>
               </div>
 
-              <!-- Slot 08: Random Surprise Pull! -->
-              <div class="tray-well tray-well--shuffle">
-                <button class="app-tile tile--shuffle" type="button" id="shuffleAppBtn" title="隨機從皮箱抽出一款 App">
-                  <span class="app-tile-num">★</span>
+              <!-- Slot 08: KoiVend -->
+              <div class="tray-well">
+                <button class="app-tile tile--aqua" type="button" data-app-id="koivend">
+                  <span class="app-tile-num">08</span>
                   <span class="app-tile-icon" aria-hidden="true">
-                    <svg viewBox="0 0 36 36" fill="none"><path d="M18 5l3 8.5L29.5 16.5 21 19.5 18 28l-3-8.5L6.5 16.5 15 13.5 18 5Z" fill="#F4CB78" stroke="#342F29" stroke-width="2" stroke-linejoin="round"/><circle cx="28" cy="8" r="2.2" fill="#C86042"/></svg>
+                    <svg viewBox="0 0 36 36" fill="none"><path d="M25.5 20.5 32 14.5 30.2 20.8 32 27 25.5 20.5Z" fill="#F9D667" stroke="#342F29" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="16.2" cy="20.8" rx="10.8" ry="7.6" fill="#FAF8F3" stroke="#342F29" stroke-width="2"/><circle cx="13.5" cy="18.2" r="3.4" fill="#EE6D5B"/><circle cx="20.6" cy="22.4" r="2.7" fill="#F9D667"/><circle cx="10.4" cy="20.2" r="1.5" fill="#342F29"/><path d="M11.6 13.2 12.6 8.2 16.2 11.2 19.8 8.2 20.8 13.2Z" fill="#F9D667" stroke="#342F29" stroke-width="1.7" stroke-linejoin="round"/></svg>
                   </span>
-                  <span class="app-tile-label">隨機抽</span>
+                  <span class="app-tile-label">十元餵魚</span>
                 </button>
               </div>
             </div>
@@ -2281,14 +2295,14 @@
       </section>
 
       <!-- 3.5 Direct Quick List (Collapsed by default; click to expand & synced with Suitcase!) -->
-      <section aria-label="7款 App 快速列表">
+      <section aria-label="8款 App 快速列表">
         <button class="quick-accordion-toggle" id="quickAccordionToggle" type="button" aria-expanded="false" aria-controls="quickAppList">
           <span class="quick-accordion-left">
             <span class="swatch-dot" style="background:var(--zs-teal);" aria-hidden="true"></span>
             <span>全部作品一覽</span>
           </span>
           <span class="quick-accordion-pill">
-            <span id="quickAccordionLabel">展開 7款</span>
+            <span id="quickAccordionLabel">展開 8款</span>
             <span class="quick-accordion-chevron" aria-hidden="true">▾</span>
           </span>
         </button>
@@ -2590,6 +2604,19 @@
           img: './assets/promo-savefolio.jpg',
           dot: '#6FBAB0',
           swatchBg: '#6FBAB0'
+        },
+        {
+          id: 'koivend',
+          num: '08',
+          name: '十元餵魚 KoiVend',
+          pitch: '公園販賣機錦鯉搶食・多材質 ASMR 池塘',
+          devices: 'iPhone · Widget · Dynamic Island',
+          storeUrl: 'https://chingjen-taipei.github.io/koivend-docs/',
+          storeLabel: '審核中',
+          docUrl: 'https://chingjen-taipei.github.io/koivend-docs/',
+          img: './assets/promo-koivend.jpg',
+          dot: '#EE8373',
+          swatchBg: '#9CE0CE'
         }
       ];
 
@@ -2620,7 +2647,7 @@
           const next = !isOpen;
           quickToggleBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
           quickListEl.hidden = !next;
-          if (quickToggleLabel) quickToggleLabel.textContent = next ? '收合清單' : '展開 7款';
+          if (quickToggleLabel) quickToggleLabel.textContent = next ? '收合清單' : '展開 8款';
         });
       }
 
@@ -2641,7 +2668,7 @@
               '<span class="quick-pitch" style="display:block;">' + app.pitch + '</span>' +
             '</span>' +
           '</button>' +
-          '<a class="quick-dl" href="' + app.storeUrl + '" target="_blank" rel="noopener noreferrer">App Store ↗</a>';
+          '<a class="quick-dl" href="' + app.storeUrl + '" target="_blank" rel="noopener noreferrer">' + (app.storeLabel || 'App Store ↗') + '</a>';
 
         row.querySelector('.quick-row-trigger').addEventListener('click', function () {
           pullAppOut(app.id, true);
@@ -2686,6 +2713,8 @@
         pulledPitch.textContent = app.pitch;
         pulledDevices.textContent = app.devices;
         pulledStoreLink.href = app.storeUrl;
+        const pulledStoreSpan = pulledStoreLink.querySelector('span');
+        if (pulledStoreSpan) pulledStoreSpan.textContent = app.storeLabel ? (app.storeLabel + ' · 產品頁') : 'App Store 下載';
         pulledDocLink.href = app.docUrl;
 
         // Retrigger physical spring draw-out animation from suitcase seam!
@@ -2736,7 +2765,7 @@
       }
 
       /* Support deep link ?app=wakemotto to auto-pull that App out of suitcase */
-      const alias = { wakemotto: 'onethought', onethought: 'onethought', sleepproof: 'lightsout', lightsout: 'lightsout', threadsbar: 'threadsbar', fiftyfifty: 'fiftyfifty', cubeview3d: 'cubeview3d', poseframe: 'poseframe', savefolio: 'savefolio' };
+      const alias = { wakemotto: 'onethought', onethought: 'onethought', sleepproof: 'lightsout', lightsout: 'lightsout', threadsbar: 'threadsbar', fiftyfifty: 'fiftyfifty', cubeview3d: 'cubeview3d', poseframe: 'poseframe', savefolio: 'savefolio', koivend: 'koivend' };
       try {
         const q = (new URLSearchParams(window.location.search).get('app') || '').toLowerCase();
         if (q && alias[q]) {
