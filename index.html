@@ -161,6 +161,38 @@
       user-select: none;
     }
 
+    /* Subtle Top-Right Visitor Counter (Quiet Vintage Zine Stamp) */
+    .visit-counter {
+      position: absolute;
+      top: calc(30px + env(safe-area-inset-top, 0px));
+      right: 20px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--zs-font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: var(--zs-ink);
+      opacity: 0.34;
+      user-select: none;
+      transition: opacity 180ms ease;
+    }
+
+    .visit-counter:hover {
+      opacity: 0.72;
+    }
+
+    .visit-counter svg {
+      width: 11px;
+      height: 11px;
+      display: block;
+      flex-shrink: 0;
+    }
+
     /* White Die-Cut Sticker Capsule Ribbon inside Header */
     .ribbon-wrapper {
       position: relative;
@@ -1979,6 +2011,11 @@
           </g>
         </g>
       </svg>
+
+      <div class="visit-counter" id="visitCounter" title="到訪次數：1,000" aria-label="到訪次數 1,000">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.6 8s2.3-4 6.4-4 6.4 4 6.4 4-2.3 4-6.4 4-6.4-4-6.4-4Z"/><circle cx="8" cy="8" r="1.8"/></svg>
+        <span id="visitCountValue">1,000</span>
+      </div>
 
       <div class="ribbon-wrapper">
         <div class="ribbon-popout">MeWeAl!</div>
@@ -3949,6 +3986,63 @@
           }, 360);
           requestAnimationFrame(loop);
         });
+      })();
+
+      /* === Subtle Top-Right Visitor Counter (Base: 1,000 + Live Abacus Counter) === */
+      (function () {
+        const counterEl = document.getElementById('visitCounter');
+        const valueEl = document.getElementById('visitCountValue');
+        if (!counterEl || !valueEl) return;
+
+        const BASE_COUNT = 1000;
+        const STORAGE_KEY = 'meweal-visit-count';
+        const NAMESPACE = 'chingjen-taipei.github.io';
+        const KEY = 'visits';
+
+        function formatCount(n) {
+          return Number(n).toLocaleString('en-US');
+        }
+
+        function readCached() {
+          try {
+            const v = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
+            return Number.isFinite(v) && v >= BASE_COUNT ? v : BASE_COUNT;
+          } catch (_) {
+            return BASE_COUNT;
+          }
+        }
+
+        function render(total) {
+          const safeTotal = Math.max(BASE_COUNT, Math.floor(total));
+          const formatted = formatCount(safeTotal);
+          valueEl.textContent = formatted;
+          counterEl.setAttribute('title', '到訪次數：' + formatted);
+          counterEl.setAttribute('aria-label', '到訪次數 ' + formatted);
+          try { localStorage.setItem(STORAGE_KEY, String(safeTotal)); } catch (_) {}
+        }
+
+        render(readCached());
+
+        const isLocalPreview =
+          window.location.protocol === 'file:' ||
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1';
+        const endpoint = isLocalPreview ? 'get' : 'hit';
+        const apiUrl = 'https://abacus.jasoncameron.dev/' + endpoint + '/' + NAMESPACE + '/' + KEY;
+
+        fetch(apiUrl, { cache: 'no-store', credentials: 'omit' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (data && typeof data.value === 'number' && Number.isFinite(data.value) && data.value >= 0) {
+              render(BASE_COUNT + data.value);
+            }
+          })
+          .catch(function () {
+            /* Graceful offline/fallback: keep cached or 1,000 baseline */
+          });
       })();
     })();
   </script>
