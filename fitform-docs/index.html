@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>身搭 FitForm — 官方產品與支援頁｜MeWeAl Studio</title>
+  <meta name="description" content="身搭 FitForm — 130–200cm 身高與 25–150kg 體重動態體態試衣 App。內建 360 款男女日常服飾與鞋履、本機 Apple Vision 自拍換臉、獨立色票換色、收藏穿搭卡與 iOS 桌面小工具。" />
+  <meta name="theme-color" content="#F2ECE4" />
+  <style>
+    :root {
+      --oat: #F2ECE4;
+      --fabric: #FBF8F4;
+      --border: rgba(43, 37, 34, 0.14);
+      --espresso: #2B2522;
+      --mineral: #8E8178;
+      --red: #C8102E;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--oat);
+      color: var(--espresso);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans TC", "Noto Sans TC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.68;
+    }
+    a { color: var(--espresso); text-decoration: underline; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .topbar a { text-decoration: none; color: var(--mineral); }
+    .topbar a:hover { color: var(--espresso); }
+    .hero-card {
+      margin-top: 24px;
+      background: var(--fabric);
+      border-radius: 26px;
+      padding: 26px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+      box-shadow: 0 12px 32px -16px rgba(43, 37, 34, 0.14);
+    }
+    .icon {
+      width: 98px;
+      height: 98px;
+      border-radius: 22px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .hero-copy { flex: 1; min-width: 240px; }
+    .eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--red);
+    }
+    h1 {
+      margin: 6px 0;
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--espresso);
+    }
+    .lead { margin: 8px 0 0; font-size: 14.5px; color: var(--mineral); }
+    .cta-row { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      background: var(--espresso);
+      color: var(--fabric);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--espresso);
+      border: 1px solid rgba(43, 37, 34, 0.25);
+    }
+    .poster-figure {
+      margin: 26px auto 6px;
+      max-width: 600px;
+      background: var(--fabric);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px -18px rgba(43, 37, 34, 0.16);
+    }
+    .poster-figure img { display: block; width: 100%; height: auto; }
+    .frame {
+      margin-top: 20px;
+      padding: 22px;
+      background: var(--fabric);
+      border-radius: 22px;
+    }
+    h2 { margin: 0 0 10px; font-size: 18px; font-weight: 500; color: var(--espresso); }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 8px; font-size: 14.5px; color: var(--espresso); }
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--mineral);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="https://chingjen-taipei.github.io/">← 返回 MeWeAl Studio 官網</a>
+      <span>FITFORM · v1.0.0</span>
+    </nav>
+
+    <header class="hero-card">
+      <img class="icon" src="./app-icon.png" alt="身搭 FitForm App Icon" />
+      <div class="hero-copy">
+        <div class="eyebrow">09 · MEWEAL STUDIO · IPHONE · APP STORE</div>
+        <h1>身搭 FitForm</h1>
+        <p class="lead">極簡單屏、100% 離線運作的隨身穿搭試衣間。拖拉身高 130–200cm 與體重 25–150kg 動態長高長胖，自由搭配 360 款男女日常服飾與鞋款、獨立換色並支援本機自拍換臉。</p>
+        <div class="cta-row">
+          <a class="btn" href="./privacy.html">隱私權政策</a>
+          <a class="btn btn-outline" href="mailto:meweal.studio@gmail.com">聯絡開發者</a>
+        </div>
+      </div>
+    </header>
+
+    <figure class="poster-figure">
+      <img src="../assets/promo-fitform.jpg" alt="身搭 FitForm — 體態試衣與穿搭配色" />
+    </figure>
+
+    <section class="frame">
+      <h2>核心功能特色</h2>
+      <ul>
+        <li><strong>動態身高體重體態縮放</strong>：支援 130–200 cm 與 25–150 kg 即時滑桿調整，男女身形比例與服裝垂墜同步縮放，即時呈現服飾尺碼參考（XXS – 3XL）。</li>
+        <li><strong>100% 本機自拍換臉</strong>：預設提供簡約男女身形，亦支援現場自拍或由相簿選圖，透過 Apple Vision 在裝置本機自動偵測臉部柔邊合成，照片絕不上傳、可一鍵清除。</li>
+        <li><strong>內建 360 款日常百搭服飾</strong>：男裝 50 上衣 + 50 長短褲 + 30 鞋子（130 件）；女裝 100 上衣 + 100 長短褲與裙子 + 30 鞋子（230 件），每格均支援「下拉選單直選」與「左右快切」。</li>
+        <li><strong>獨立換色與收藏分享</strong>：上衣、褲裙與鞋子各自支援 12 款精選色票＋自訂調色盤，可隨時收藏喜愛穿搭、匯出穿搭畫報卡，並支援 iOS 桌面小工具與 Siri 捷徑。</li>
+        <li><strong>完全免費・單屏零捲動</strong>：無需登入帳號、無買斷牆，僅於最下方保留不干擾操作的自適應橫幅廣告。</li>
+      </ul>
+    </section>
+
+    <section class="frame">
+      <h2>技術支援與聯絡我們</h2>
+      <p>若您對使用方式、功能建議或隱私問題有任何疑問，歡迎聯繫：<a href="mailto:meweal.studio@gmail.com">meweal.studio@gmail.com</a></p>
+    </section>
+
+    <footer>
+      &copy; 2026 MeWeAl Studio（千本）· <a href="./privacy.html">隱私權政策</a> · <a href="https://chingjen-taipei.github.io/">工作室首頁</a>
+    </footer>
+  </div>
+</body>
+</html>
